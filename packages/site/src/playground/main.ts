@@ -13,15 +13,14 @@ import "monaco-editor/esm/vs/editor/contrib/linesOperations/browser/linesOperati
 import "monaco-editor/esm/vs/editor/contrib/wordHighlighter/browser/wordHighlighter"
 import editorWorker from "monaco-editor/esm/vs/editor/editor.worker?worker"
 import { applyBrand } from "./brand"
+import { nameMarks } from "@kururi/compiler"
 import { analyze, debounce, narapyUrl, type EditorMarker } from "./analyze"
 import { applyFix } from "./quick-fix"
 import { renderProblems } from "./problems"
-import { iconCss } from "./icon-css"
 import { kururiLineFor, pythonLinesFor } from "./line-link"
 import { registerEditorHelp } from "./editor-help"
 import { LANGUAGE_ID, monarchDefinition } from "./language"
-import { classifyLines } from "./line-icons"
-import { syntaxChips } from "./syntax-chips"
+import { CHIP_LABELS, syntaxChips } from "./syntax-chips"
 import { mapRuntimeError } from "./runtime"
 import { createRunner } from "./runner"
 import type { TraceResult } from "./trace-types"
@@ -110,71 +109,54 @@ const editorOptions = {
   overviewRulerBorder: false,
   scrollbar: { verticalScrollbarSize: 6, horizontalScrollbarSize: 6 },
 } as const
-const editor = monaco.editor.create(element("editor"), { ...editorOptions, lineDecorationsWidth: 24, value: loadSource(), language: LANGUAGE_ID })
-const iconStyle = document.createElement("style")
-iconStyle.textContent = iconCss()
-document.head.append(iconStyle)
-const iconDecorations = editor.createDecorationsCollection()
+const editor = monaco.editor.create(element("editor"), { ...editorOptions, value: loadSource(), language: LANGUAGE_ID })
 const chipDecorations = editor.createDecorationsCollection()
 
 /** 予約語と代入の記号に、チップ（色付きの下地）を付ける。書き方が変わらない部分だけを、はっきり見せる */
 let chipsOn = loadChipsOn()
+/** 呼び名は、チップの上に CSS の疑似要素で常に出す（呼び名ごとにクラスを作る） */
+const labelIndex = new Map(CHIP_LABELS.map((label, i) => [label, i] as const))
+const labelStyle = document.createElement("style")
+labelStyle.textContent = CHIP_LABELS.map((label, i) => `.kururi-lb-${i}::before { content: "${label}"; }`).join("\n")
+document.head.append(labelStyle)
+/** 呼び名を置く余白のため、ハイライト中だけ行を高くする */
+function applyLineHeight(): void {
+  editor.updateOptions({ lineHeight: chipsOn ? Math.round(fontSize * 2.4) : 0, padding: { top: chipsOn ? 8 : 0 } })
+}
 function renderChips(source: string): void {
   chipDecorations.set(
-    (chipsOn ? syntaxChips(source) : []).map(({ line, startColumn, endColumn, kind }) => ({
-      range: new monaco.Range(line, startColumn, line, endColumn),
-      options: { inlineClassName: `kururi-chip kururi-chip-${kind}` },
-    })),
+    syntaxChips(source)
+      // 組み込み関数は構文ではないので、チップにしない。関数と同じ実線の下線を引き、ハイライト中だけ上に注釈を出す
+      .filter(({ kind }) => chipsOn || kind === "builtin")
+      .map(({ line, startColumn, endColumn, kind, label }) => {
+        const index = chipsOn ? labelIndex.get(label) : undefined
+        const labelClass = index !== undefined ? ` kururi-lb kururi-lb-${index}` : ""
+        const base = kind === "builtin" ? "kururi-name kururi-name-function kururi-builtin" : `kururi-chip kururi-chip-${kind}`
+        return {
+          range: new monaco.Range(line, startColumn, line, endColumn),
+          options: { inlineClassName: `${base}${labelClass}` },
+        }
+      }),
   )
 }
+applyLineHeight()
 
-/** 行番号の右に、宣言と制御構文のアイコンを出す */
-function renderLineIcons(source: string): void {
-  iconDecorations.set(
-    classifyLines(source).map(({ line, kind, hint }) => ({
-      range: new monaco.Range(line, 1, line, 1),
-      options: { linesDecorationsClassName: `kururi-icon kururi-icon-${kind}`, linesDecorationsTooltip: hint },
-    })),
+/** 書き換えられる値（変数・引数・フィールド）には点線、関数・メソッドには実線の下線を引く。コンパイラが、名前を解決して決める */
+const nameDecorations = editor.createDecorationsCollection()
+function renderNames(source: string): void {
+  const model = editor.getModel()
+  if (model === null) return
+  nameDecorations.set(
+    nameMarks(source).map(({ start, end, kind }) => {
+      const from = model.getPositionAt(start)
+      const to = model.getPositionAt(end)
+      return {
+        range: new monaco.Range(from.lineNumber, from.column, to.lineNumber, to.column),
+        options: { inlineClassName: `kururi-name kururi-name-${kind}` },
+      }
+    }),
   )
 }
-/** 行頭のアイコンを押すと、その説明を、アイコンのそばに出す（hover の説明は、押さなくても出る） */
-const iconHint = document.createElement("div")
-iconHint.className = "icon-hint"
-iconHint.hidden = true
-iconHint.setAttribute("role", "status")
-document.body.append(iconHint)
-let iconHintTimer: ReturnType<typeof setTimeout> | undefined
-
-function hideIconHint(): void {
-  iconHint.hidden = true
-  if (iconHintTimer !== undefined) clearTimeout(iconHintTimer)
-}
-
-function showIconHint(text: string, x: number, y: number): void {
-  iconHint.textContent = text
-  iconHint.hidden = false
-  const width = iconHint.offsetWidth
-  iconHint.style.left = `${Math.max(8, Math.min(x + 12, window.innerWidth - width - 8))}px`
-  iconHint.style.top = `${y + 14}px`
-  if (iconHintTimer !== undefined) clearTimeout(iconHintTimer)
-  iconHintTimer = setTimeout(hideIconHint, 6000)
-}
-
-editor.onMouseDown((event) => {
-  const { target } = event
-  if (target.type === monaco.editor.MouseTargetType.GUTTER_LINE_DECORATIONS && target.position !== null) {
-    const line = target.position.lineNumber
-    const icon = classifyLines(editor.getValue()).find((candidate) => candidate.line === line)
-    if (icon !== undefined) {
-      showIconHint(icon.hint, event.event.posx, event.event.posy)
-      return
-    }
-  }
-  hideIconHint()
-})
-editor.onKeyDown(hideIconHint)
-editor.onDidScrollChange(hideIconHint)
-editor.onDidChangeModelContent(hideIconHint)
 
 const pythonView = monaco.editor.create(element("python"), {
   ...editorOptions,
@@ -214,6 +196,7 @@ chipsToggle.checked = chipsOn
 chipsToggle.addEventListener("change", () => {
   chipsOn = chipsToggle.checked
   saveChipsOn(chipsOn)
+  applyLineHeight()
   renderChips(editor.getValue())
 })
 
@@ -230,6 +213,7 @@ function showPreferences(): void {
   fontUp.disabled = fontSize >= FONT_SIZE.max
   document.documentElement.style.setProperty("--code-size", `${fontSize}px`)
   editor.updateOptions({ fontSize })
+  applyLineHeight()
   pythonView.updateOptions({ fontSize })
 }
 
@@ -495,7 +479,7 @@ function render(): void {
   const source = editor.getValue()
   const analysis = analyze(source)
   currentAnalysis = analysis
-  renderLineIcons(source)
+  renderNames(source)
   renderChips(source)
   showProblems(analysis.markers, source.split("\n"))
   const model = editor.getModel()
