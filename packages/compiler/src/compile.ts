@@ -3,6 +3,7 @@ import type { Diagnostic } from "./diagnostics"
 import { Reporter } from "./reporter"
 import { check } from "./semantics/check"
 import { lint } from "./semantics/lint"
+import { lintIndent } from "./semantics/lint-indent"
 import { lex } from "./syntax/lexer"
 import { parse } from "./syntax/parser"
 
@@ -41,7 +42,10 @@ export function compile(source: string, options: CompileOptions = {}): CompileRe
   if (reporter.count > 0) return result("", reporter.list(), [])
 
   const warnings = new Reporter(source)
-  if (options.warnings === true) lint(parsed.program, warnings, types)
+  if (options.warnings === true) {
+    lint(parsed.program, warnings, types)
+    lintIndent(source, warnings)
+  }
   const output = emitPython(parsed.program, { types, widened, safeIndexes }, globalWrites, source)
   return result(output.python, warnings.list(), output.lineMap)
 }

@@ -522,6 +522,41 @@ export const DIAGNOSTIC_CATALOG = {
     label: () => "条件の中の値が変わりません",
     hint: ({ names = "" }) => `条件に使っている「${names}」を、繰り返しの中で変えていますか？（例: i += 1）。変えない値だけで決まる条件は、いつまでも成り立ちます`,
   },
+  K0607: {
+    code: "K0607",
+    severity: "warning",
+    message: () => "インデントがそろっていません",
+    label: ({ expected = "" }) => `ここは空白 ${expected} 個のはずです`,
+    hint: () => "{ の中は、1 段（空白 4 個）ずつ右に下げます",
+  },
+  K0608: {
+    code: "K0608",
+    severity: "warning",
+    message: () => "{ の中が、右に下がっていません",
+    label: ({ expected = "" }) => `空白 ${expected} 個ぶん下げます`,
+    hint: () => "if や function の次の行は、空白 4 個ぶん右に書きます",
+  },
+  K0609: {
+    code: "K0609",
+    severity: "warning",
+    message: () => "インデントが深すぎます",
+    label: ({ extra = "" }) => `空白 ${extra} 個ぶん多いです`,
+    hint: () => "{ の中は、1 段（空白 4 個）ずつ右に下げます。それより深くはできません",
+  },
+  K0610: {
+    code: "K0610",
+    severity: "warning",
+    message: () => "インデントにタブは使えません",
+    label: ({ expected = "" }) => `空白 ${expected} 個にします`,
+    hint: () => "タブではなく、空白 4 個を 1 段として書きます",
+  },
+  K0611: {
+    code: "K0611",
+    severity: "warning",
+    message: () => "} の位置が、対応する行とそろっていません",
+    label: ({ expected = "" }) => `空白 ${expected} 個にします`,
+    hint: () => "} は、{ を書いた行の先頭と、同じ深さに書きます",
+  },
 } as const satisfies Readonly<Record<string, CatalogEntry>>
 
 export type DiagnosticCode = keyof typeof DIAGNOSTIC_CATALOG

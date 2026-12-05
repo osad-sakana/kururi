@@ -2,7 +2,12 @@ import { describe, expect, it } from "vitest"
 import { compile } from "../src"
 
 const main = (body: string): string => `function main = () {\n${body}\n}\n`
-const warningsOf = (source: string): string[] => compile(source, { warnings: true }).diagnostics.map((d) => d.code)
+/** インデントの警告（K0607〜K0611）は、lint-indent.test.ts で調べる。ここでは見ない */
+const INDENT_CODES = new Set(["K0607", "K0608", "K0609", "K0610", "K0611"])
+const warningsOf = (source: string): string[] =>
+  compile(source, { warnings: true })
+    .diagnostics.map((d) => d.code)
+    .filter((code) => !INDENT_CODES.has(code))
 
 describe("警告（K0601 使っていない変数 / K0602 実行されない行）", () => {
   it("警告は、頼んだときだけ返す（ふつうの compile には出ない）", () => {
@@ -53,8 +58,9 @@ describe("警告（K0601 使っていない変数 / K0602 実行されない行�
 describe("警告（K0603 値を使わない式 / K0604 値を返さない関数の値）", () => {
   it("値を使わない式を単独で書くと K0603（エラーではなく警告）", () => {
     const result = compile(main("  1 + 2"), { warnings: true })
-    expect(result.diagnostics.map((d) => d.code)).toEqual(["K0603"])
-    expect(result.diagnostics[0]?.severity).toBe("warning")
+    const warnings = result.diagnostics.filter((d) => !INDENT_CODES.has(d.code))
+    expect(warnings.map((d) => d.code)).toEqual(["K0603"])
+    expect(warnings[0]?.severity).toBe("warning")
     expect(result.python).toContain("1 + 2")
   })
 
