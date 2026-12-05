@@ -100,6 +100,9 @@ section + section { border-left: 1px solid var(--color-line); }
 /* 実行ボタンは、Kururi のコード欄の見出しの右端に置く */
 .pane-title-row { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; padding-block: 0.3rem; padding-right: 0.6rem; }
 .pane-actions { display: flex; align-items: center; gap: 0.4rem; }
+.chip-toggle { display: inline-flex; align-items: center; gap: 0.35rem; margin-right: 0.4rem; font-size: 12px; color: var(--color-muted); cursor: pointer; user-select: none; white-space: nowrap; }
+.chip-toggle:hover { color: var(--color-ink); }
+.chip-toggle input { margin: 0; accent-color: var(--color-accent); cursor: pointer; }
 .pane-actions button, .pane-actions button.primary { box-sizing: border-box; min-width: 6.5rem; padding: 0.3rem 0.9rem; font-size: 12px; text-align: center; }
 
 /* ハンバーガーメニュー */
@@ -123,3 +126,22 @@ section + section { border-left: 1px solid var(--color-line); }
 /* 行頭のアイコンを押したときの説明 */
 .icon-hint { position: fixed; z-index: 40; max-width: 20rem; padding: 0.5rem 0.8rem; border: 1px solid var(--color-line); border-radius: 10px; background: var(--color-panel); color: var(--color-ink); font-size: 12.5px; line-height: 1.6; }
 .icon-hint[hidden] { display: none; }
+
+/* 書き方が変わらない部分（予約語と、代入・戻り値の記号）のチップ。役割ごとに色を変える。
+   青とピンクは、パレットの色を混ぜて作る（ライトとダークの両方で、そのまま合う） */
+.kururi-chip { --chip: var(--color-code-func); font-weight: 700; color: color-mix(in srgb, var(--chip) 65%, var(--color-ink)) !important; border-radius: 4px;
+  /* 下地は、行の高さより少し低く描く（上下の行のチップや、隣のチップとくっつかないように）。
+     透けない色にして、選択範囲の色に混ざらないようにする（選択した行でも、色が変わらない） */
+  --chip-fill: color-mix(in srgb, var(--chip) 34%, var(--color-editor));
+  --chip-ring: color-mix(in srgb, var(--chip) 75%, var(--color-editor));
+  background:
+    linear-gradient(var(--chip-fill), var(--chip-fill)) center / calc(100% - 2px) calc(100% - 6px) no-repeat,
+    linear-gradient(var(--chip-ring), var(--chip-ring)) center / 100% calc(100% - 4px) no-repeat; }
+.kururi-chip-var { --chip: var(--color-code-func); }
+.kururi-chip-function { --chip: var(--color-code-string); }
+.kururi-chip-class { --chip: color-mix(in srgb, var(--color-code-func) 50%, var(--color-code-keyword)); }
+.kururi-chip-branch { --chip: var(--color-code-number); }
+.kururi-chip-loop { --chip: var(--color-code-keyword); }
+.kururi-chip-logic { --chip: color-mix(in srgb, var(--color-danger) 55%, var(--color-code-keyword)); }
+.kururi-chip-assign { --chip: var(--color-code-builtin); }
+.kururi-chip-bracket { --chip: var(--color-muted); }

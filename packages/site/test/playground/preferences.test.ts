@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest"
-import { FONT_SIZE, clampFontSize, loadPythonOpen, nextThemePreference, resolveTheme } from "../../src/playground/preferences"
+import { FONT_SIZE, clampFontSize, loadChipsOn, loadPythonOpen, nextThemePreference, resolveTheme } from "../../src/playground/preferences"
 
 describe("clampFontSize", () => {
   it("範囲に収め、整数にする", () => {
@@ -29,5 +29,11 @@ describe("theme", () => {
 describe("Python 欄", () => {
   it("保存した値がなければ、閉じておく", () => {
     expect(loadPythonOpen()).toBe(false)
+  })
+})
+
+describe("構文のハイライト", () => {
+  it("保存した値がなければ、付ける", () => {
+    expect(loadChipsOn()).toBe(true)
   })
 })

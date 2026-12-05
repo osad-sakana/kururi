@@ -7,6 +7,7 @@ const THEME_ORDER: readonly ThemePreference[] = ["system", "light", "dark"]
 const FONT_KEY = "kururi.fontSize"
 const THEME_KEY = "kururi.theme"
 const PYTHON_KEY = "kururi.pythonOpen"
+const CHIPS_KEY = "kururi.chips"
 
 export function clampFontSize(size: number): number {
   if (!Number.isFinite(size)) return FONT_SIZE.initial
@@ -64,4 +65,13 @@ export function loadPythonOpen(): boolean {
 
 export function savePythonOpen(open: boolean): void {
   write(PYTHON_KEY, open ? "open" : "closed")
+}
+
+/** 構文のハイライト（予約語のチップ）を付けるか。初めは付ける。 */
+export function loadChipsOn(): boolean {
+  return read(CHIPS_KEY) !== "off"
+}
+
+export function saveChipsOn(on: boolean): void {
+  write(CHIPS_KEY, on ? "on" : "off")
 }

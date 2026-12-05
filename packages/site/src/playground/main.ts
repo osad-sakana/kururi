@@ -21,6 +21,7 @@ import { kururiLineFor, pythonLinesFor } from "./line-link"
 import { registerEditorHelp } from "./editor-help"
 import { LANGUAGE_ID, monarchDefinition } from "./language"
 import { classifyLines } from "./line-icons"
+import { syntaxChips } from "./syntax-chips"
 import { mapRuntimeError } from "./runtime"
 import { createRunner } from "./runner"
 import type { TraceResult } from "./trace-types"
@@ -29,7 +30,7 @@ import { START_CURSOR, START_SOURCE } from "./sample"
 import { sourceFromHash } from "./share"
 import { SAMPLES } from "./samples"
 import type { ThemePreference } from "./preferences"
-import { FONT_SIZE, clampFontSize, loadFontSize, loadPythonOpen, savePythonOpen, loadThemePreference, nextThemePreference, saveFontSize, saveThemePreference } from "./preferences"
+import { FONT_SIZE, clampFontSize, loadChipsOn, loadFontSize, loadPythonOpen, saveChipsOn, savePythonOpen, loadThemePreference, nextThemePreference, saveFontSize, saveThemePreference } from "./preferences"
 import { applyTheme, defineThemes, onSystemThemeChange } from "./theme"
 
 applyBrand()
@@ -114,6 +115,18 @@ const iconStyle = document.createElement("style")
 iconStyle.textContent = iconCss()
 document.head.append(iconStyle)
 const iconDecorations = editor.createDecorationsCollection()
+const chipDecorations = editor.createDecorationsCollection()
+
+/** 予約語と代入の記号に、チップ（色付きの下地）を付ける。書き方が変わらない部分だけを、はっきり見せる */
+let chipsOn = loadChipsOn()
+function renderChips(source: string): void {
+  chipDecorations.set(
+    (chipsOn ? syntaxChips(source) : []).map(({ line, startColumn, endColumn, kind }) => ({
+      range: new monaco.Range(line, startColumn, line, endColumn),
+      options: { inlineClassName: `kururi-chip kururi-chip-${kind}` },
+    })),
+  )
+}
 
 /** 行番号の右に、宣言と制御構文のアイコンを出す */
 function renderLineIcons(source: string): void {
@@ -194,6 +207,15 @@ function setPythonOpen(open: boolean): void {
 }
 pythonToggle.addEventListener("click", () => setPythonOpen(pythonToggle.getAttribute("aria-expanded") !== "true"))
 setPythonOpen(loadPythonOpen())
+
+// 構文のハイライトは、チェックボックスで切り替える（選んだ状態は覚えておく）
+const chipsToggle = element<HTMLInputElement>("chips-toggle")
+chipsToggle.checked = chipsOn
+chipsToggle.addEventListener("change", () => {
+  chipsOn = chipsToggle.checked
+  saveChipsOn(chipsOn)
+  renderChips(editor.getValue())
+})
 
 const THEME_LABELS = { system: "見た目：自動", light: "見た目：ライト", dark: "見た目：ダーク" } as const
 const themeButton = element<HTMLButtonElement>("theme")
@@ -474,6 +496,7 @@ function render(): void {
   const analysis = analyze(source)
   currentAnalysis = analysis
   renderLineIcons(source)
+  renderChips(source)
   showProblems(analysis.markers, source.split("\n"))
   const model = editor.getModel()
   if (model !== null) {

@@ -133,7 +133,7 @@ mark.r { --mk: var(--color-code-keyword); }
 /* ---- コース ---- */
 .course .head { max-width: 40rem; margin-bottom: 3.4rem; }
 .path { position: relative; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.6rem; counter-reset: lesson; }
-.path::before, .path::after { content: ""; position: absolute; left: 6%; right: 6%; top: 17px; height: 2px; }
+.path::before, .path::after { content: ""; position: absolute; left: calc((100% - 5 * 0.6rem) / 12); right: calc((100% - 5 * 0.6rem) / 12); top: 17px; height: 2px; }
 .path::before { background: repeating-linear-gradient(90deg, var(--color-line) 0 6px, transparent 6px 12px); }
 .path::after { background: linear-gradient(90deg, var(--color-accent), var(--color-spark)); transform-origin: left; }
 .js .path::after { transform: scaleX(0); transition: transform 0.9s ease 0.1s; }
@@ -142,13 +142,11 @@ mark.r { --mk: var(--color-code-keyword); }
 .path .step::before { content: counter(lesson, decimal-leading-zero); counter-increment: lesson; position: absolute; top: 0; left: 50%; translate: -50% 0; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; font: 700 11px var(--font-mono); background: var(--color-canvas); border: 2px solid var(--color-spark); color: var(--color-spark); z-index: 1; transition: background 0.2s, color 0.2s, scale 0.2s; }
 .js .path .step::before { scale: 0; transition: scale 0.3s cubic-bezier(0.3, 1.5, 0.5, 1) calc(0.1s + var(--i) * 0.1s), background 0.2s, color 0.2s; }
 .js .path.in .step::before { scale: 1; }
-.path .step:hover::before { background: var(--color-spark); color: var(--color-canvas); }
 .path .step h3 { margin: 0 0 0.5rem; font-size: 0.95rem; }
 .path .step ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.15rem; }
-.path .step li a { display: block; padding: 0.15rem 0.3rem; border-radius: 6px; color: var(--color-muted); font-size: 0.74rem; text-decoration: none; transition: background 0.15s, color 0.15s; }
+.path .step li a { display: block; padding: 0.15rem 0.3rem; border-radius: 6px; color: var(--color-muted); font-size: 0.74rem; text-decoration: none; transition: transform 0.2s ease, color 0.2s ease; }
 .path .step li a span { margin-right: 0.35rem; font: 700 0.68rem var(--font-mono); color: var(--color-accent); }
-.path .step li a:hover { background: var(--color-ink); color: var(--color-canvas); }
-.path .step li a:hover span { color: inherit; }
+.path .step li a:hover { color: var(--color-ink); transform: translateY(-2px); }
 
 /* ---- 言語の表 ---- */
 .langs-sec { }
