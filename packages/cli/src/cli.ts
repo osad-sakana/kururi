@@ -46,7 +46,7 @@ export function runCli(args: readonly string[], io: CliIo): CliResult {
   return build(command, file, io)
 }
 
-type Compiled = { readonly source: string; readonly python: string } | CliResult
+type Compiled = { readonly source: string; readonly python: string; readonly readable: string } | CliResult
 
 function compileFile(file: string, io: CliIo): Compiled {
   let source: string
@@ -55,11 +55,11 @@ function compileFile(file: string, io: CliIo): Compiled {
   } catch {
     return result(2, "", `ファイルを読めません: ${file}\n`)
   }
-  const { python, diagnostics } = compile(source)
+  const { python, readable, diagnostics } = compile(source)
   if (diagnostics.length > 0) {
     return result(1, "", `${formatDiagnostics(diagnostics, { source, fileName: file })}\n`)
   }
-  return { source, python }
+  return { source, python, readable }
 }
 
 function build(command: "check" | "run", file: string, io: CliIo): CliResult {
@@ -93,7 +93,7 @@ function exportProject(file: string, rawOptions: readonly string[], io: CliIo): 
   if ("exitCode" in compiled) return compiled
   if (compiled.python === "") return result(1, "", `${file}: 変換する内容がありません\n`)
 
-  const files = projectFiles({ python: compiled.python, kururi: compiled.source })
+  const files = projectFiles({ python: compiled.readable, kururi: compiled.source })
   if (options.out !== undefined) {
     io.writeFile(options.out, buildNarapyArchive(files))
     return result(0, `${options.out} に書き出しました\n`, "")

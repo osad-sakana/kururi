@@ -40,7 +40,7 @@ const heroSource = `function main() {
 }
 `
 const heroCompiled = compile(heroSource)
-const heroPython = heroCompiled.python.replace(/\n+$/, "")
+const heroPython = heroCompiled.readable.replace(/\n+$/, "")
 const heroOutput = ["こんにちは、さくらさん", "こんにちは、たろうさん"]
 const escapeCode = (text: string) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
 /** 色付けは、字句ごとの簡単なもの（キーワード・型・文字列・数）。 */

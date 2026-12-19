@@ -400,7 +400,7 @@ function linkDecoration(line: number) {
 }
 
 function showLinkedLines(from: "kururi" | "python", line: number): void {
-  const { lineMap } = currentAnalysis
+  const lineMap = currentAnalysis.readableLineMap
   if (from === "kururi") {
     linkHighlights.kururi.set([linkDecoration(line)])
     linkHighlights.python.set(pythonLinesFor(line, lineMap).map(linkDecoration))
@@ -435,7 +435,9 @@ function showStepOutput(lines: number | null): void {
 const stepPanel = createStepPanel(element("stepper"), {
   highlight: (kururiLine, pythonLine) => {
     highlightLine(stepHighlights.kururi, editor, kururiLine)
-    highlightLine(stepHighlights.python, pythonView, pythonLine)
+    // 実行する Python と、右の欄の Python は行が違うことがあるので、Kururi の行を経由して合わせる
+    const shownLine = kururiLine === null ? null : (pythonLinesFor(kururiLine, currentAnalysis.readableLineMap)[0] ?? null)
+    highlightLine(stepHighlights.python, pythonView, shownLine)
   },
   showOutput: showStepOutput,
 })
@@ -513,7 +515,7 @@ function render(): void {
   const pythonModel = pythonView.getModel()
   // エラーは「実行結果」の欄に出す。Python 欄は、変換できないあいだ、その旨だけ出す
   if (pythonModel !== null) monaco.editor.setModelLanguage(pythonModel, "python")
-  pythonView.setValue(analysis.errorCount > 0 ? "# エラーを直すと、ここに Python が出ます\n" : analysis.python)
+  pythonView.setValue(analysis.errorCount > 0 ? "# エラーを直すと、ここに Python が出ます\n" : analysis.readable)
 
   try {
     currentUrl = narapyUrl(source, analysis)

@@ -20,8 +20,12 @@ export interface EditorMarker {
 }
 
 export interface Analysis {
+  /** 実行する Python */
   readonly python: string
   readonly lineMap: readonly LineMapping[]
+  /** 右の欄に見せる、読むための Python */
+  readonly readable: string
+  readonly readableLineMap: readonly LineMapping[]
   /** 変換できないときに Python 欄へ出す、エラーの文章 */
   readonly errorText: string
   readonly markers: readonly EditorMarker[]
@@ -46,17 +50,17 @@ function toMarker(diagnostic: Diagnostic, lines: readonly string[]): EditorMarke
 
 /** ソースを変換し、エディタに出す印と Python をまとめて返す。 */
 export function analyze(source: string): Analysis {
-  const { python, diagnostics, lineMap } = compile(source, { warnings: true })
+  const { python, diagnostics, lineMap, readable, readableLineMap } = compile(source, { warnings: true })
   const lines = source.split("\n")
   const markers = diagnostics.map((diagnostic) => toMarker(diagnostic, lines))
   const errorText = diagnostics.length === 0 ? "" : formatDiagnostics(diagnostics, { source, fileName: "main.kururi" })
-  return { python, lineMap, errorText, markers, errorCount: diagnostics.filter((d) => d.severity === "error").length }
+  return { python, lineMap, readable, readableLineMap, errorText, markers, errorCount: diagnostics.filter((d) => d.severity === "error").length }
 }
 
 /** narapy で開く URL。エラーがあるときや内容が空のときは null。長すぎるときは例外。 */
 export function narapyUrl(source: string, analysis: Analysis, baseUrl?: string): string | null {
   if (analysis.errorCount > 0 || analysis.python === "") return null
-  const files = projectFiles({ python: analysis.python, kururi: source })
+  const files = projectFiles({ python: analysis.readable, kururi: source })
   return buildProjectUrl(files, baseUrl === undefined ? {} : { baseUrl })
 }
 

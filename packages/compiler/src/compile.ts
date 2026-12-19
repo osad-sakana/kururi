@@ -1,4 +1,5 @@
 import { emitPython } from "./codegen/python"
+import type { PythonOutput } from "./codegen/python"
 import type { Diagnostic } from "./diagnostics"
 import { Reporter } from "./reporter"
 import { check } from "./semantics/check"
@@ -14,7 +15,11 @@ export interface LineMapping {
 }
 
 export interface CompileResult {
+  /** 実行するための Python（Kururi の動きと同じになるよう、補助関数を使うことがある） */
   readonly python: string
+  /** 読むための Python（補助関数を使わない。負の添字や null・配列の表示は、近い形にする） */
+  readonly readable: string
+  readonly readableLineMap: readonly LineMapping[]
   readonly diagnostics: readonly Diagnostic[]
   readonly lineMap: readonly LineMapping[]
 }
@@ -47,17 +52,21 @@ export function compile(source: string, options: CompileOptions = {}): CompileRe
     lintIndent(source, warnings)
   }
   const output = emitPython(parsed.program, { types, widened, safeIndexes }, globalWrites, source)
-  return result(output.python, warnings.list(), output.lineMap)
+  const readable = emitPython(parsed.program, { types, widened, safeIndexes, readable: true }, globalWrites, source)
+  return result(output.python, warnings.list(), output.lineMap, readable)
 }
 
 function result(
   python: string,
   diagnostics: readonly Diagnostic[],
   lineMap: CompileResult["lineMap"],
+  readable: PythonOutput = { python: "", lineMap: [] },
 ): CompileResult {
   const sorted = [...diagnostics].sort((a, b) => a.span.start.offset - b.span.start.offset)
   return Object.freeze({
     python,
+    readable: readable.python,
+    readableLineMap: Object.freeze([...readable.lineMap]),
     diagnostics: Object.freeze(sorted),
     lineMap: Object.freeze([...lineMap]),
   })
