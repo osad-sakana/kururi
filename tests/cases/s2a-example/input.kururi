@@ -1,4 +1,4 @@
-function main = () {
+function main() {
     print("掛け算九九の表")
     print("=================")
 

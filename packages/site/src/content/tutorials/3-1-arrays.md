@@ -27,7 +27,7 @@ words:
 クラス5人の点数を記録したいとします。変数を人数ぶん作るしかないのでしょうか。
 
 ```kururi
-function main = () {
+function main() {
     var score1: int = 80
     var score2: int = 65
     var score3: int = 90
@@ -44,7 +44,7 @@ function main = () {
 ## やってみる
 
 ```kururi
-function main = () {
+function main() {
     var scores: int[] = [80, 65, 90]
     print(scores)
     print(scores[0])
@@ -91,7 +91,7 @@ function main = () {
 位置を指定すれば、要素を書き換えられます。`remove_at(位置)`なら、その要素を取り除けます。
 
 ```kururi
-function main = () {
+function main() {
     var scores: int[] = [80, 65, 90]
     scores[1] = 70
     scores.remove_at(0)
@@ -112,7 +112,7 @@ function main = () {
 位置にマイナスの数を書いてみます。
 
 ```kururi-error K0315
-function main = () {
+function main() {
     var scores: int[] = [80, 65, 90]
     print(scores[-1])
 }
@@ -140,7 +140,7 @@ function main = () {
 <summary>答えの例</summary>
 
 ```kururi
-function main = () {
+function main() {
     var foods: string[] = ["カレー", "すし", "ラーメン"]
     print(foods[1])
     foods.push("ピザ")

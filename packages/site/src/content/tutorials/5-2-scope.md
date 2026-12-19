@@ -29,7 +29,7 @@ words:
 ## やってみる
 
 ```kururi
-function main = () {
+function main() {
     var message: string = "外の変数"
     if message == "外の変数" {
         var inner: string = "中の変数"
@@ -75,11 +75,11 @@ function main = () {
 ```kururi
 var counter: int = 0
 
-function bump = () {
+function bump() {
     counter += 1
 }
 
-function main = () {
+function main() {
     bump()
     bump()
     print(counter)
@@ -99,7 +99,7 @@ function main = () {
 `{ }`の中で作った変数を、外側から使ってみます。
 
 ```kururi-error K0201
-function main = () {
+function main() {
     if 1 < 2 {
         var inner: int = 1
     }
@@ -116,7 +116,7 @@ function main = () {
 外側と同じ名前を内側で作ると、こうなります。
 
 ```kururi-error K0202
-function main = () {
+function main() {
     var a: int = 1
     if a == 1 {
         var a: int = 2
@@ -144,28 +144,28 @@ function main = () {
 2つ目は、引数も関数の中の名前なので、同じ名前の変数は作れず、エラーになります。
 
 ```kururi-error K0202
-function f = (n: int) {
+function f(n: int) {
     var n: int = 1
 }
 
-function main = () {
+function main() {
 }
 ```
 
 3つ目は、別々の関数の中の変数なので、ぶつかりません。
 
 ```kururi
-function first = () {
+function first() {
     var total: int = 1
     print(total)
 }
 
-function second = () {
+function second() {
     var total: int = 2
     print(total)
 }
 
-function main = () {
+function main() {
     first()
     second()
 }

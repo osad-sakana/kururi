@@ -18,7 +18,7 @@ function chapterBlocks(markdown: string): { kind: Kind; code: string | undefined
 
 /** main がない断片は、完全なプログラムにする */
 function complete(source: string): string {
-  return /^\s*function main\b/m.test(source) ? source : `function main = () {\n${source}\n}\n`
+  return /^\s*function main\b/m.test(source) ? source : `function main() {\n${source}\n}\n`
 }
 
 /** 章の本文の見出し。この順番で、すべて書く */

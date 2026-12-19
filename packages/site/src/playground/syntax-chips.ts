@@ -106,7 +106,7 @@ function scanCode(scan: Scan, from: number, inTemplate: boolean): number {
     if (word !== undefined) {
       const kind = WORD_KINDS.get(word)
       const after = text.slice(i + word.length)
-      const isFields = word === "fields" && text.slice(0, i).trim() === "" && /^\s*=(?!=)/.test(after)
+      const isFields = word === "fields" && text.slice(0, i).trim() === "" && /^\s*\{/.test(after)
       if ((kind !== undefined && text[i - 1] !== ".") || isFields) add(scan, i, i + word.length, kind ?? "class")
       i += word.length
       continue
@@ -124,8 +124,19 @@ function scanCode(scan: Scan, from: number, inTemplate: boolean): number {
   return text.length
 }
 
+/** 空白なしで隣り合うかっこ（`()` `])` など）は、1 つのチップにつなぐ */
+function mergeBrackets(chips: readonly Chip[]): Chip[] {
+  return chips.reduce<Chip[]>((merged, chip) => {
+    const last = merged[merged.length - 1]
+    if (last !== undefined && last.kind === "bracket" && chip.kind === "bracket" && last.line === chip.line && last.endColumn === chip.startColumn) {
+      return [...merged.slice(0, -1), { ...last, endColumn: chip.endColumn }]
+    }
+    return [...merged, chip]
+  }, [])
+}
+
 export function syntaxChips(source: string): Chip[] {
   const chips: Chip[] = []
   source.split("\n").forEach((text, index) => scanCode({ text, line: index + 1, chips }, 0, false))
-  return chips
+  return mergeBrackets(chips)
 }

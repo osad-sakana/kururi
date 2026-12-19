@@ -27,7 +27,7 @@ words:
 何人かに、同じ形であいさつしたいとします。
 
 ```kururi
-function main = () {
+function main() {
     print("こんにちは、さくらさん！ 今日もよろしくね")
     print("こんにちは、たろうさん！ 今日もよろしくね")
     print("こんにちは、はなこさん！ 今日もよろしくね")
@@ -39,11 +39,11 @@ function main = () {
 ## やってみる
 
 ```kururi
-function greet = (name: string) {
+function greet(name: string) {
     print("こんにちは、${name}さん！ 今日もよろしくね")
 }
 
-function main = () {
+function main() {
     greet("さくら")
     greet("たろう")
     greet("はなこ")
@@ -60,12 +60,12 @@ function main = () {
 
 ## しくみ
 
-`function greet = (name: string) { ... }`と書くと、<strong>関数</strong>ができます。`=`は変数と同じく、名前に中身を結びつける印です。ここでは、`greet`という名前に、右の手順が結びつきます。
+`function greet(name: string) { ... }`と書くと、<strong>関数</strong>ができます。`=`は変数と同じく、名前に中身を結びつける印です。ここでは、`greet`という名前に、右の手順が結びつきます。
 
 <figure class="diagram">
-<svg viewBox="0 0 560 150" role="img" aria-label="function 名前 = (引数) -> 戻り値の型 の、それぞれの部分を示す図">
+<svg viewBox="0 0 560 150" role="img" aria-label="function 名前(引数) -> 戻り値の型 の、それぞれの部分を示す図">
 <rect x="10" y="30" width="540" height="60" rx="12" style="fill: var(--color-editor); stroke: var(--color-line)" />
-<g style="font: 15px var(--font-mono); fill: var(--color-code)"><text x="28" y="67"><tspan style="fill: var(--color-code-keyword)">function</tspan> double = (n: int) -&gt; int { ... }</text></g>
+<g style="font: 15px var(--font-mono); fill: var(--color-code)"><text x="28" y="67"><tspan style="fill: var(--color-code-keyword)">function</tspan> double(n: int) -&gt; int { ... }</text></g>
 <g style="stroke: none">
 <rect x="143" y="40" width="68" height="3" style="fill: var(--color-accent)" />
 <rect x="236" y="40" width="80" height="3" style="fill: var(--color-spark)" />
@@ -87,14 +87,16 @@ function main = () {
 - 引数は、関数が受け取る値です。`名前: 型`の形で書き、複数あるときは`,`で区切ります。
 - 戻り値の型は、関数が返す値の型です。`->`のあとに書きます。
 
+`function`で関数を書いても、その場では何も動きません。関数は「こういう処理がある」と教えておくだけで、呼ばれたときに初めて動きます。`class`も同じです。`=`をつけないのは、`var a: int = 1`のように値を入れて動く文と、見分けるためです。
+
 関数に値を返させるには、`return`を使います。`return 式`と書くと、関数はそこで終わり、式の値が呼び出し元に返ります。`return`はジャンプ文です。
 
 ```kururi
-function double = (n: int) -> int {
+function double(n: int) -> int {
     return n * 2
 }
 
-function main = () {
+function main() {
     print(double(21))
 }
 ```
@@ -113,11 +115,11 @@ function main = () {
 `boolean`を返す関数には、`is_`か`has_`で始まる名前を付けます。
 
 ```kururi
-function is_even = (n: int) -> boolean {
+function is_even(n: int) -> boolean {
     return n % 2 == 0
 }
 
-function main = () {
+function main() {
     print(is_even(4))
     print(is_even(7))
 }
@@ -135,11 +137,11 @@ function main = () {
 引数の数をわざと間違えて、呼んでみます。
 
 ```kururi-error K0305
-function add = (a: int, b: int) -> int {
+function add(a: int, b: int) -> int {
     return a + b
 }
 
-function main = () {
+function main() {
     print(add(1))
 }
 ```
@@ -152,7 +154,7 @@ function main = () {
 
 ## まとめ
 
-- `function 名前 = (引数) -> 戻り値の型 { ... }`で、関数を作ります。
+- `function 名前(引数) -> 戻り値の型 { ... }`で、関数を作ります。
 - `return 式`で値を返します。`->`を書かない関数は、値を返しません。
 - 関数の呼び出しは式で、評価すると戻り値になります。
 
@@ -168,11 +170,11 @@ function main = () {
 1つ目です。
 
 ```kururi
-function say_morning = (name: string) {
+function say_morning(name: string) {
     print("おはよう、${name}さん")
 }
 
-function main = () {
+function main() {
     say_morning("さくら")
 }
 ```
@@ -180,14 +182,14 @@ function main = () {
 2つ目です。
 
 ```kururi
-function bigger = (a: int, b: int) -> int {
+function bigger(a: int, b: int) -> int {
     if a > b {
         return a
     }
     return b
 }
 
-function main = () {
+function main() {
     print(bigger(3, 8))
 }
 ```
@@ -195,11 +197,11 @@ function main = () {
 3つ目です。
 
 ```kururi
-function triple = (n: int) -> int {
+function triple(n: int) -> int {
     return n * 3
 }
 
-function main = () {
+function main() {
     print(triple(5))
 }
 ```

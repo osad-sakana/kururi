@@ -1,15 +1,15 @@
-class Node = {
-    fields = {
+class Node {
+    fields {
       public value: int
       public next: Node? = null
     }
 
-    constructor = (value: int) {
+    constructor(value: int) {
         self.value = value
     }
 }
 
-function find_first_long = (words: string[]) -> string? {
+function find_first_long(words: string[]) -> string? {
     for w in words {
         if w.length > 3 {
             return w
@@ -18,7 +18,7 @@ function find_first_long = (words: string[]) -> string? {
     return null
 }
 
-function main = () {
+function main() {
     var name: string = input()
     var age: int = to_int(input())
     var found: string? = find_first_long([name, "ab", "abcdef"])

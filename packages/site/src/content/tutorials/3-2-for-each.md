@@ -26,7 +26,7 @@ words:
 3人の名前が入った配列に、あいさつをさせたいとします。位置を1つずつ書くと、こうなります。
 
 ```kururi
-function main = () {
+function main() {
     var names: string[] = ["さくら", "たろう", "はなこ"]
     print("こんにちは、${names[0]}さん")
     print("こんにちは、${names[1]}さん")
@@ -41,7 +41,7 @@ function main = () {
 ## やってみる
 
 ```kururi
-function main = () {
+function main() {
     var names: string[] = ["さくら", "たろう", "はなこ"]
     for name in names {
         print("こんにちは、${name}さん")
@@ -73,7 +73,7 @@ function main = () {
 繰り返しの中で変数を書き換えれば、合計を作れます。
 
 ```kururi
-function main = () {
+function main() {
     var scores: int[] = [80, 65, 90]
     var total: int = 0
     for score in scores {
@@ -99,7 +99,7 @@ function main = () {
 配列ではないものを`for`に渡してみます。
 
 ```kururi-error K0306
-function main = () {
+function main() {
     var count: int = 5
     for x in count {
         print(x)
@@ -131,7 +131,7 @@ function main = () {
 1つ目です。
 
 ```kururi
-function main = () {
+function main() {
     var foods: string[] = ["カレー", "すし", "ラーメン"]
     for food in foods {
         print("${food}が好き")
@@ -142,7 +142,7 @@ function main = () {
 2つ目です。`div(a, b)`は、整数の割り算です。
 
 ```kururi
-function main = () {
+function main() {
     var scores: int[] = [80, 65, 90]
     var total: int = 0
     for score in scores {

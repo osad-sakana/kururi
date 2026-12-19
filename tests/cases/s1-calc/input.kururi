@@ -1,7 +1,7 @@
 const TAX_RATE: float = 0.1
 var 合計: int = 0
 
-function main = () {
+function main() {
     var price: int = 1200
     var count: int = 3
     var total: int = price * count

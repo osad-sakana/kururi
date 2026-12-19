@@ -1,6 +1,6 @@
 const NAMES: string[] = ["apple", "banana"]
 
-function main = () {
+function main() {
     var fruits: string[] = ["apple", "banana"]
     fruits[1] = "melon"
     fruits.push("grape")

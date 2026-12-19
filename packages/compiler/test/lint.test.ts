@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest"
 import { compile } from "../src"
 
-const main = (body: string): string => `function main = () {\n${body}\n}\n`
+const main = (body: string): string => `function main() {\n${body}\n}\n`
 /** インデントの警告（K0607〜K0611）は、lint-indent.test.ts で調べる。ここでは見ない */
 const INDENT_CODES = new Set(["K0607", "K0608", "K0609", "K0610", "K0611"])
 const warningsOf = (source: string): string[] =>
@@ -37,16 +37,16 @@ describe("警告（K0601 使っていない変数 / K0602 実行されない行�
   it("入れ子のブロックの中の変数も調べる。for の変数・引数には出ない", () => {
     expect(warningsOf(main("  for i 3 times {\n    var x: int = i\n  }"))).toEqual(["K0601"])
     expect(warningsOf(main("  for i 3 times {\n    print(\"a\")\n  }"))).toEqual([])
-    expect(warningsOf("function f = (a: int) {\n}\nfunction main = () {\n  f(1)\n}\n")).toEqual([])
+    expect(warningsOf("function f(a: int) {\n}\nfunction main() {\n  f(1)\n}\n")).toEqual([])
   })
 
   it("クラスのメソッドと constructor の中も調べる", () => {
-    const source = "class A = {\n  constructor = () {\n    var x: int = 1\n  }\n  public method m = () {\n    var y: int = 2\n  }\n}\nfunction main = () {\n}\n"
+    const source = "class A {\n  constructor() {\n    var x: int = 1\n  }\n  public method m() {\n    var y: int = 2\n  }\n}\nfunction main() {\n}\n"
     expect(warningsOf(source)).toEqual(["K0601", "K0601"])
   })
 
   it("return・break・continue のあとの行は K0602", () => {
-    expect(warningsOf("function f = () -> int {\n  return 1\n  print(2)\n}\nfunction main = () {\n  f()\n}\n")).toEqual(["K0602"])
+    expect(warningsOf("function f() -> int {\n  return 1\n  print(2)\n}\nfunction main() {\n  f()\n}\n")).toEqual(["K0602"])
     expect(warningsOf(main("  while true {\n    break\n    print(1)\n  }"))).toEqual(["K0602"])
   })
 
@@ -67,7 +67,7 @@ describe("警告（K0603 値を使わない式 / K0604 値を返さない関数�
   it("関数の呼び出しを単独で書くのは警告しない", () => {
     expect(warningsOf(main('  print("a")'))).toEqual([])
     expect(warningsOf(main("  var xs: int[] = [1]\n  xs.push(2)\n  xs.remove_at(0)"))).toEqual([])
-    expect(warningsOf("function f = () {\n}\nfunction main = () {\n  f()\n}\n")).toEqual([])
+    expect(warningsOf("function f() {\n}\nfunction main() {\n  f()\n}\n")).toEqual([])
   })
 
   it("値を返さない関数の値を使うと K0604", () => {
@@ -78,7 +78,7 @@ describe("警告（K0603 値を使わない式 / K0604 値を返さない関数�
 
   it("値を返す関数の値を使うのは警告しない", () => {
     expect(warningsOf(main('  var n: int = to_int("1")\n  print(n)'))).toEqual([])
-    expect(warningsOf("function f = () -> int {\n  return 1\n}\nfunction main = () {\n  print(f())\n}\n")).toEqual([])
+    expect(warningsOf("function f() -> int {\n  return 1\n}\nfunction main() {\n  print(f())\n}\n")).toEqual([])
   })
 })
 
@@ -89,7 +89,7 @@ describe("警告（K0605 出口のない while true / K0606 条件が変わら�
 
   it("while true でも、break か return があれば警告しない。入れ子の繰り返しの break は数えない", () => {
     expect(warningsOf(main('  var n: int = 0\n  while true {\n    n += 1\n    if n > 3 {\n      break\n    }\n  }'))).toEqual([])
-    expect(warningsOf("function f = () -> int {\n  while true {\n    return 1\n  }\n}\n" + main(""))).toEqual([])
+    expect(warningsOf("function f() -> int {\n  while true {\n    return 1\n  }\n}\n" + main(""))).toEqual([])
     expect(warningsOf(main('  while true {\n    for i 3 times {\n      break\n    }\n  }'))).toEqual(["K0605"])
   })
 
@@ -102,7 +102,7 @@ describe("警告（K0605 出口のない while true / K0606 条件が変わら�
     expect(warningsOf(main("  var i: int = 0\n  while i < 10 {\n    i += 1\n  }"))).toEqual([])
     expect(warningsOf(main("  var xs: int[] = [1, 2]\n  while xs.length > 0 {\n    xs.remove_at(0)\n  }"))).toEqual([])
     expect(warningsOf(main("  var xs: int[] = [1, 0]\n  var i: int = 0\n  while xs[i] != 0 {\n    xs[i] = 0\n  }"))).toEqual([])
-    const cls = "class C = {\n  fields = {\n    public n: int = 0\n  }\n  public method up = () {\n    self.n += 1\n  }\n}\n"
+    const cls = "class C {\n  fields {\n    public n: int = 0\n  }\n  public method up() {\n    self.n += 1\n  }\n}\n"
     expect(warningsOf(cls + main("  var c: C = new C()\n  while c.n < 3 {\n    c.up()\n  }"))).toEqual([])
   })
 
@@ -113,18 +113,18 @@ describe("警告（K0605 出口のない while true / K0606 条件が変わら�
   it("条件に input / random / 自作の関数があれば警告しない", () => {
     expect(warningsOf(main('  while input() != "q" {\n    print("a")\n  }'))).toEqual([])
     expect(warningsOf(main("  while random(1, 6) != 6 {\n    print(1)\n  }"))).toEqual([])
-    expect(warningsOf("function is_ok = () -> boolean {\n  return true\n}\n" + main("  while is_ok() {\n    print(1)\n  }"))).toEqual([])
+    expect(warningsOf("function is_ok() -> boolean {\n  return true\n}\n" + main("  while is_ok() {\n    print(1)\n  }"))).toEqual([])
   })
 
   it("自作の関数がトップレベルの var を書き換えるかもしれないときは、警告しない", () => {
-    const source = "var count: int = 0\nfunction bump = () {\n  count += 1\n}\n" + main("  while count < 3 {\n    bump()\n  }")
+    const source = "var count: int = 0\nfunction bump() {\n  count += 1\n}\n" + main("  while count < 3 {\n    bump()\n  }")
     expect(warningsOf(source)).toEqual([])
   })
 
   it("クラスのメソッドの中の self も見る", () => {
-    const ok = "class C = {\n  fields = {\n    public n: int = 0\n  }\n  public method run = () {\n    while self.n < 3 {\n      self.n += 1\n    }\n  }\n}\n" + main("")
+    const ok = "class C {\n  fields {\n    public n: int = 0\n  }\n  public method run() {\n    while self.n < 3 {\n      self.n += 1\n    }\n  }\n}\n" + main("")
     expect(warningsOf(ok)).toEqual([])
-    const bad = "class C = {\n  fields = {\n    public n: int = 0\n  }\n  public method run = () {\n    while self.n < 3 {\n      print(1)\n    }\n  }\n}\n" + main("")
+    const bad = "class C {\n  fields {\n    public n: int = 0\n  }\n  public method run() {\n    while self.n < 3 {\n      print(1)\n    }\n  }\n}\n" + main("")
     expect(warningsOf(bad)).toEqual(["K0606"])
   })
 })

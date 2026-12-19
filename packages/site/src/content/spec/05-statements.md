@@ -18,7 +18,7 @@ summary: 文の4つの種類と、それぞれの書き方。変数、代入、i
 式だけを書いた文です。関数やメソッドの呼び出しを、結果を使わずに書くときに使います。
 
 ```kururi
-function main = () {
+function main() {
     var xs: int[] = []
     xs.push(1)
     print(xs)
@@ -28,7 +28,7 @@ function main = () {
 呼び出し以外の式、たとえば`1 + 2`だけの文も書けます。ただし値が使われないので、警告になります。
 
 ```kururi-warning K0603
-function main = () {
+function main() {
     var a: int = 1
     a == 2
 }
@@ -39,7 +39,7 @@ function main = () {
 ### 変数と定数
 
 ```kururi
-function main = () {
+function main() {
     var count: int = 0
     const LIMIT: int = 10
     count = count + 1
@@ -61,7 +61,7 @@ function main = () {
 代入は式ではないので、`if x = 1 { ... }`のように条件の中には書けません。条件には`==`を使います。
 
 ```kururi-error K0111
-function main = () {
+function main() {
     var x: int = 1
     if x = 1 {
         print(x)
@@ -76,7 +76,7 @@ function main = () {
 ### if
 
 ```kururi
-function main = () {
+function main() {
     var score: int = 75
     if score >= 90 {
         print("とてもよい")
@@ -95,7 +95,7 @@ function main = () {
 条件が`true`のあいだ、`{ }`の中を繰り返します。
 
 ```kururi
-function main = () {
+function main() {
     var n: int = 1
     while n < 100 {
         n = n * 2
@@ -109,7 +109,7 @@ function main = () {
 `for 変数 回数 times { ... }`と書きます。変数は`0`から`回数 - 1`まで、1つずつ増えます。
 
 ```kururi
-function main = () {
+function main() {
     for i 3 times {
         print(i)
     }
@@ -125,7 +125,7 @@ function main = () {
 `for 変数 in 配列 { ... }`と書くと、配列の要素を先頭から1つずつ取り出します。
 
 ```kururi
-function main = () {
+function main() {
     var names: string[] = ["a", "b"]
     for name in names {
         print(name)
@@ -140,7 +140,7 @@ function main = () {
 `break`は繰り返し全体を、`continue`は今回の周回だけを終えます。どちらも、繰り返しの外では使えません。
 
 ```kururi
-function main = () {
+function main() {
     for i 10 times {
         if i == 2 {
             continue

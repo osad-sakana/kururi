@@ -9,7 +9,7 @@ help: 外から使うものは public、クラスの中だけで使うものは 
 error[K0409]: メソッド「bark」に、public か private が書かれていません
   --> input.kururi:11:5
    |
-11 |     method bark = () {
+11 |     method bark() {
    |     ^^^^^^ public か private を書きます
    |
 help: 外から使うものは public、クラスの中だけで使うものは private を付けます。迷ったら private にします

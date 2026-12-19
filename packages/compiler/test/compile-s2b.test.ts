@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest"
 import { compile } from "../src"
 
-const main = (body: string): string => `function main = () {\n${body}\n}\n`
+const main = (body: string): string => `function main() {\n${body}\n}\n`
 const codesOf = (source: string): string[] => compile(source).diagnostics.map((d) => d.code)
 const pyOf = (body: string): string => {
   const { python, diagnostics } = compile(main(body))
@@ -85,7 +85,7 @@ describe("compile (S2b): 診断", () => {
     expect(codesOf(main("  var a: int[] = [1]\n  print(a)"))).toEqual([])
     expect(codesOf(main("  var a: int[] = [1]\n  print(\"${a}\")"))).toEqual([])
     expect(codesOf(main("  var a: int[] = [1]\n  print(to_string(a))"))).toEqual([])
-    expect(codesOf("class A = {\n}\n" + main("  var a: A[] = [new A()]\n  print(a)"))).toEqual(["K0313"])
+    expect(codesOf("class A {\n}\n" + main("  var a: A[] = [new A()]\n  print(a)"))).toEqual(["K0313"])
   })
 
   it("使えないメンバ・添字は K0317 / K0319", () => {

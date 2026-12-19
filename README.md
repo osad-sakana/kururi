@@ -16,26 +16,26 @@ AI が書く時代に、コードを読む力を育てる言語です。
 ```kururi
 const GREETING: string = "こんにちは"
 
-class Dog = {
-    fields = {
+class Dog {
+    fields {
         private name: string
         public age: int = 0
     }
 
-    constructor = (name: string) {
+    constructor(name: string) {
         self.name = name
     }
 
-    public method bark = () {
+    public method bark() {
         print("${GREETING}、${self.name} です")
     }
 }
 
-function add = (a: int, b: int) -> int {
+function add(a: int, b: int) -> int {
     return a + b
 }
 
-function main = () {
+function main() {
     var dog: Dog = new Dog("ポチ")
     var total: int = 0
     for i 3 times {

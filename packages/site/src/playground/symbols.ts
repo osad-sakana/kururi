@@ -60,9 +60,9 @@ const STRING_MEMBERS: Readonly<Record<string, string>> = {
 
 const VAR = /^\s*(var|const)\s+([\p{L}_][\p{L}\p{N}_]*)\s*:\s*([^=\n]+?)\s*(?:=|$)/u
 const FIELD = /^\s*(public|private)\s+([\p{L}_][\p{L}\p{N}_]*)\s*:\s*([^=\n]+?)\s*(?:=|$)/u
-const FUNCTION = /^\s*function\s+([\p{L}_][\p{L}\p{N}_]*)\s*=\s*\(([^)]*)\)\s*(?:->\s*([^\s{]+))?/u
-const METHOD = /^\s*(?:(public|private)\s+)?method\s+([\p{L}_][\p{L}\p{N}_]*)\s*=\s*\(([^)]*)\)\s*(?:->\s*([^\s{]+))?/u
-const CONSTRUCTOR = /^\s*constructor\s*=\s*\(([^)]*)\)/u
+const FUNCTION = /^\s*function\s+([\p{L}_][\p{L}\p{N}_]*)\s*\(([^)]*)\)\s*(?:->\s*([^\s{]+))?/u
+const METHOD = /^\s*(?:(public|private)\s+)?method\s+([\p{L}_][\p{L}\p{N}_]*)\s*\(([^)]*)\)\s*(?:->\s*([^\s{]+))?/u
+const CONSTRUCTOR = /^\s*constructor\s*\(([^)]*)\)/u
 const CLASS = /^class\s+([\p{L}_][\p{L}\p{N}_]*)/u
 const PARAM = /([\p{L}_][\p{L}\p{N}_]*)\s*:\s*([^,]+)/gu
 

@@ -11,10 +11,9 @@ function chipsOf(source: string, withBrackets = false): string[] {
 
 describe("syntaxChips", () => {
   it("予約語と代入の記号にだけ、種類ごとにチップを付ける", () => {
-    const source = ["function add = (a: int, b: int) -> int {", "    var total: int = a + b", "    return total", "}"].join("\n")
+    const source = ["function add(a: int, b: int) -> int {", "    var total: int = a + b", "    return total", "}"].join("\n")
     expect(chipsOf(source)).toEqual([
       "1:function:function",
-      "1:=:assign",
       "1:->:assign",
       "2:var:var",
       "2:=:assign",
@@ -36,7 +35,7 @@ describe("syntaxChips", () => {
   })
 
   it("役割ごとに種類が分かれる", () => {
-    const source = ["class Dog = {", "    private name: string", "}", "for i 3 times {", "    if x { break }", "}", "self.name = not y or z"].join("\n")
+    const source = ["class Dog {", "    private name: string", "}", "for i 3 times {", "    if x { break }", "}", "self.name = not y or z"].join("\n")
     expect(chipsOf(source).filter((c) => !c.endsWith(":assign"))).toEqual([
       "1:class:class",
       "2:private:class",
@@ -64,13 +63,19 @@ describe("syntaxChips", () => {
     expect(chipsOf("xs.print(printer, my_input)")).toEqual([])
   })
 
-  it("fields は、行頭で = が続くときだけ付ける", () => {
-    expect(chipsOf("    fields = {")).toEqual(["1:fields:class", "1:=:assign"])
+  it("空白なしで隣り合うかっこは、1 つのチップにつなぐ。空白があればつなげない", () => {
+    expect(chipsOf("function main() {", true)).toEqual(["1:function:function", "1:():bracket", "1:{:bracket"])
+    expect(chipsOf("f(a)(b) { }", true)).toEqual(["1:(:bracket", "1:)(:bracket", "1:):bracket", "1:{:bracket", "1:}:bracket"])
+  })
+
+  it("fields は、行頭で { が続くときだけ付ける", () => {
+    expect(chipsOf("    fields {")).toEqual(["1:fields:class"])
+    expect(chipsOf("    fields: int")).toEqual([])
     expect(chipsOf("var fields: int = 1")).toEqual(["1:var:var", "1:=:assign"])
   })
 
   it("かっこ（丸・波・角）にも付ける。文字列の中には付けない", () => {
-    expect(chipsOf("f(xs[0]) {", true)).toEqual(["1:(:bracket", "1:[:bracket", "1:]:bracket", "1:):bracket", "1:{:bracket"])
+    expect(chipsOf("f(xs[0]) {", true)).toEqual(["1:(:bracket", "1:[:bracket", "1:]):bracket", "1:{:bracket"])
     expect(chipsOf('print("(${a[0]})")', true)).toEqual(["1:print:builtin", "1:(:bracket", "1:[:bracket", "1:]:bracket", "1:):bracket"])
   })
 

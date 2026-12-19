@@ -162,13 +162,13 @@ export const DIAGNOSTIC_CATALOG = {
     severity: "error",
     message: () => "fields は 1 つのクラスに 1 回だけ、constructor と method より前に書きます",
     label: () => "ここには書けません",
-    hint: () => "フィールドを fields = { ... } の 1 か所にまとめて、クラスの先頭に置いてください",
+    hint: () => "フィールドを fields { ... } の 1 か所にまとめて、クラスの先頭に置いてください",
   },
   K0110: {
     code: "K0110",
     severity: "error",
     message: ({ text = "" }) => `トップレベルに「${text}」は書けません`,
-    hint: () => "トップレベルに書けるのは function、class、var、const だけです。プログラムは function main = () { ... } の中から始まるので、文はその中に書いてください",
+    hint: () => "トップレベルに書けるのは function、class、var、const だけです。プログラムは function main() { ... } の中から始まるので、文はその中に書いてください",
   },
   K0201: {
     code: "K0201",
@@ -195,7 +195,7 @@ export const DIAGNOSTIC_CATALOG = {
     code: "K0204",
     severity: "error",
     message: () => "main 関数がありません",
-    hint: () => "function main = () { ... } を書いてください。プログラムはここから始まります",
+    hint: () => "function main() { ... } を書いてください。プログラムはここから始まります",
   },
   K0205: {
     code: "K0205",
@@ -242,9 +242,9 @@ export const DIAGNOSTIC_CATALOG = {
   K0207: {
     code: "K0207",
     severity: "error",
-    message: () => "main は「function main = () { ... }」と書きます",
+    message: () => "main は「function main() { ... }」と書きます",
     label: () => "ここが違います",
-    hint: () => "main には引数も戻り値も付けられません（function main = () { ... } と書きます）",
+    hint: () => "main には引数も戻り値も付けられません（function main() { ... } と書きます）",
   },
   K0208: {
     code: "K0208",

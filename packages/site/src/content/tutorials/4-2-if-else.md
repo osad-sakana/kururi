@@ -30,7 +30,7 @@ words:
 ## やってみる
 
 ```kururi
-function main = () {
+function main() {
     var score: int = 75
 
     if score >= 90 {
@@ -93,7 +93,7 @@ function main = () {
 `else`のない`if`は、条件が成り立たなければ何もしません。
 
 ```kururi
-function main = () {
+function main() {
     var temperature: int = 32
     print("今日は、${temperature}度")
     if temperature >= 30 {
@@ -110,7 +110,7 @@ function main = () {
 `and`や`or`で組み合わせた条件も書けます。
 
 ```kururi
-function main = () {
+function main() {
     var age: int = 15
     var has_ticket: boolean = true
     if age < 18 and has_ticket {
@@ -126,7 +126,7 @@ function main = () {
 条件に、`boolean`ではなく数を書いてみます。
 
 ```kururi-error K0306
-function main = () {
+function main() {
     var score: int = 75
     if score {
         print("合格")
@@ -143,7 +143,7 @@ function main = () {
 `if x = 1 {`と書いてしまう間違いもよくあります。そのときは、条件の中に`=`は書けないと教えてくれます。
 
 ```kururi-error K0111
-function main = () {
+function main() {
     var x: int = 1
     if x = 1 {
         print("1です")
@@ -169,7 +169,7 @@ function main = () {
 1つ目です。
 
 ```kururi
-function main = () {
+function main() {
     var age: int = 25
     if age >= 20 {
         print("大人")
@@ -182,7 +182,7 @@ function main = () {
 2つ目です。
 
 ```kururi
-function main = () {
+function main() {
     var number: int = 7
     if number % 2 == 0 {
         print("偶数")
@@ -195,7 +195,7 @@ function main = () {
 3つ目です。
 
 ```kururi
-function main = () {
+function main() {
     var score: int = 120
     if score < 0 or score > 100 {
         print("おかしな点数")

@@ -17,7 +17,7 @@ summary: プログラム全体の形、main、文の区切り、コメント、�
 ```kururi
 const GREETING: string = "こんにちは"
 
-function main = () {
+function main() {
     print(GREETING)
 }
 ```
@@ -27,13 +27,13 @@ function main = () {
 ```kururi-error K0110
 print("こんにちは")
 
-function main = () {
+function main() {
 }
 ```
 
 ## main
 
-`function main = () { ... }`が、プログラムの入口です。必ず1つ書きます。
+`function main() { ... }`が、プログラムの入口です。必ず1つ書きます。
 
 プログラムには、「宣言する場所」（関数の外）と「実行する場所」（`main`の中）があります。この2つを分けておくと、「何があるか」と「何をするか」を別々に考えられます。
 
@@ -52,7 +52,7 @@ function main = () {
 - `,`と`.`
 
 ```kururi
-function main = () {
+function main() {
     var total: int = 1 +
         2 +
         3
@@ -66,7 +66,7 @@ function main = () {
 
 ```kururi
 // 行の終わりまでがコメント
-function main = () {
+function main() {
     /* ここから、ここまでがコメント
        何行にまたがってもよい（入れ子にはできない） */
     print("hello") // 文のあとにも書ける
@@ -94,11 +94,11 @@ function main = () {
 ```kururi
 const IS_DEBUG: boolean = false
 
-function is_even = (n: int) -> boolean {
+function is_even(n: int) -> boolean {
     return n % 2 == 0
 }
 
-function main = () {
+function main() {
     var has_items: boolean = true
     print(is_even(4) and has_items)
     print(IS_DEBUG)
@@ -106,7 +106,7 @@ function main = () {
 ```
 
 ```kururi-error K0507
-function main = () {
+function main() {
     var ready: boolean = true
     print(ready)
 }
@@ -119,7 +119,7 @@ function main = () {
 - 全角の英数字や半角のカタカナなど、正規化で形が変わる文字は使えない。
 
 ```kururi-error K0506
-function main = () {
+function main() {
     var totalCount: int = 0
     print(totalCount)
 }

@@ -1,4 +1,4 @@
-function main = () {
+function main() {
     var is_a: boolean = true
     if is_a && false || !is_a {
         print("x")

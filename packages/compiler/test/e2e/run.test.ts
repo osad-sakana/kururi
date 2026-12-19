@@ -32,7 +32,7 @@ function run(source: string): string {
   return execFileSync(python as string, ["-c", code], { encoding: "utf8" })
 }
 
-const main = (body: string): string => `function main = () {\n${body}\n}\n`
+const main = (body: string): string => `function main() {\n${body}\n}\n`
 
 describe.skipIf(python === undefined)("E2E: 生成した Python を 3.12 で実行する", () => {
   it("hello", () => {
@@ -90,7 +90,7 @@ describe.skipIf(python === undefined)("E2E: 制御構文", () => {
   })
 
   it("global 宣言でトップレベルの変数を更新できる", () => {
-    expect(run(`var total: int = 0\nfunction main = () {\n  for i 4 times {\n    total += i\n  }\n  print(total)\n}\n`)).toBe("6\n")
+    expect(run(`var total: int = 0\nfunction main() {\n  for i 4 times {\n    total += i\n  }\n  print(total)\n}\n`)).toBe("6\n")
   })
 
   it("float への代入は float になる", () => {
@@ -129,18 +129,18 @@ describe.skipIf(python === undefined)("E2E: 配列", () => {
 describe.skipIf(python === undefined)("E2E: 関数", () => {
   it("再帰（階乗とフィボナッチ）", () => {
     const out = run(
-      `function fact = (n: int) -> int {\n  if n <= 1 {\n    return 1\n  }\n  return n * fact(n - 1)\n}\nfunction fib = (n: int) -> int {\n  if n < 2 { return n }\n  return fib(n - 1) + fib(n - 2)\n}\n${main("  print(fact(10))\n  print(fib(15))")}`,
+      `function fact(n: int) -> int {\n  if n <= 1 {\n    return 1\n  }\n  return n * fact(n - 1)\n}\nfunction fib(n: int) -> int {\n  if n < 2 { return n }\n  return fib(n - 1) + fib(n - 2)\n}\n${main("  print(fact(10))\n  print(fib(15))")}`,
     )
     expect(out).toBe("3628800\n610\n")
   })
 
   it("float の引数・戻り値", () => {
-    expect(run(`function half = (x: float) -> float {\n  return x / 2\n}\nfunction one = () -> float {\n  return 1\n}\n${main("  print(half(5))\n  print(one())")}`)).toBe("2.5\n1.0\n")
+    expect(run(`function half(x: float) -> float {\n  return x / 2\n}\nfunction one() -> float {\n  return 1\n}\n${main("  print(half(5))\n  print(one())")}`)).toBe("2.5\n1.0\n")
   })
 
   it("配列を渡して書き換える・グローバルを更新する", () => {
     const out = run(
-      `var calls: int = 0\nfunction add_all = (xs: int[], v: int) {\n  calls += 1\n  for i xs.length times {\n    xs[i] += v\n  }\n}\n${main("  var a: int[] = [1, 2]\n  add_all(a, 10)\n  add_all(a, 1)\n  print(a[0] + a[1])\n  print(calls)")}`,
+      `var calls: int = 0\nfunction add_all(xs: int[], v: int) {\n  calls += 1\n  for i xs.length times {\n    xs[i] += v\n  }\n}\n${main("  var a: int[] = [1, 2]\n  add_all(a, 10)\n  add_all(a, 1)\n  print(a[0] + a[1])\n  print(calls)")}`,
     )
     expect(out).toBe("25\n2\n")
   })
@@ -149,21 +149,21 @@ describe.skipIf(python === undefined)("E2E: 関数", () => {
 describe.skipIf(python === undefined)("E2E: クラス", () => {
   it("PLAN のクラスの例", () => {
     const out = run(
-      `class Player = {\n  fields = {\n    private name: string\n    public age: int = 20\n    private nickname: string = "none"\n  }\n  constructor = (name: string) {\n    self.name = name\n  }\n  public method run = () {\n    self.draw()\n    self.age += 1\n  }\n  public method show = () -> string {\n    return "\${self.name} (\${self.age}) \${self.nickname}"\n  }\n  private method draw = () {\n    print("draw")\n  }\n}\n${main('  var pl: Player = new Player("taro")\n  pl.run()\n  print(pl.show())')}`,
+      `class Player {\n  fields {\n    private name: string\n    public age: int = 20\n    private nickname: string = "none"\n  }\n  constructor(name: string) {\n    self.name = name\n  }\n  public method run() {\n    self.draw()\n    self.age += 1\n  }\n  public method show() -> string {\n    return "\${self.name} (\${self.age}) \${self.nickname}"\n  }\n  private method draw() {\n    print("draw")\n  }\n}\n${main('  var pl: Player = new Player("taro")\n  pl.run()\n  print(pl.show())')}`,
     )
     expect(out).toBe("draw\ntaro (21) none\n")
   })
 
   it("配列のフィールドはインスタンスごとに別になる", () => {
     const out = run(
-      `class Bag = {\n  fields = {\n    private items: int[] = []\n  }\n  public method add = (v: int) {\n    self.items.push(v)\n  }\n  public method size = () -> int {\n    return self.items.length\n  }\n}\n${main("  var a: Bag = new Bag()\n  var b: Bag = new Bag()\n  a.add(1)\n  a.add(2)\n  b.add(9)\n  print(a.size())\n  print(b.size())")}`,
+      `class Bag {\n  fields {\n    private items: int[] = []\n  }\n  public method add(v: int) {\n    self.items.push(v)\n  }\n  public method size() -> int {\n    return self.items.length\n  }\n}\n${main("  var a: Bag = new Bag()\n  var b: Bag = new Bag()\n  a.add(1)\n  a.add(2)\n  b.add(9)\n  print(a.size())\n  print(b.size())")}`,
     )
     expect(out).toBe("2\n1\n")
   })
 
   it("クラスのリストと再帰的な型", () => {
     const out = run(
-      `class Counter = {\n  fields = {\n    public n: int = 0\n  }\n  public method inc = () -> Counter {\n    self.n += 1\n    return self\n  }\n}\n${main("  var cs: Counter[] = [new Counter(), new Counter()]\n  for c in cs {\n    c.inc().inc()\n  }\n  print(cs[0].n + cs[1].n)")}`,
+      `class Counter {\n  fields {\n    public n: int = 0\n  }\n  public method inc() -> Counter {\n    self.n += 1\n    return self\n  }\n}\n${main("  var cs: Counter[] = [new Counter(), new Counter()]\n  for c in cs {\n    c.inc().inc()\n  }\n  print(cs[0].n + cs[1].n)")}`,
     )
     expect(out).toBe("4\n")
   })
@@ -179,7 +179,7 @@ describe.skipIf(python === undefined)("E2E: null・組み込み", () => {
 
   it("絞り込みと連結リスト", () => {
     const out = run(
-      `class Node = {\n  fields = {\n    public value: int\n    public next: Node? = null\n  }\n  constructor = (value: int) {\n    self.value = value\n  }\n}\n${main("  var head: Node = new Node(1)\n  head.next = new Node(2)\n  var cur: Node? = head\n  var sum: int = 0\n  while cur != null {\n    sum += cur.value\n    cur = cur.next\n  }\n  print(sum)")}`,
+      `class Node {\n  fields {\n    public value: int\n    public next: Node? = null\n  }\n  constructor(value: int) {\n    self.value = value\n  }\n}\n${main("  var head: Node = new Node(1)\n  head.next = new Node(2)\n  var cur: Node? = head\n  var sum: int = 0\n  while cur != null {\n    sum += cur.value\n    cur = cur.next\n  }\n  print(sum)")}`,
     )
     expect(out).toBe("3\n")
   })

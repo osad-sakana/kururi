@@ -1,4 +1,4 @@
-function main = () {
+function main() {
     var s: string? = null
     var n: int = s
     var m: int = null

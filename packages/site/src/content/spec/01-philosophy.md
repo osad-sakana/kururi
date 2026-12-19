@@ -11,7 +11,7 @@ Kururiは、プログラミングの<strong>概念を学ぶこと</strong>に絞
 Kururiでは、関数の呼び出しはすべて式です。式は、評価すると値になります。
 
 ```kururi
-function main = () {
+function main() {
     print(1 + 2 * 3)
     print(to_int("12") + 1)
 }

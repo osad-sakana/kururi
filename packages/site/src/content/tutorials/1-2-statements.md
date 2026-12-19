@@ -31,7 +31,7 @@ words:
 次のコードを書き写して、実行してみてください。
 
 ```kururi
-function main = () {
+function main() {
     print("おはよう")
     print("今日もがんばろう")
     print("いってらっしゃい")
@@ -72,7 +72,7 @@ function main = () {
 文の順番を入れ替えると、くるりんが話す順番も入れ替わります。
 
 ```kururi
-function main = () {
+function main() {
     print("いってらっしゃい")
     print("今日もがんばろう")
     print("おはよう")
@@ -82,7 +82,7 @@ function main = () {
 プログラムにメモを残したいときは、<strong>コメント</strong>を使います。`//`から行の終わりまでは、実行されません。
 
 ```kururi
-function main = () {
+function main() {
     // あいさつの順番を決める
     print("おはよう")
     print("いってらっしゃい")
@@ -94,7 +94,7 @@ function main = () {
 1つの文は1行に書きます。2つの文を、同じ行に書いてみます。
 
 ```kururi-error K0101
-function main = () {
+function main() {
     print("おはよう") print("いってらっしゃい")
 }
 ```
@@ -119,7 +119,7 @@ function main = () {
 2. 次のコードを実行する前に、くるりんが話す順番を予想してください。
 
    ```kururi
-   function main = () {
+   function main() {
        print("3")
        print("1")
        print("2")
@@ -136,7 +136,7 @@ function main = () {
 1つ目の例です。
 
 ```kururi
-function main = () {
+function main() {
     print("はじめまして")
     print("わたしは、さくらです")
     print("よろしくお願いします")

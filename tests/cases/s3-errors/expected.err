@@ -9,7 +9,7 @@ help: 初期値に使えるのは、リテラル・演算・const・組み込み
 error[K0322]: 関数「is_valid」は boolean の値を返す関数なのに、return しない道があります
  --> input.kururi:7:10
   |
-7 | function is_valid = (n: int, label: string) -> boolean {
+7 | function is_valid(n: int, label: string) -> boolean {
   |          ^^^^^^^^ ここで関数が終わってしまうことがあります
   |
 help: if / else のすべての場合と、関数の最後に return を書いてください

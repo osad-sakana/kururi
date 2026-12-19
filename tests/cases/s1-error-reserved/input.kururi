@@ -1,4 +1,4 @@
-function main = () {
+function main() {
     var class: int = 1
     var lambda: int = 2
     var ｘ: int = 3

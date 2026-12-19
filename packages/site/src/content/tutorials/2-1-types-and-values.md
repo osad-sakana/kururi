@@ -27,7 +27,7 @@ words:
 `1 + 2`と`"1" + "2"`を、くるりんに計算させてみます。見た目はよく似ています。
 
 ```kururi
-function main = () {
+function main() {
     print(1 + 2)
     print("1" + "2")
 }
@@ -45,7 +45,7 @@ function main = () {
 ## やってみる
 
 ```kururi
-function main = () {
+function main() {
     print(42)
     print(3.14)
     print("42")
@@ -86,7 +86,7 @@ function main = () {
 `/`は、割り切れなくても小数で答えます。`int`と`float`を混ぜた計算は、答えが`float`になります。
 
 ```kururi
-function main = () {
+function main() {
     print(10 / 4)
     print(1 + 2.5)
     print("くる" + "りん")
@@ -104,7 +104,7 @@ function main = () {
 数と文字を、`+`でつなげてみます。
 
 ```kururi-error K0302
-function main = () {
+function main() {
     print("年齢は" + 20)
 }
 ```
@@ -133,7 +133,7 @@ function main = () {
 1つ目です。
 
 ```kururi
-function main = () {
+function main() {
     print("くる" + "くる" + "りん")
 }
 ```
@@ -141,7 +141,7 @@ function main = () {
 2つ目です。
 
 ```kururi
-function main = () {
+function main() {
     print("わたしは、${10 + 5}歳です")
 }
 ```

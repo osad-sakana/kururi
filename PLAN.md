@@ -55,7 +55,7 @@ Kururi は、**概念を学ぶことに特化した、最初の言語**である
 
 ### 扱わないもの
 
-ラムダ・クロージャ・関数を値として扱う機能（関数は `function 名前 = (...) -> 型 { }` の宣言形式のみ）、ジェネリクス、非同期、ライブラリ、性能、継承・ポリモーフィズム（入口としてはカプセル化まで。必要になったら後の段階で検討）。実用言語になることは目指さない。
+ラムダ・クロージャ・関数を値として扱う機能（関数は `function 名前(...) -> 型 { }` の宣言形式のみ）、ジェネリクス、非同期、ライブラリ、性能、継承・ポリモーフィズム（入口としてはカプセル化まで。必要になったら後の段階で検討）。実用言語になることは目指さない。
 
 ### 強み
 
@@ -129,13 +129,13 @@ if nickname != null {
 }
 
 // 関数宣言（TypeScript 風の戻り値型注釈）
-function greet = (name: string) -> string {
+function greet(name: string) -> string {
   return "こんにちは、" + name
 }
 
 // クラス宣言（フィールド・メソッドとも public か private を必ず書く。書き忘れは K0409）
-class Player = {
-  fields = {
+class Player {
+  fields {
     private name: string
     public age: int = 20
     private nickname: string? = null     // T? で初期値がなければ null
@@ -143,22 +143,22 @@ class Player = {
 
   // コンストラクタ（Python の __init__ に相当）
   // new Player("taro") と書くと自動で呼ばれる。省略すると引数なしの new Player() が使える
-  constructor = (name: string) {
+  constructor(name: string) {
     self.name = name
   }
 
   // 外から呼びたいメソッドだけ public
-  public method run = () {
+  public method run() {
     self.draw()
     self.update()
   }
 
-  private method draw = ()   { /* private */ }
-  private method update = () { /* private */ }
+  private method draw()   { /* private */ }
+  private method update() { /* private */ }
 }
 
 // エントリポイントは必ず main()
-function main = () {
+function main() {
   var pl: Player = new Player("taro")
   pl.run()
 }
@@ -285,7 +285,7 @@ Kururi に書いた見た目のとおりに表示する。
 | `` `a ${x}` `` | `f"a {x}"`（文字としての `{` `}` は `{{` `}}` にする） |
 | `for x in xs { }` | `for x in xs:` |
 | `function f(a: int): int` | `def f(a):`（型は消える） |
-| `constructor = (...)` | `def __init__(self, ...):`（フィールドの初期値を先頭に出す） |
+| `constructor(...)` | `def __init__(self, ...):`（フィールドの初期値を先頭に出す） |
 | `new Player("taro")` | `Player("taro")` |
 | 空の本体 `{ }` | `pass` |
 | 関数内でのトップレベル `var` への代入 | 関数の先頭に `global x` |
@@ -404,7 +404,7 @@ kururi/
 | スライス | 内容 | 完了の目安 |
 |---|---|---|
 | S0 | 土台：リポジトリ、診断の仕組み、エラーコードの体系、ゴールデンテストの枠 | `kururi check` が空ファイルで動く |
-| S1 | `print`、`var`/`const`、`int`/`float`/`string`/`boolean`、四則演算、`to_string`、文字列補間、**引数なしの `function main = () { }`**、`if __name__`、`kururi run`（最小） | `print("hello")` と簡単な計算が実行できる |
+| S1 | `print`、`var`/`const`、`int`/`float`/`string`/`boolean`、四則演算、`to_string`、文字列補間、**引数なしの `function main() { }`**、`if __name__`、`kururi run`（最小） | `print("hello")` と簡単な計算が実行できる |
 | S2a | `if`/`else if`/`else`、`while`、`for i in a..b`、`break`/`continue`、複合代入 | **example.kururi が正しい出力で動く** |
 | S2b | 配列、`for`、`push`/`remove_at`/`length`、文字列の添字 | 配列を使う例が動く |
 | S3 | 関数（引数・戻り値）、型検査、`return` 抜けの検出、シャドーイング禁止、トップレベル変数と `global` | 再帰（階乗など）が動く |
@@ -457,12 +457,12 @@ kururi/
 目的は「障壁なく学ぶ」こと。宣言を「種類 名前 = 中身」の形にそろえ、Python と違う書き方を減らした。
 
 - 変数 `var`（`let` をやめた）。型は `名前: 型` で変数・引数・フィールドに共通。
-- 関数 `function f = (a: int) -> int { }`。戻り値がなければ `->` を省く。
-- クラス `class C = { }`、`constructor = (...) { }`。継承 `class D = (C) { }` は予約のみ（K0002）。
+- 関数 `function f(a: int) -> int { }`。戻り値がなければ `->` を省く。
+- クラス `class C { }`、`constructor(...) { }`。継承 `class D(C) { }` は予約のみ（K0002）。
 - ループ：`for i in 0..10`（範囲）と `for x in xs`（配列）の 2 つに統一。`repeat` / `foreach` はやめた。
 - 分岐：`else if`（`elseif` をやめた）。
 - 古い書き方は K0114 で「新しい書き方はこうです」と案内する。
-- クラスの中は `fields = { ... }`（データ）、`constructor = (...) { }`（作り方）、`method 名前 = (...) { }`（動き）の 3 部構成。`fields` は 1 回だけ、constructor と method より前（K0115）。クラスの直下にフィールドを書いたり、クラスの中で `function` と書いたりすると K0114 で案内する。
+- クラスの中は `fields { ... }`（データ）、`constructor(...) { }`（作り方）、`method 名前(...) { }`（動き）の 3 部構成。`fields` は 1 回だけ、constructor と method より前（K0115）。クラスの直下にフィールドを書いたり、クラスの中で `function` と書いたりすると K0114 で案内する。
 
 ### S11：学習向けの見直し
 

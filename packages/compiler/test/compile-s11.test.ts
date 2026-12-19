@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest"
 import { compile } from "../src"
 
 const codesOf = (source: string): string[] => compile(source).diagnostics.map((d) => d.code)
-const main = (body: string): string => `function main = () {\n${body}\n}\n`
+const main = (body: string): string => `function main() {\n${body}\n}\n`
 const pythonOf = (body: string): string => compile(main(body)).python
 
 describe("compile (S11): 文字列と配列のメソッド", () => {

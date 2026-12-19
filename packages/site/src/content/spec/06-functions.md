@@ -7,16 +7,16 @@ summary: 関数の宣言と戻り値、null、main、スコープ、組み込み
 ## 宣言
 
 ```kururi
-function add = (a: int, b: int) -> int {
+function add(a: int, b: int) -> int {
     return a + b
 }
 
-function main = () {
+function main() {
     print(add(1, 2))
 }
 ```
 
-- `function 名前 = (引数) -> 戻り値の型 { ... }`
+- `function 名前(引数) -> 戻り値の型 { ... }`
 - 引数には型を付けます。
 - 関数はプログラムの直下にだけ書けます。関数の中に関数は作れません。
 - 呼び出しは、定義より前に書いてもかまいません。
@@ -28,14 +28,14 @@ function main = () {
 `->`を省いた関数は値を返さず、呼び出しを評価すると`null`になります。`return`だけを書けば、途中で終えられます。
 
 ```kururi
-function greet = (name: string) {
+function greet(name: string) {
     if name == "" {
         return
     }
     print("こんにちは、" + name)
 }
 
-function main = () {
+function main() {
     greet("Kururi")
 }
 ```
@@ -43,7 +43,7 @@ function main = () {
 `-> 型`を書いた関数は、すべての道で値を返さなければなりません。`return`のない道があるとエラーです。
 
 ```kururi-error K0322
-function sign = (n: int) -> int {
+function sign(n: int) -> int {
     if n > 0 {
         return 1
     } else if n < 0 {
@@ -51,7 +51,7 @@ function sign = (n: int) -> int {
     }
 }
 
-function main = () {
+function main() {
 }
 ```
 
@@ -60,13 +60,13 @@ function main = () {
 値を返さない関数の呼び出しを値として使うと、型が合わずにエラーになります。`int`に`null`は入れられないためです。`string?`のように`null`を入れられる場所なら通りますが、値として使う意味はほとんどないので、警告が出ます。
 
 ```kururi-error K0301
-function main = () {
+function main() {
     var x: int = print("a")
 }
 ```
 
 ```kururi-warning K0604
-function main = () {
+function main() {
     var x: string? = print("a")
     print(x)
 }
@@ -77,11 +77,11 @@ function main = () {
 関数は、名前に結びついた中身です。ただ、変数に入れたり、引数として渡したりする「値」ではありません。名前だけを書くとエラー（K0309）です。呼び出すときは`名前(...)`と書きます。
 
 ```kururi-error K0309
-function add = (a: int, b: int) -> int {
+function add(a: int, b: int) -> int {
     return a + b
 }
 
-function main = () {
+function main() {
     var f: int = add
 }
 ```
@@ -94,7 +94,7 @@ function main = () {
 - 自分で呼ぶことはできません。
 
 ```kururi-error K0207
-function main = (args: string[]) {
+function main(args: string[]) {
 }
 ```
 
@@ -111,7 +111,7 @@ function main = (args: string[]) {
 別々の`{ }`、たとえば`if`と`else`や、続けて書いた2つの`for`で同じ名前を使えるのは、同じ型のときだけです。
 
 ```kururi
-function main = () {
+function main() {
     var is_a: boolean = true
     if is_a {
         var x: int = 1
@@ -130,7 +130,7 @@ function main = () {
 ```
 
 ```kururi-error K0211
-function main = () {
+function main() {
     var is_a: boolean = true
     if is_a {
         var x: int = 1
@@ -149,11 +149,11 @@ function main = () {
 ```kururi
 var counter: int = 0
 
-function bump = () {
+function bump() {
     counter += 1
 }
 
-function main = () {
+function main() {
     bump()
     bump()
     print(counter)

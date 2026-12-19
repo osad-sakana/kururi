@@ -6,6 +6,14 @@ error[K0114]: 「let」は新しい書き方に変わりました
   |
 help: 変数は var と書きます（例: var a: int = 1）
 
+error[K0114]: 「=」は新しい書き方に変わりました
+ --> input.kururi:3:14
+  |
+3 | function main = () {
+  |              ^^ 書き方が変わっています
+  |
+help: 関数は function 名前(引数) -> 戻り値の型 { ... } と書きます（= は要りません。戻り値がなければ -> も不要です）
+
 error[K0114]: 「let」は新しい書き方に変わりました
  --> input.kururi:4:5
   |
@@ -38,20 +46,36 @@ error[K0114]: 「elseif」は新しい書き方に変わりました
    |
 help: else if と、2 つに分けて書きます
 
-error[K0101]: ここには「=」が必要ですが、「(」がありました
+error[K0114]: 「=」は新しい書き方に変わりました
   --> input.kururi:15:13
    |
-15 | function old(): void {
-   |             ^ 「=」が必要です
+15 | function old = () -> void {
+   |             ^^ 書き方が変わっています
    |
-help: 関数は function 名前 = (引数) -> 戻り値の型 { ... } と書きます（戻り値がなければ -> は不要です）
+help: 関数は function 名前(引数) -> 戻り値の型 { ... } と書きます（= は要りません。戻り値がなければ -> も不要です）
 
-error[K0101]: ここには「=」が必要ですが、「{」がありました
-  --> input.kururi:17:14
+error[K0114]: 「-> void」は新しい書き方に変わりました
+  --> input.kururi:15:22
    |
-17 | class Player {
-   |              ^ 「=」が必要です
+15 | function old = () -> void {
+   |                      ^^^^ 書き方が変わっています
    |
-help: クラスは class Player = { ... } と書きます
+help: 値を返さない関数は、-> を書きません（例: function main() { ... }）
 
-エラー 7 件
+error[K0114]: 「=」は新しい書き方に変わりました
+  --> input.kururi:17:13
+   |
+17 | class Player = {
+   |             ^^ 書き方が変わっています
+   |
+help: クラスは class Player { ... } と書きます（= は要りません）
+
+error[K0114]: 「=」は新しい書き方に変わりました
+  --> input.kururi:18:16
+   |
+18 |     constructor = (name: string) {
+   |                ^^ 書き方が変わっています
+   |
+help: constructor は constructor(引数) { ... } と書きます（= は要りません）
+
+エラー 10 件

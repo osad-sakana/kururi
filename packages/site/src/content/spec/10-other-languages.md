@@ -12,8 +12,8 @@ summary: Python・JavaScript・Javaの書き方との対応と、迷いやすい
 |---|---|---|---|---|
 | 変数 | `var x: int = 1` | `x = 1` | `let x = 1` | `int x = 1;` |
 | 定数 | `const X: int = 1` | `X = 1`（慣習） | `const X = 1` | `final int X = 1;` |
-| 関数 | `function f = (a: int) -> int { ... }` | `def f(a): ...` | `function f(a) { ... }` | `int f(int a) { ... }` |
-| 入口 | `function main = () { ... }` | `if __name__ == "__main__":` | （なし） | `public static void main(...)` |
+| 関数 | `function f(a: int) -> int { ... }` | `def f(a): ...` | `function f(a) { ... }` | `int f(int a) { ... }` |
+| 入口 | `function main() { ... }` | `if __name__ == "__main__":` | （なし） | `public static void main(...)` |
 | 分岐 | `if a { } else if b { } else { }` | `if / elif / else` | `if / else if / else` | `if / else if / else` |
 | 回数で繰り返す | `for i 10 times { }` | `for i in range(10):` | `for (let i = 0; i < 10; i++)` | `for (int i = 0; i < 10; i++)` |
 | 配列を回す | `for x in xs { }` | `for x in xs:` | `for (const x of xs)` | `for (int x : xs)` |
@@ -25,7 +25,7 @@ summary: Python・JavaScript・Javaの書き方との対応と、迷いやすい
 | 文字列に埋め込む | `"x は ${x}"` | `f"x は {x}"` | `` `x は ${x}` `` | `"x は " + x` |
 | 整数の割り算 | `div(a, b)` | `a // b` | `Math.floor(a / b)` | `a / b` |
 | 型の変換 | `to_int(s)`、`to_string(n)` | `int(s)`、`str(n)` | `parseInt(s)`、`String(n)` | `Integer.parseInt(s)` |
-| クラス | `class A = { ... }` | `class A:` | `class A { }` | `class A { }` |
+| クラス | `class A { ... }` | `class A:` | `class A { }` | `class A { }` |
 | 自分自身 | `self` | `self` | `this` | `this` |
 
 ## 迷いやすい点
@@ -90,5 +90,5 @@ Pythonと違って、`xs[-1]`では最後の要素を取れません。`xs[xs.le
 | `elseif` | `else if`と2つに分けて書きます |
 | `repeat`、`foreach`、`for (;;)` | `for`の書き方を案内します |
 | `for i in 0..10` | `for i 10 times`と書きます |
-| `function f = () -> void` | `->`を書きません |
+| `function f() -> void` | `->`を書きません |
 | `println`、`len`、`str`、`range`など | `print`、`.length`、`to_string`などを案内します |

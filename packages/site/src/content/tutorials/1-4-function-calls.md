@@ -32,7 +32,7 @@ words:
 くるりんに名前を聞かれて、答えてみます。
 
 ```kururi
-function main = () {
+function main() {
     print("お名前は？")
     print("こんにちは、" + input() + "さん")
 }
@@ -88,7 +88,7 @@ function main = () {
 文字列を数に変える関数が`to_int`です。`input()`はいつも文字列を返すので、計算に使うときは、`to_int`で数にします。
 
 ```kururi
-function main = () {
+function main() {
     print("年齢は？")
     print("来年は、" + to_string(to_int(input()) + 1) + "歳ですね")
 }
@@ -99,7 +99,7 @@ function main = () {
 ほかにも、関数があります。
 
 ```kururi
-function main = () {
+function main() {
     print(div(7, 2))
     print(random(1, 6))
 }
@@ -112,7 +112,7 @@ function main = () {
 `print`の結果を、そのまま`print`に渡してみます。
 
 ```kururi-warning K0604
-function main = () {
+function main() {
     print(print("こんにちは"))
 }
 ```
@@ -149,7 +149,7 @@ function main = () {
 1つ目です。
 
 ```kururi
-function main = () {
+function main() {
     print("好きな食べ物は？")
     print(input() + "、おいしいよね")
 }
@@ -158,7 +158,7 @@ function main = () {
 2つ目です。
 
 ```kururi
-function main = () {
+function main() {
     print("年齢は？")
     print(to_int(input()) + 10)
 }
@@ -167,7 +167,7 @@ function main = () {
 3つ目です。
 
 ```kururi
-function main = () {
+function main() {
     print("サイコロをふるよ")
     print(random(1, 6))
 }

@@ -29,26 +29,26 @@ words:
 ## やってみる
 
 ```kururi
-class Player = {
-    fields = {
+class Player {
+    fields {
         private name: string = ""
         private score: int = 0
     }
 
-    constructor = (name: string) {
+    constructor(name: string) {
         self.name = name
     }
 
-    public method add_score = (points: int) {
+    public method add_score(points: int) {
         self.score += points
     }
 
-    public method show = () {
+    public method show() {
         print("${self.name}の点数は、${self.score}点")
     }
 }
 
-function main = () {
+function main() {
     var sakura: Player = new Player("さくら")
     var taro: Player = new Player("たろう")
     sakura.add_score(10)
@@ -89,21 +89,21 @@ function main = () {
 インスタンスは配列に入れて、まとめて扱えます。`for`と組み合わせれば、何人いても同じ書き方で済みます。
 
 ```kururi
-class Player = {
-    fields = {
+class Player {
+    fields {
         private name: string = ""
     }
 
-    constructor = (name: string) {
+    constructor(name: string) {
         self.name = name
     }
 
-    public method say_hello = () {
+    public method say_hello() {
         print("ぼくは、${self.name}です")
     }
 }
 
-function main = () {
+function main() {
     var players: Player[] = [new Player("さくら"), new Player("たろう"), new Player("はなこ")]
     for player in players {
         player.say_hello()
@@ -124,13 +124,13 @@ function main = () {
 `new`を付けずに、クラスを呼んでみます。
 
 ```kururi-error K0309
-class Player = {
-    fields = {
+class Player {
+    fields {
         private score: int = 0
     }
 }
 
-function main = () {
+function main() {
     var player: Player = Player()
 }
 ```
@@ -159,21 +159,21 @@ function main = () {
 1つ目と、2つ目です。
 
 ```kururi
-class Counter = {
-    fields = {
+class Counter {
+    fields {
         private count: int = 0
     }
 
-    public method up = () {
+    public method up() {
         self.count += 1
     }
 
-    public method show = () {
+    public method show() {
         print(self.count)
     }
 }
 
-function main = () {
+function main() {
     var first: Counter = new Counter()
     var second: Counter = new Counter()
     first.up()

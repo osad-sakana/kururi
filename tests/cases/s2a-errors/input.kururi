@@ -1,4 +1,4 @@
-function main = () {
+function main() {
     const LIMIT: int = 3
     var count: int = 0
     LIMIT = 5

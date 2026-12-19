@@ -5,7 +5,7 @@ function codesOf(source: string): string[] {
   return compile(source).diagnostics.map((d) => d.code)
 }
 
-const main = (body: string): string => `function main = () {\n${body}\n}\n`
+const main = (body: string): string => `function main() {\n${body}\n}\n`
 
 describe("compile (S1): 生成", () => {
   it("hello を変換する", () => {
@@ -25,7 +25,7 @@ describe("compile (S1): 生成", () => {
   })
 
   it("空の main は pass になる", () => {
-    expect(compile("function main = () {\n}\n").python).toContain("    pass")
+    expect(compile("function main() {\n}\n").python).toContain("    pass")
   })
 
   it("var と const は型注釈つきの代入になる", () => {
@@ -139,8 +139,8 @@ describe("compile (S1): 型・名前の診断", () => {
   it("main がない・形が違う・呼んだ場合", () => {
     expect(codesOf("var a: int = 1\n")).toEqual(["K0204"])
     expect(codesOf(main("  main()"))).toEqual(["K0205"])
-    expect(codesOf("function main = () -> int {\n}\n")).toEqual(["K0207"])
-    expect(codesOf("function main = (x: int) {\n}\n")).toEqual(["K0207"])
+    expect(codesOf("function main() -> int {\n}\n")).toEqual(["K0207"])
+    expect(codesOf("function main(x: int) {\n}\n")).toEqual(["K0207"])
   })
 
   it("知らない型は K0208", () => {

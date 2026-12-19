@@ -3,7 +3,7 @@ import { compile } from "../src"
 import { namingProblem, toSnakeCase, toUpperCamelCase, toUpperSnakeCase } from "../src/syntax/naming"
 
 const codesOf = (source: string): string[] => compile(source).diagnostics.map((d) => d.code)
-const main = (body: string): string => `function main = () {\n${body}\n}\n`
+const main = (body: string): string => `function main() {\n${body}\n}\n`
 
 describe("名前の変換", () => {
   it("単語に分けて、スネークケース・大文字・キャメルケースにする", () => {
@@ -45,9 +45,9 @@ describe("namingProblem", () => {
 describe("compile: 名前の書き方（K0506）", () => {
   it("変数・関数・引数・ループ変数・フィールド・メソッドはスネークケース", () => {
     expect(codesOf(main("  var someValue: int = 1"))).toEqual(["K0506"])
-    expect(codesOf("function addAll = (aB: int) {\n}\n" + main(""))).toEqual(["K0506", "K0506"])
+    expect(codesOf("function addAll(aB: int) {\n}\n" + main(""))).toEqual(["K0506", "K0506"])
     expect(codesOf(main("  for loopIndex 3 times {\n  }"))).toEqual(["K0506"])
-    expect(codesOf("class A = {\n  fields = {\n    private someField: int = 1\n  }\n  private method doIt = () {\n  }\n}\n" + main(""))).toEqual(["K0506", "K0506"])
+    expect(codesOf("class A {\n  fields {\n    private someField: int = 1\n  }\n  private method doIt() {\n  }\n}\n" + main(""))).toEqual(["K0506", "K0506"])
   })
 
   it("const は大文字のスネークケース", () => {
@@ -57,8 +57,8 @@ describe("compile: 名前の書き方（K0506）", () => {
   })
 
   it("クラスはアッパーキャメルケース", () => {
-    expect(codesOf("class shopping_cart = {\n}\n" + main(""))).toEqual(["K0506"])
-    expect(codesOf("class ShoppingCart = {\n}\n" + main(""))).toEqual([])
+    expect(codesOf("class shopping_cart {\n}\n" + main(""))).toEqual(["K0506"])
+    expect(codesOf("class ShoppingCart {\n}\n" + main(""))).toEqual([])
   })
 
   it("案内を出しても、続きの構文は読み進める（構文の診断があるあいだは型検査に進まない）", () => {
@@ -78,15 +78,15 @@ describe("compile: 名前の書き方（K0506）", () => {
 })
 
 describe("compile: boolean の名前（K0507）", () => {
-  const main = (body: string): string => `function main = () {\n${body}\n}\n`
+  const main = (body: string): string => `function main() {\n${body}\n}\n`
   const codesOf = (source: string): string[] => compile(source).diagnostics.map((d) => d.code)
 
   it("boolean の変数・引数・フィールド・関数・メソッドは is_ か has_ で始める", () => {
     expect(codesOf(main("  var ready: boolean = true\n  print(ready)"))).toEqual(["K0507"])
     expect(codesOf(main("  var is_ready: boolean = true\n  var has_items: boolean = false\n  print(is_ready and has_items)"))).toEqual([])
-    expect(codesOf("function check = (flag: boolean) {\n}\n" + main(""))).toEqual(["K0507"])
-    expect(codesOf("function even = (n: int) -> boolean {\n  return n % 2 == 0\n}\n" + main(""))).toEqual(["K0507"])
-    expect(codesOf("class A = {\n  fields = {\n    public open: boolean = true\n  }\n  public method done = () -> boolean {\n    return true\n  }\n}\n" + main(""))).toEqual(["K0507", "K0507"])
+    expect(codesOf("function check(flag: boolean) {\n}\n" + main(""))).toEqual(["K0507"])
+    expect(codesOf("function even(n: int) -> boolean {\n  return n % 2 == 0\n}\n" + main(""))).toEqual(["K0507"])
+    expect(codesOf("class A {\n  fields {\n    public open: boolean = true\n  }\n  public method done() -> boolean {\n    return true\n  }\n}\n" + main(""))).toEqual(["K0507", "K0507"])
   })
 
   it("const は IS_ か HAS_ で始める", () => {

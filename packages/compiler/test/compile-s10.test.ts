@@ -2,12 +2,12 @@ import { describe, expect, it } from "vitest"
 import { compile } from "../src"
 
 const codesOf = (source: string): string[] => compile(source).diagnostics.map((d) => d.code)
-const main = (body: string): string => `function main = () {\n${body}\n}\n`
+const main = (body: string): string => `function main() {\n${body}\n}\n`
 
 describe("compile (S10): 新しい書き方", () => {
   it("戻り値がない関数は -> を省く。-> void は古い書き方として案内する", () => {
-    expect(codesOf("function f = () {\n}\n" + main(""))).toEqual([])
-    expect(codesOf("function f = () -> void {\n}\n" + main(""))).toEqual(["K0114"])
+    expect(codesOf("function f() {\n}\n" + main(""))).toEqual([])
+    expect(codesOf("function f() -> void {\n}\n" + main(""))).toEqual(["K0114"])
   })
 
   it("for i n times は range(n) になる", () => {
@@ -45,14 +45,14 @@ describe("compile (S10): 新しい書き方", () => {
   })
 
   it("クラスと constructor は = を使う", () => {
-    const { python, diagnostics } = compile("class P = {\n  constructor = (x: int) {\n  }\n}\n" + main(""))
+    const { python, diagnostics } = compile("class P {\n  constructor(x: int) {\n  }\n}\n" + main(""))
     expect(diagnostics).toEqual([])
     expect(python).toContain("def __init__(self, x):")
   })
 
   it("fields の中のフィールドは __init__ の先頭に出る。method は def になる", () => {
     const { python, diagnostics } = compile(
-      "class D = {\n  fields = {\n    private name: string\n    public age: int = 0\n  }\n  constructor = (name: string) {\n    self.name = name\n  }\n  public method bark = () {\n  }\n}\n" + main(""),
+      "class D {\n  fields {\n    private name: string\n    public age: int = 0\n  }\n  constructor(name: string) {\n    self.name = name\n  }\n  public method bark() {\n  }\n}\n" + main(""),
     )
     expect(diagnostics).toEqual([])
     expect(python).toContain("self.age = 0\n        self.name = name")
@@ -60,17 +60,17 @@ describe("compile (S10): 新しい書き方", () => {
   })
 
   it("fields は省ける。フィールドがなくてもよい", () => {
-    expect(codesOf("class A = {\n  private method f = () {\n  }\n}\n" + main(""))).toEqual([])
+    expect(codesOf("class A {\n  private method f() {\n  }\n}\n" + main(""))).toEqual([])
   })
 
   it("fields は 1 回だけ、constructor と method より前（K0115）", () => {
-    const fields = "  fields = {\n    private x: int = 1\n  }\n"
-    expect(codesOf("class A = {\n" + fields + fields.replace("x:", "y:") + "}\n" + main(""))).toEqual(["K0115"])
-    expect(codesOf("class A = {\n  private method f = () {\n  }\n" + fields + "}\n" + main(""))).toEqual(["K0115"])
+    const fields = "  fields {\n    private x: int = 1\n  }\n"
+    expect(codesOf("class A {\n" + fields + fields.replace("x:", "y:") + "}\n" + main(""))).toEqual(["K0115"])
+    expect(codesOf("class A {\n  private method f() {\n  }\n" + fields + "}\n" + main(""))).toEqual(["K0115"])
   })
 
   it("継承の書き方はまだ使えない（K0002）", () => {
-    expect(codesOf("class A = {\n}\nclass B = (A) {\n}\n" + main(""))).toEqual(["K0002"])
+    expect(codesOf("class A {\n}\nclass B(A) {\n}\n" + main(""))).toEqual(["K0002"])
   })
 })
 
@@ -97,14 +97,31 @@ describe("compile (S10): 古い書き方への案内（K0114）", () => {
   })
 
   it("クラスの直下のフィールドと、クラスの中の function は案内を出しつつ読み進める", () => {
-    expect(codesOf("class A = {\n  x: int = 1\n}\n" + main(""))).toEqual(["K0114"])
-    expect(codesOf("class A = {\n  public function f = () {\n  }\n}\n" + main(""))).toEqual(["K0114"])
+    expect(codesOf("class A {\n  x: int = 1\n}\n" + main(""))).toEqual(["K0114"])
+    expect(codesOf("class A {\n  public function f() {\n  }\n}\n" + main(""))).toEqual(["K0114"])
   })
 
-  it("関数・constructor・クラスの古い書き方は = が必要と案内する", () => {
-    expect(codesOf("function main(): void {\n}\n")).toEqual(["K0101"])
-    expect(codesOf("class A {\n}\n" + main(""))).toEqual(["K0101"])
-    expect(codesOf("class A = {\n  constructor(x: int) {\n  }\n}\n" + main(""))).toEqual(["K0101"])
+  it("関数・constructor・method・クラス・fields の = は、案内を出しつつ読み進める", () => {
+    expect(codesOf("function main = () {\n}\n")).toEqual(["K0114"])
+    expect(codesOf("class A = {\n}\n" + main(""))).toEqual(["K0114"])
+    expect(codesOf("class A {\n  constructor = (x: int) {\n  }\n}\n" + main(""))).toEqual(["K0114"])
+    expect(codesOf("class A {\n  private method f = () {\n  }\n}\n" + main(""))).toEqual(["K0114"])
+    expect(codesOf("class A {\n  fields = {\n    private x: int = 1\n  }\n}\n" + main(""))).toEqual(["K0114"])
+  })
+
+  it("= を消す 1 クリック修正は、名前と ( の間の空白ごと消す", () => {
+    const fix = compile("function main = () {\n}\n").diagnostics[0]?.fix
+    expect(fix?.text).toBe("")
+    expect(fix?.title).toBe("= を消す")
+  })
+
+  it("かっこが足りない関数は、新しい書き方を案内する", () => {
+    expect(codesOf("function main {\n}\n")).toEqual(["K0101"])
+    expect(codesOf("class A {\n  constructor {\n  }\n}\n" + main(""))).toEqual(["K0101"])
+  })
+
+  it("継承の予約（K0002）は、class B(A) { } の形で見つける", () => {
+    expect(codesOf("class A {\n}\nclass B(A) {\n}\n" + main(""))).toEqual(["K0002"])
   })
 
   it("let / repeat / foreach / elseif は予約語のまま（名前には使えない）", () => {

@@ -1,4 +1,4 @@
 // はじめてのプログラム
-function main = () {
+function main() {
     print("こんにちは、Kururi")
 }

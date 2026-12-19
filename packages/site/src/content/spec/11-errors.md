@@ -86,7 +86,7 @@ Kururiは、実行の前に書き方と型の間違いを見つけて、日本�
 無限ループは、コードの形だけでは完全に見つけられません。そこで、見つけやすい2つの形だけを警告します。
 
 ```kururi-warning K0605
-function main = () {
+function main() {
     while true {
         print("ずっと続く")
     }
@@ -94,7 +94,7 @@ function main = () {
 ```
 
 ```kururi-warning K0606
-function main = () {
+function main() {
     var i: int = 0
     while i < 10 {
         print(i)

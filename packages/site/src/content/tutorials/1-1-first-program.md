@@ -32,7 +32,7 @@ words:
 右のプレイグラウンドを開いて、次のコードを書き写して、実行してみてください。コピーせず自分の手で書くほうが、覚えやすいです。
 
 ```kururi
-function main = () {
+function main() {
     print("こんにちは、くるりん！")
 }
 ```
@@ -57,7 +57,7 @@ function main = () {
 </g>
 <polygon points="22,37 22,51 34,44" style="fill: var(--color-accent)" />
 <g style="font: 15px var(--font-mono); fill: var(--color-code)">
-<text x="46" y="49"><tspan style="fill: var(--color-code-keyword)">function</tspan> main = () {</text>
+<text x="46" y="49"><tspan style="fill: var(--color-code-keyword)">function</tspan> main() {</text>
 <text x="46" y="85">&#160;&#160;&#160;&#160;<tspan style="fill: var(--color-code-func)">print</tspan>(<tspan style="fill: var(--color-code-string)">"こんにちは、くるりん！"</tspan>)</text>
 <text x="46" y="121">}</text>
 </g>
@@ -75,7 +75,7 @@ function main = () {
 <figcaption>青い行が入口（<code>main</code>）で、だいだい色の行が、入口の中の手順です。</figcaption>
 </figure>
 
-- `function main = () { ... }`は、プログラムの<strong>入口</strong>です。実行すると、ここから始まります。`{ }`の中に、してほしいことを書きます。
+- `function main() { ... }`は、プログラムの<strong>入口</strong>です。実行すると、ここから始まります。`{ }`の中に、してほしいことを書きます。
 - `main = ...`の`=`は、`main`という名前に、右の中身（`{ }`の手順）を結びつける印です。くわしくはあとの章で出てきます。
 - `print("こんにちは、くるりん！")`は、くるりんに言葉を話させる手順です。
 
@@ -88,7 +88,7 @@ function main = () {
 文字列の中身を変えれば、くるりんの言葉が変わります。日本語でも、ほかの文字でも書けます。
 
 ```kururi
-function main = () {
+function main() {
     print("きょうは、いい天気だね")
 }
 ```
@@ -106,7 +106,7 @@ function main = () {
 </div>
 
 ```kururi-error K0101
-function main = () {
+function main() {
     print("こんにちは"
 }
 ```
@@ -128,7 +128,7 @@ function main = () {
 </div>
 
 - プログラムは、コンピューターへの手順です。
-- `function main = () { ... }`が入口で、`{ }`の中に手順を書きます。
+- `function main() { ... }`が入口で、`{ }`の中に手順を書きます。
 - `print("...")`は、くるりんに言葉を話させる関数の呼び出しです。
 
 ## 練習
@@ -143,7 +143,7 @@ function main = () {
 1つ目は、文字列の中身を変えるだけです。
 
 ```kururi
-function main = () {
+function main() {
     print("プログラミング、はじめました")
 }
 ```
@@ -151,7 +151,7 @@ function main = () {
 3つ目は、名前の大文字と小文字も区別されるので、`Print`という名前は宣言されていません、というエラーになります。
 
 ```kururi-error K0201
-function main = () {
+function main() {
     Print("こんにちは")
 }
 ```

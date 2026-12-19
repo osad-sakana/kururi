@@ -77,7 +77,7 @@ escape    = "\" ( '"' | "\" | "$" | "n" | "t" ) ;       (* これ以外のエス
 
 program      = { NL } { topLevel { NL } } EOF ;
 topLevel     = functionDecl | classDecl | varDecl ;
-                (* main の存在と形 function main = () { } は意味検査で確認 *)
+                (* main の存在と形 function main() { } は意味検査で確認 *)
 
 
 (* ------------------------------------------------------------
@@ -97,7 +97,7 @@ returnType   = type ;
 
 varDecl      = ( "var" | "const" ) IDENT ":" type "=" expr NL ;
 
-functionDecl = "function" IDENT "=" "(" [ params ] ")" [ "->" returnType ] block ;
+functionDecl = "function" IDENT "(" [ params ] ")" [ "->" returnType ] block ;
                 (* "->" を省くと "-> null" と書いたのと同じで、null を返す関数になる（何も返さないときは null が返る）。
                    関数の呼び出しはすべて式で、評価すると値になる。値を返さない関数（print など）は null になる。
                    旧 "-> void" は K0114 で案内する。
@@ -105,15 +105,15 @@ functionDecl = "function" IDENT "=" "(" [ params ] ")" [ "->" returnType ] block
 params       = param { "," param } ;
 param        = IDENT ":" type ;
 
-classDecl    = "class" IDENT "=" "{" { NL } [ fieldsDecl ] { member { NL } } "}" ;
+classDecl    = "class" IDENT "{" { NL } [ fieldsDecl ] { member { NL } } "}" ;
                 (* fields は 1 回だけ、constructor と method より前に書く *)
-fieldsDecl   = "fields" "=" "{" { NL } { fieldDecl { NL } } "}" NL ;
+fieldsDecl   = "fields" "{" { NL } { fieldDecl { NL } } "}" NL ;
                 (* fields は予約語ではない（クラスの直下でだけ特別な意味を持つ） *)
 member       = constructorDecl | methodDecl ;
 access       = "public" | "private" ;                 (* フィールドとメソッドでは必ず書く。省略は K0409 *)
 fieldDecl    = access IDENT ":" type [ "=" expr ] NL ;
-constructorDecl = "constructor" "=" "(" [ params ] ")" block ;      (* 常に外から呼べる。access は付けられない *)
-methodDecl   = access "method" IDENT "=" "(" [ params ] ")" [ "->" returnType ] block ;
+constructorDecl = "constructor" "(" [ params ] ")" block ;      (* 常に外から呼べる。access は付けられない *)
+methodDecl   = access "method" IDENT "(" [ params ] ")" [ "->" returnType ] block ;
 
 
 (* ------------------------------------------------------------
@@ -229,7 +229,7 @@ arrayLiteral   = "[" [ expr { "," expr } [ "," ] ] "]" ;   (* 末尾カンマ可
    - 変数のスコープ外の使用
    - クラスを定義より前の行で型や new に使った（自分自身の本体の中は可）
    - トップレベルの変数の初期値に自作の関数・クラスを使った
-   - main の有無と形 (function main = () { }) / main を呼び出した
+   - main の有無と形 (function main() { }) / main を呼び出した
    - self をクラスの外で使った
    予約語・識別子
    - 予約語 / Python予約語を識別子に使った

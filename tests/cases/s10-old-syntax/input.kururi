@@ -12,9 +12,9 @@ function main = () {
     } elseif a == 2 {
     }
 }
-function old(): void {
+function old = () -> void {
 }
-class Player {
-    constructor(name: string) {
+class Player = {
+    constructor = (name: string) {
     }
 }
