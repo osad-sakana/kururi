@@ -32,7 +32,7 @@ describe("compile (S5): T? と null の生成", () => {
   })
 
   it("T? のフィールドは初期値がなければ None になる", () => {
-    const py = pyOf("class A = {\n  fields = {\n    next: A?\n    public v: int = 1\n  }\n}\n" + main(""))
+    const py = pyOf("class A = {\n  fields = {\n    private next: A?\n    public v: int = 1\n  }\n}\n" + main(""))
     expect(py).toContain("self.next = None\n        self.v = 1")
   })
 

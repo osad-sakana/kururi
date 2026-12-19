@@ -98,7 +98,7 @@ returnType   = type ;
 varDecl      = ( "var" | "const" ) IDENT ":" type "=" expr NL ;
 
 functionDecl = "function" IDENT "=" "(" [ params ] ")" [ "->" returnType ] block ;
-                (* "->" を省くと、null を返す関数（戻り値なし）になる。
+                (* "->" を省くと "-> null" と書いたのと同じで、null を返す関数になる（何も返さないときは null が返る）。
                    関数の呼び出しはすべて式で、評価すると値になる。値を返さない関数（print など）は null になる。
                    旧 "-> void" は K0114 で案内する。
                    main だけは特別：引数なし・戻り値なしで、"->" は書けない（K0207） *)
@@ -110,10 +110,10 @@ classDecl    = "class" IDENT "=" "{" { NL } [ fieldsDecl ] { member { NL } } "}"
 fieldsDecl   = "fields" "=" "{" { NL } { fieldDecl { NL } } "}" NL ;
                 (* fields は予約語ではない（クラスの直下でだけ特別な意味を持つ） *)
 member       = constructorDecl | methodDecl ;
-access       = "public" | "private" ;                 (* 省略すると private *)
-fieldDecl    = [ access ] IDENT ":" type [ "=" expr ] NL ;
+access       = "public" | "private" ;                 (* フィールドとメソッドでは必ず書く。省略は K0409 *)
+fieldDecl    = access IDENT ":" type [ "=" expr ] NL ;
 constructorDecl = "constructor" "=" "(" [ params ] ")" block ;      (* 常に外から呼べる。access は付けられない *)
-methodDecl   = [ access ] "method" IDENT "=" "(" [ params ] ")" [ "->" returnType ] block ;
+methodDecl   = access "method" IDENT "=" "(" [ params ] ")" [ "->" returnType ] block ;
 
 
 (* ------------------------------------------------------------

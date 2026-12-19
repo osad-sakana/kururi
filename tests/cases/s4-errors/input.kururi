@@ -1,7 +1,7 @@
 class Player = {
     fields = {
-      name: string
-      count: int
+      private name: string
+      private count: int
       private secret: int = 1
     }
 
@@ -9,7 +9,7 @@ class Player = {
         self.count = 0
     }
 
-    method hidden = () {
+    private method hidden = () {
     }
 }
 

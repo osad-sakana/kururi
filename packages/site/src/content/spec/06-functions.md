@@ -55,6 +55,8 @@ function main = () {
 }
 ```
 
+`->`を省くと、`-> null`と書いたのと同じです。関数は、何も返さないときも`null`を返します。
+
 値を返さない関数の呼び出しを値として使うと、型が合わずにエラーになります。`int`に`null`は入れられないためです。`string?`のように`null`を入れられる場所なら通りますが、値として使う意味はほとんどないので、警告が出ます。
 
 ```kururi-error K0301
@@ -67,6 +69,20 @@ function main = () {
 function main = () {
     var x: string? = print("a")
     print(x)
+}
+```
+
+## 関数は値として持ち回せない
+
+関数は、名前に結びついた中身です。ただ、変数に入れたり、引数として渡したりする「値」ではありません。名前だけを書くとエラー（K0309）です。呼び出すときは`名前(...)`と書きます。
+
+```kururi-error K0309
+function add = (a: int, b: int) -> int {
+    return a + b
+}
+
+function main = () {
+    var f: int = add
 }
 ```
 

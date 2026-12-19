@@ -78,7 +78,7 @@ function main = () {
 | `public` | クラスの外からも使える |
 | `private` | クラスの中だけで使える |
 
-印を省くと、`private`になります。
+フィールドとメソッドには、`public`か`private`を必ず書きます。
 
 <figure class="diagram">
 <svg viewBox="0 0 560 200" role="img" aria-label="private のフィールドは、外から直接さわれず、public のメソッドを通して、読み書きする図">
@@ -158,7 +158,7 @@ function main = () {
 
 ## まとめ
 
-- `public`は外からも使え、`private`はクラスの中だけで使えます。印を省くと`private`です。
+- `public`は外からも使え、`private`はクラスの中だけで使えます。フィールドとメソッドには、どちらかを必ず書きます。書き忘れるとエラーになるので、1つずつ「外から使ってよいか」を決めます。
 - 大事なデータは`private`にして、入口を`public`のメソッドで用意します。
 - この守り方がカプセル化です。
 

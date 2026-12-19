@@ -105,7 +105,7 @@ Kururi が身につけさせるのは、特定の言語の知識ではありま�
 |---|---|
 | 型を明示する | `var total: int = 0` のように、値の種類を必ず書く。型の間違いはコンパイル時に分かる |
 | 形がそろっている | 宣言は「種類 名前 = 中身」。`var`、`function`、`class` で同じ形 |
-| ループは `for` だけ | `for i 10 times`（回数）と `for x in xs`（配列） |
+| 繰り返しは `for` と `while` | `for i 10 times`（回数）、`for x in xs`（配列）、`while`（条件） |
 | クラスは 3 部構成 | `fields`（データ）、`constructor`（作り方）、`method`（動き） |
 | 名前の書き方を決める | クラスは `ShoppingCart`、`const` は `TAX_RATE`、それ以外は `total_price` |
 | 丁寧なエラー | 何が・どこで・なぜ・どう直すかを日本語で示す。エラーコード付き。直せるものは 1 クリックで直せる |

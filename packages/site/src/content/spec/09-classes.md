@@ -62,7 +62,20 @@ function main = () {
 | 書き方 | 意味 |
 |---|---|
 | `public` | クラスの外からも使える |
-| `private` | クラスの中だけで使える（省略したとき） |
+| `private` | クラスの中だけで使える |
+
+フィールドとメソッドには、`public`か`private`のどちらかを必ず書きます。書き忘れるとエラー（K0409）です。「外から使ってよいか」を、1つずつ自分で決めるためです。迷ったら`private`にします。`constructor`は常に外から呼べるので、付けられません。
+
+```kururi-error K0409
+class Counter = {
+    fields = {
+        count: int = 0
+    }
+}
+
+function main = () {
+}
+```
 
 `private`のフィールドやメソッドを外から使うと、エラーです。
 

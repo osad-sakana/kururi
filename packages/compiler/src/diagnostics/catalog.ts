@@ -411,6 +411,13 @@ export const DIAGNOSTIC_CATALOG = {
     hint: ({ name = "" }) =>
       `初期値を付ける（${name}: int = 0）か、constructor の中で self.${name} = ... と代入してください`,
   },
+  K0409: {
+    code: "K0409",
+    severity: "error",
+    message: ({ name = "", what = "フィールド" }) => `${what}「${name}」に、public か private が書かれていません`,
+    label: () => "public か private を書きます",
+    hint: () => "外から使うものは public、クラスの中だけで使うものは private を付けます。迷ったら private にします",
+  },
   K0408: {
     code: "K0408",
     severity: "error",
@@ -430,7 +437,7 @@ export const DIAGNOSTIC_CATALOG = {
     severity: "error",
     message: ({ name = "", what = "関数" }) => `「${name}」は${what}です。値としては使えません`,
     hint: ({ name = "", what = "関数" }) =>
-      what === "関数" ? `呼び出すときは ${name}(...) と書きます` : `オブジェクトを作るときは new ${name}(...) と書きます`,
+      what === "関数" ? `関数は名前に結びついた中身で、変数に入れたり渡したりはできません。呼び出すときは ${name}(...) と書きます` : `オブジェクトを作るときは new ${name}(...) と書きます`,
   },
   K0501: {
     code: "K0501",

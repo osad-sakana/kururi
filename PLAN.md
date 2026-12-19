@@ -133,10 +133,10 @@ function greet = (name: string) -> string {
   return "こんにちは、" + name
 }
 
-// クラス宣言（フィールド・メソッドともデフォルト private。外から使うものに public を付ける。private と明示してもよい）
+// クラス宣言（フィールド・メソッドとも public か private を必ず書く。書き忘れは K0409）
 class Player = {
   fields = {
-    name: string
+    private name: string
     public age: int = 20
     private nickname: string? = null     // T? で初期値がなければ null
   }
@@ -153,8 +153,8 @@ class Player = {
     self.update()
   }
 
-  method draw = ()   { /* private */ }
-  method update = () { /* private */ }
+  private method draw = ()   { /* private */ }
+  private method update = () { /* private */ }
 }
 
 // エントリポイントは必ず main()
@@ -292,7 +292,7 @@ Kururi に書いた見た目のとおりに表示する。
 | `main()` の定義 | 末尾に `if __name__ == "__main__": main()` を出力 |
 
 - 変換先の Python は **3.12**（narapy の Pyodide 0.27 に合わせる）。テストも 3.12 に固定する。
-- `private` / `public` は変換後に概念が消える（名前もそのまま）。フィールドもメソッドもデフォルトは private で、`public` を付けたものだけ外から使える（`private` と明示してもよい）。違反はコンパイルエラー（例：「`name` は private なので、クラスの外からは使えません。`public` を付けるか、public なメソッド経由で使ってください」）。コンストラクタは常に外から呼べる。
+- `private` / `public` は変換後に概念が消える（名前もそのまま）。フィールドもメソッドも `public` か `private` を必ず書く（書き忘れは K0409 で、1 クリックで `private` を付けられる）。`public` を付けたものだけ外から使える。違反はコンパイルエラー（例：「`name` は private なので、クラスの外からは使えません。`public` を付けるか、public なメソッド経由で使ってください」）。コンストラクタは常に外から呼べる。
 
 ## 名前の書き方
 

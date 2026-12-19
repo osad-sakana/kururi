@@ -1,9 +1,9 @@
 class Player = {
     fields = {
-      name: string
+      private name: string
       public age: int = 20
       private nickname: string = "none"
-      items: string[] = []
+      private items: string[] = []
     }
 
     constructor = (name: string) {
@@ -19,11 +19,11 @@ class Player = {
         return "${self.name}（${self.age}歳）"
     }
 
-    method draw = () {
+    private method draw = () {
         print("draw")
     }
 
-    method update = () {
+    private method update = () {
         self.age += 1
         self.items.push(self.nickname)
     }
