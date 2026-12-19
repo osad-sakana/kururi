@@ -139,3 +139,31 @@ describe("kururi export", () => {
     expect(r.stderr).toContain("長すぎ")
   })
 })
+
+describe("kururi fmt", () => {
+  it("整えたソースを stdout に出す（ファイルは変えない）", () => {
+    const written: Record<string, Uint8Array> = {}
+    const r = runCli(["fmt", "a.kururi"], io({ "a.kururi": HELLO }, [], 0, written))
+    expect(r.exitCode).toBe(0)
+    expect(r.stdout).toBe('function main() {\n    print("hi")\n}\n')
+    expect(Object.keys(written)).toEqual([])
+  })
+
+  it("--write で、ファイルに書き戻す", () => {
+    const written: Record<string, Uint8Array> = {}
+    const r = runCli(["fmt", "a.kururi", "--write"], io({ "a.kururi": HELLO }, [], 0, written))
+    expect(r.exitCode).toBe(0)
+    expect(new TextDecoder().decode(written["a.kururi"])).toBe('function main() {\n    print("hi")\n}\n')
+  })
+
+  it("構文エラーがあっても、インデントだけを整える", () => {
+    const r = runCli(["fmt", "a.kururi"], io({ "a.kururi": UNSUPPORTED }))
+    expect(r.exitCode).toBe(0)
+    expect(r.stdout).toBe("function main() {\n    class\n}\n")
+  })
+
+  it("ファイルが読めなければ終了コード 2。不明なオプションも 2", () => {
+    expect(runCli(["fmt", "none.kururi"], io({})).exitCode).toBe(2)
+    expect(runCli(["fmt", "a.kururi", "--foo"], io({ "a.kururi": HELLO })).exitCode).toBe(2)
+  })
+})

@@ -4,7 +4,7 @@ error[K0405]: フィールド「name」に初期値がなく、constructor で�
 3 |       private name: string
   |               ^^^^ 値が入らないことがあります
   |
-help: 初期値を付ける（name: int = 0）か、constructor の中で self.name = ... と代入してください
+help: 初期値を付ける（name: string = ""）か、constructor の中で self.name = ... と代入してください
 
 error[K0401]: 「secret」は private なので、クラスの外からは使えません
   --> input.kururi:18:13
@@ -52,7 +52,7 @@ error[K0208]: 「Missing」という型はありません
 23 |     var q: Missing = new Missing()
    |            ^^^^^^^ 知らない型です
    |
-help: 使える型は int、float、string、boolean です
+help: 使える型は int、float、string、boolean、自分で作ったクラス（Player）です。配列は int[]、null を許すときは int? と書きます
 
 error[K0201]: 「Missing」という名前は宣言されていません
   --> input.kururi:23:26

@@ -102,7 +102,7 @@ function checkFieldsAssigned(
     // T? のフィールドは、初期値がなければ null になる
     if (type === "error" || (type !== undefined && isNullable(type))) continue
     if (constructor === undefined || !definitelyAssigns(constructor.body, member.name)) {
-      reporter.report("K0405", member.nameRange, { name: member.name })
+      reporter.report("K0405", member.nameRange, { name: member.name, type: type ?? "", sample: sampleInit(type) })
     }
   }
 }
@@ -124,3 +124,11 @@ function definitelyAssigns(stmts: readonly Stmt[], name: string): boolean {
 }
 
 export type { ExprChecker }
+
+/** 初期値の例。型ごとの定番の値がなければ空文字（クラスなどは、constructor で代入してもらう）。 */
+function sampleInit(type: string | undefined): string {
+  if (type === undefined) return ""
+  if (type.endsWith("[]")) return "[]"
+  const samples: Readonly<Record<string, string>> = { int: "0", float: "0.0", string: '""', boolean: "false" }
+  return samples[type] ?? ""
+}

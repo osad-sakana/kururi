@@ -81,7 +81,7 @@ export const DIAGNOSTIC_CATALOG = {
     code: "K0001",
     severity: "error",
     message: ({ text = "" }) => `「${text}」から始まる書き方には、まだ対応していません`,
-    hint: () => "Kururi は開発中です。対応している書き方は PLAN.md を見てください",
+    hint: () => "Kururi は開発中です。対応している書き方は、言語仕様のページを見てください",
   },
   K0002: {
     code: "K0002",
@@ -251,7 +251,8 @@ export const DIAGNOSTIC_CATALOG = {
     severity: "error",
     message: ({ name = "" }) => `「${name}」という型はありません`,
     label: () => "知らない型です",
-    hint: () => "使える型は int、float、string、boolean です",
+    hint: ({ classes = "" }) =>
+      `使える型は int、float、string、boolean${classes === "" ? "" : `、自分で作ったクラス（${classes}）`}です。配列は int[]、null を許すときは int? と書きます`,
   },
   K0301: {
     code: "K0301",
@@ -338,7 +339,7 @@ export const DIAGNOSTIC_CATALOG = {
     severity: "error",
     message: ({ type = "", name = "" }) => `${type} には「${name}」がありません`,
     label: () => "使えません",
-    hint: ({ hint }) => hint ?? "配列で使えるのは length、push(x)、remove_at(i) です。文字列で使えるのは length だけです",
+    hint: ({ hint }) => hint ?? "配列と文字列の使えるメンバーは、仕様の「配列と文字列」を見てください",
   },
   K0319: {
     code: "K0319",
@@ -408,8 +409,10 @@ export const DIAGNOSTIC_CATALOG = {
     severity: "error",
     message: ({ name = "" }) => `フィールド「${name}」に初期値がなく、constructor でも必ず代入されるわけではありません`,
     label: () => "値が入らないことがあります",
-    hint: ({ name = "" }) =>
-      `初期値を付ける（${name}: int = 0）か、constructor の中で self.${name} = ... と代入してください`,
+    hint: ({ name = "", type = "", sample = "" }) =>
+      sample === ""
+        ? `constructor の中で self.${name} = ... と代入してください`
+        : `初期値を付ける（${name}: ${type} = ${sample}）か、constructor の中で self.${name} = ... と代入してください`,
   },
   K0409: {
     code: "K0409",
@@ -539,7 +542,7 @@ export const DIAGNOSTIC_CATALOG = {
   K0608: {
     code: "K0608",
     severity: "warning",
-    message: () => "{ の中が、右に下がっていません",
+    message: () => "{ の中のインデントが足りません",
     label: ({ expected = "" }) => `空白 ${expected} 個ぶん下げます`,
     hint: () => "if や function の次の行は、空白 4 個ぶん右に書きます",
   },

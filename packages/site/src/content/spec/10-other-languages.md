@@ -91,4 +91,5 @@ Pythonと違って、`xs[-1]`では最後の要素を取れません。`xs[xs.le
 | `repeat`、`foreach`、`for (;;)` | `for`の書き方を案内します |
 | `for i in 0..10` | `for i 10 times`と書きます |
 | `function f() -> void` | `->`を書きません |
+| `function f = () { ... }`、`class A = { ... }` | `=`は要りません。`function f() { ... }`、`class A { ... }`と書きます |
 | `println`、`len`、`str`、`range`など | `print`、`.length`、`to_string`などを案内します |

@@ -13,7 +13,7 @@ import "monaco-editor/esm/vs/editor/contrib/linesOperations/browser/linesOperati
 import "monaco-editor/esm/vs/editor/contrib/wordHighlighter/browser/wordHighlighter"
 import editorWorker from "monaco-editor/esm/vs/editor/editor.worker?worker"
 import { applyBrand } from "./brand"
-import { nameMarks } from "@kururi/compiler"
+import { formatSource, nameMarks } from "@kururi/compiler"
 import { analyze, debounce, narapyUrl, type EditorMarker } from "./analyze"
 import { applyFix } from "./quick-fix"
 import { renderProblems } from "./problems"
@@ -339,6 +339,21 @@ function applyMarkerFix(marker: EditorMarker): void {
   editor.pushUndoStop()
   editor.focus()
 }
+
+/** 書き方をそろえる（元に戻す操作で戻せる） */
+function formatEditor(): void {
+  const model = editor.getModel()
+  if (model === null) return
+  const next = formatSource(editor.getValue())
+  if (next !== editor.getValue()) {
+    editor.pushUndoStop()
+    editor.executeEdits("format", [{ range: model.getFullModelRange(), text: next }])
+    editor.pushUndoStop()
+  }
+  editor.focus()
+}
+
+element("format").addEventListener("click", formatEditor)
 
 // 電球（Ctrl+. / Cmd+.）からも、同じ直し方を使えるようにする
 monaco.languages.registerCodeActionProvider(LANGUAGE_ID, {

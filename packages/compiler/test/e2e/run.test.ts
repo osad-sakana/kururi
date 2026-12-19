@@ -147,7 +147,7 @@ describe.skipIf(python === undefined)("E2E: 関数", () => {
 })
 
 describe.skipIf(python === undefined)("E2E: クラス", () => {
-  it("PLAN のクラスの例", () => {
+  it("クラスの例", () => {
     const out = run(
       `class Player {\n  fields {\n    private name: string\n    public age: int = 20\n    private nickname: string = "none"\n  }\n  constructor(name: string) {\n    self.name = name\n  }\n  public method run() {\n    self.draw()\n    self.age += 1\n  }\n  public method show() -> string {\n    return "\${self.name} (\${self.age}) \${self.nickname}"\n  }\n  private method draw() {\n    print("draw")\n  }\n}\n${main('  var pl: Player = new Player("taro")\n  pl.run()\n  print(pl.show())')}`,
     )

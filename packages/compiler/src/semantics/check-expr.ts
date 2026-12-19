@@ -1,5 +1,5 @@
 import type { MethodSpec } from "./builtin-methods"
-import { STRING_METHODS } from "./builtin-methods"
+import { STRING_METHODS, builtinMembersHint } from "./builtin-methods"
 import type { Reporter } from "../reporter"
 import type { Expr } from "../syntax/ast"
 import type { Range } from "../syntax/tokens"
@@ -290,7 +290,7 @@ export class ExprChecker {
     if (expr.name === "length" && (base === "string" || isArray(base))) return "int"
     const info = this.classOf(base, scope)
     if (info === undefined) {
-      this.reporter.report("K0317", expr.nameRange, { type: base, name: expr.name })
+      this.reporter.report("K0317", expr.nameRange, { type: base, name: expr.name, hint: builtinMembersHint(base) })
       return "error"
     }
     return this.classFieldType(expr, info, scope)
@@ -429,7 +429,7 @@ export class ExprChecker {
     if (isArray(base) && method === "contains") return this.fixedMethodCall(expr, callee, { params: [elementType(base)], returns: "boolean", python: () => "" }, scope)
     if (base === "string[]" && method === "join") return this.fixedMethodCall(expr, callee, { params: ["string"], returns: "string", python: () => "" }, scope)
     if (!isArray(base) || (method !== "push" && method !== "remove_at")) {
-      this.reporter.report("K0317", callee.nameRange, { type: base, name: method })
+      this.reporter.report("K0317", callee.nameRange, { type: base, name: method, hint: builtinMembersHint(base) })
       return "error"
     }
     const [arg] = expr.args
