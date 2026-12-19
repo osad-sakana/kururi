@@ -6,7 +6,7 @@ const withMain = (defs: string, body = ""): string => `${defs}\nfunction main = 
 
 const PLAYER = `class Player = {
   fields = {
-    name: string
+    private name: string
     public age: int = 20
     private score: int = 0
   }
@@ -24,7 +24,7 @@ const PLAYER = `class Player = {
     return self.name
   }
 
-  method draw = () {
+  private method draw = () {
   }
 }`
 
@@ -42,7 +42,7 @@ describe("compile (S4): 生成", () => {
   })
 
   it("constructor がなければ、初期値だけの __init__ を作る", () => {
-    const { python } = compile(withMain("class Box = {\n  fields = {\n    items: int[] = []\n  }\n  public method size = () -> int {\n    return self.items.length\n  }\n}", "  var b: Box = new Box()\n  print(b.size())"))
+    const { python } = compile(withMain("class Box = {\n  fields = {\n    private items: int[] = []\n  }\n  public method size = () -> int {\n    return self.items.length\n  }\n}", "  var b: Box = new Box()\n  print(b.size())"))
     expect(python).toContain("class Box:\n    def __init__(self):\n        self.items = []\n")
     expect(python).toContain("return len(self.items)")
   })
@@ -85,18 +85,18 @@ describe("compile (S4): 診断", () => {
 
   it("同じクラスの中なら、他のインスタンスの private も使える", () => {
     expect(
-      codesOf(withMain("class A = {\n  fields = {\n    v: int = 1\n  }\n  public method is_equal = (o: A) -> boolean {\n    return self.v == o.v\n  }\n}")),
+      codesOf(withMain("class A = {\n  fields = {\n    private v: int = 1\n  }\n  public method is_equal = (o: A) -> boolean {\n    return self.v == o.v\n  }\n}")),
     ).toEqual([])
   })
 
   it("初期値のないフィールドを constructor が代入しないと K0405", () => {
-    expect(codesOf(withMain("class A = {\n  fields = {\n    x: int\n  }\n}"))).toEqual(["K0405"])
-    expect(codesOf(withMain("class A = {\n  fields = {\n    x: int\n  }\n  constructor = () {\n  }\n}"))).toEqual(["K0405"])
-    expect(codesOf(withMain("class A = {\n  fields = {\n    x: int\n  }\n  constructor = (is_f: boolean) {\n    if is_f {\n      self.x = 1\n    }\n  }\n}"))).toEqual(["K0405"])
+    expect(codesOf(withMain("class A = {\n  fields = {\n    private x: int\n  }\n}"))).toEqual(["K0405"])
+    expect(codesOf(withMain("class A = {\n  fields = {\n    private x: int\n  }\n  constructor = () {\n  }\n}"))).toEqual(["K0405"])
+    expect(codesOf(withMain("class A = {\n  fields = {\n    private x: int\n  }\n  constructor = (is_f: boolean) {\n    if is_f {\n      self.x = 1\n    }\n  }\n}"))).toEqual(["K0405"])
   })
 
   it("if / else の両方で代入していればよい", () => {
-    expect(codesOf(withMain("class A = {\n  fields = {\n    x: int\n  }\n  constructor = (is_f: boolean) {\n    if is_f {\n      self.x = 1\n    } else {\n      self.x = 2\n    }\n  }\n}"))).toEqual([])
+    expect(codesOf(withMain("class A = {\n  fields = {\n    private x: int\n  }\n  constructor = (is_f: boolean) {\n    if is_f {\n      self.x = 1\n    } else {\n      self.x = 2\n    }\n  }\n}"))).toEqual([])
   })
 
   it("self をクラスの外で使うと K0404", () => {
@@ -126,18 +126,29 @@ describe("compile (S4): 診断", () => {
   })
 
   it("クラスの宣言の誤り", () => {
-    expect(codesOf(withMain("class A = {\n  fields = {\n    x: int = 1\n  }\n  method x = () {\n  }\n}"))).toEqual(["K0202"])
-    expect(codesOf(withMain("class A = {\n  fields = {\n    x: int = 1\n    x: int = 2\n  }\n}"))).toEqual(["K0202"])
+    expect(codesOf(withMain("class A = {\n  fields = {\n    private x: int = 1\n  }\n  private method x = () {\n  }\n}"))).toEqual(["K0202"])
+    expect(codesOf(withMain("class A = {\n  fields = {\n    private x: int = 1\n    private x: int = 2\n  }\n}"))).toEqual(["K0202"])
     expect(codesOf(withMain("class A = {\n  public constructor = () {\n  }\n}"))).toEqual(["K0408"])
     expect(codesOf(withMain("class A = {\n  constructor = () {\n  }\n  constructor = () {\n  }\n}"))).toEqual(["K0202"])
     expect(codesOf(withMain("class A = {\n}\nclass A = {\n}"))).toEqual(["K0202"])
     expect(codesOf(withMain("class int = {\n}"))).toEqual(["K0501"])
   })
 
+  it("public / private の書き忘れは K0409（フィールドもメソッドも）", () => {
+    expect(codesOf(withMain("class A = {\n  fields = {\n    x: int = 1\n  }\n}"))).toEqual(["K0409"])
+    expect(codesOf(withMain("class A = {\n  public method f = () {\n  }\n  method g = () {\n  }\n}"))).toEqual(["K0409"])
+    expect(codesOf(withMain("class A = {\n  fields = {\n    private x: int = 1\n    public y: int = 2\n  }\n  private method g = () {\n  }\n}"))).toEqual([])
+  })
+
+  it("K0409 は、private を付ける直し方を添える", () => {
+    const d = compile(withMain("class A = {\n  fields = {\n    x: int = 1\n  }\n  method g = () {\n  }\n}")).diagnostics
+    expect(d.map((x) => x.fix?.text)).toEqual(["private x", "private method"])
+  })
+
   it("メソッドの return 抜け・フィールドの型の誤り", () => {
-    expect(codesOf(withMain("class A = {\n  method f = () -> int {\n  }\n}"))).toEqual(["K0322"])
-    expect(codesOf(withMain("class A = {\n  fields = {\n    x: Foo\n  }\n}"))).toEqual(["K0208"])
-    expect(codesOf(withMain("class A = {\n  fields = {\n    x: int = \"s\"\n  }\n}"))).toEqual(["K0301"])
+    expect(codesOf(withMain("class A = {\n  private method f = () -> int {\n  }\n}"))).toEqual(["K0322"])
+    expect(codesOf(withMain("class A = {\n  fields = {\n    private x: Foo\n  }\n}"))).toEqual(["K0208"])
+    expect(codesOf(withMain("class A = {\n  fields = {\n    private x: int = \"s\"\n  }\n}"))).toEqual(["K0301"])
   })
 
   it("トップレベルの初期値で new は使えない（K0323）", () => {

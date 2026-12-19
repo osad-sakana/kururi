@@ -60,7 +60,7 @@ function main = () {
 
 ## しくみ
 
-`function greet = (name: string) { ... }`と書くと、<strong>関数</strong>ができます。
+`function greet = (name: string) { ... }`と書くと、<strong>関数</strong>ができます。`=`は変数と同じく、名前に中身を結びつける印です。ここでは、`greet`という名前に、右の手順が結びつきます。
 
 <figure class="diagram">
 <svg viewBox="0 0 560 150" role="img" aria-label="function 名前 = (引数) -> 戻り値の型 の、それぞれの部分を示す図">
@@ -106,7 +106,7 @@ function main = () {
 <small>n に 21 が入り、return の式が評価されます。</small>
 </div>
 
-`->`を書かない関数は、値を返しません。呼び出しを評価すると`null`になります。`greet`がこちらです。
+`->`を書かない関数は、`-> null`と書いたのと同じです。返す値がないときは、`null`（値がないこと）が返ります。呼び出しを評価すると`null`になります。`greet`がこちらです。
 
 ## 広げてみる
 

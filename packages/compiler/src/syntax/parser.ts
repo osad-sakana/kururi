@@ -133,6 +133,13 @@ function parseMembers(c: Cursor, state: ClassState): ClassMember[] {
     if (c.isKeyword("function")) {
       c.report("K0114", c.peek().range, { old: "function", hint: "クラスの中の関数は method と書きます（例: public method run = () { ... }）" }, { title: "method に直す", text: "method" })
     }
+    if (accessTok === undefined) {
+      const kw = c.peek()
+      const nameTok = c.peek(1)
+      if (kw.text === "method") {
+        c.report("K0409", kw.range, { name: nameTok.text, what: "メソッド" }, { title: "private を付ける", text: "private method" })
+      }
+    }
     const fn = parseFunction(c)
     return fn === undefined ? [] : [{ kind: "method", access, fn }]
   }
@@ -144,9 +151,13 @@ function parseMembers(c: Cursor, state: ClassState): ClassMember[] {
   return field === undefined ? [] : [field]
 }
 
-/** fields の中の 1 行（public / private は省略できる）。 */
+/** fields の中の 1 行（public / private は必ず書く）。 */
 function parseField(c: Cursor): ClassMember | undefined {
   const accessTok = c.isKeyword("public") || c.isKeyword("private") ? c.next() : undefined
+  const nameTok = c.peek()
+  if (accessTok === undefined && nameTok.kind === "ident") {
+    c.report("K0409", nameTok.range, { name: nameTok.text, what: "フィールド" }, { title: "private を付ける", text: `private ${nameTok.text}` })
+  }
   return parseFieldAfterAccess(c, accessTok, accessTok?.text === "public" ? "public" : "private")
 }
 

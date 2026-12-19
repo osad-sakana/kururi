@@ -149,14 +149,14 @@ describe.skipIf(python === undefined)("E2E: 関数", () => {
 describe.skipIf(python === undefined)("E2E: クラス", () => {
   it("PLAN のクラスの例", () => {
     const out = run(
-      `class Player = {\n  fields = {\n    name: string\n    public age: int = 20\n    private nickname: string = "none"\n  }\n  constructor = (name: string) {\n    self.name = name\n  }\n  public method run = () {\n    self.draw()\n    self.age += 1\n  }\n  public method show = () -> string {\n    return "\${self.name} (\${self.age}) \${self.nickname}"\n  }\n  method draw = () {\n    print("draw")\n  }\n}\n${main('  var pl: Player = new Player("taro")\n  pl.run()\n  print(pl.show())')}`,
+      `class Player = {\n  fields = {\n    private name: string\n    public age: int = 20\n    private nickname: string = "none"\n  }\n  constructor = (name: string) {\n    self.name = name\n  }\n  public method run = () {\n    self.draw()\n    self.age += 1\n  }\n  public method show = () -> string {\n    return "\${self.name} (\${self.age}) \${self.nickname}"\n  }\n  private method draw = () {\n    print("draw")\n  }\n}\n${main('  var pl: Player = new Player("taro")\n  pl.run()\n  print(pl.show())')}`,
     )
     expect(out).toBe("draw\ntaro (21) none\n")
   })
 
   it("配列のフィールドはインスタンスごとに別になる", () => {
     const out = run(
-      `class Bag = {\n  fields = {\n    items: int[] = []\n  }\n  public method add = (v: int) {\n    self.items.push(v)\n  }\n  public method size = () -> int {\n    return self.items.length\n  }\n}\n${main("  var a: Bag = new Bag()\n  var b: Bag = new Bag()\n  a.add(1)\n  a.add(2)\n  b.add(9)\n  print(a.size())\n  print(b.size())")}`,
+      `class Bag = {\n  fields = {\n    private items: int[] = []\n  }\n  public method add = (v: int) {\n    self.items.push(v)\n  }\n  public method size = () -> int {\n    return self.items.length\n  }\n}\n${main("  var a: Bag = new Bag()\n  var b: Bag = new Bag()\n  a.add(1)\n  a.add(2)\n  b.add(9)\n  print(a.size())\n  print(b.size())")}`,
     )
     expect(out).toBe("2\n1\n")
   })

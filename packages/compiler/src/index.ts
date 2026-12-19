@@ -22,4 +22,6 @@ export type {
   Severity,
   Span,
 } from "./diagnostics"
+export { nameMarks } from "./semantics/name-marks"
+export type { NameMark } from "./semantics/name-marks"
 export { BUILTIN_NAMES, KEYWORDS } from "./syntax/tokens"

@@ -60,13 +60,13 @@ describe("compile (S10): 新しい書き方", () => {
   })
 
   it("fields は省ける。フィールドがなくてもよい", () => {
-    expect(codesOf("class A = {\n  method f = () {\n  }\n}\n" + main(""))).toEqual([])
+    expect(codesOf("class A = {\n  private method f = () {\n  }\n}\n" + main(""))).toEqual([])
   })
 
   it("fields は 1 回だけ、constructor と method より前（K0115）", () => {
-    const fields = "  fields = {\n    x: int = 1\n  }\n"
+    const fields = "  fields = {\n    private x: int = 1\n  }\n"
     expect(codesOf("class A = {\n" + fields + fields.replace("x:", "y:") + "}\n" + main(""))).toEqual(["K0115"])
-    expect(codesOf("class A = {\n  method f = () {\n  }\n" + fields + "}\n" + main(""))).toEqual(["K0115"])
+    expect(codesOf("class A = {\n  private method f = () {\n  }\n" + fields + "}\n" + main(""))).toEqual(["K0115"])
   })
 
   it("継承の書き方はまだ使えない（K0002）", () => {

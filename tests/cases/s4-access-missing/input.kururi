@@ -1,0 +1,19 @@
+class Dog = {
+    fields = {
+        name: string
+        public age: int = 0
+    }
+
+    constructor = (name: string) {
+        self.name = name
+    }
+
+    method bark = () {
+        print(self.name)
+    }
+}
+
+function main = () {
+    var dog: Dog = new Dog("ポチ")
+    dog.bark()
+}

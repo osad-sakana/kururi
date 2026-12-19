@@ -1,4 +1,4 @@
-import { HINTS } from "./line-icons"
+import { HINTS } from "./keyword-hints"
 
 export type SymbolKind = "var" | "const" | "function" | "class" | "method" | "constructor" | "field" | "param"
 
