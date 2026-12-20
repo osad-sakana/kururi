@@ -6,7 +6,6 @@ chapter: 1
 summary: くるりんにあいさつをさせて、プログラムが動くところをまず見る。
 concept: プログラムと手順
 goal: くるりんに好きな言葉を話させることができる。
-kind: 式文
 words:
   - "プログラム"
   - "main"
@@ -21,11 +20,61 @@ words:
 
 </div>
 
-## なぜ必要か
+## プログラミングって何だろう？
 
 ゲーム、スマホのアプリ、電車の改札、電子レンジ。身のまわりの機械の多くは、コンピューターで動いています。でもコンピューターは、自分では何も考えません。<strong>人が書いた手順の通りに、そのまま動く</strong>だけです。
 
-人どうしなら、「カレーを作って」と頼めば、材料を買うことも、切る順番も、相手が考えて補ってくれます。コンピューターには、それができません。何を、どの順番でするのかを、一つひとつ、はっきり書いて渡す必要があります。この手順を書いたものが<strong>プログラム</strong>で、書くことが<strong>プログラミング</strong>です。
+人同士なら、「カレーを作って」と頼めば、材料を買うことも、切る順番も、相手が考えて補ってくれます。コンピューターには、それができません。何を、どの順番でするのかを、一つひとつ、はっきり書いて渡す必要があります。この手順を書いたものが<strong>プログラム</strong>で、書くことが<strong>プログラミング</strong>です。
+
+<figure class="diagram">
+<svg viewBox="0 0 580 224" role="img" aria-label="人同士は「カレーを作って」だけで相手が考えて補ってくれるが、コンピューターは書いた手順の通りにしか動かないことを比べた図">
+<g style="font: 700 14px var(--font-sans)">
+<text x="1" y="16" style="fill: var(--color-accent)">人同士</text>
+<text x="1" y="134" style="fill: var(--color-spark)">コンピューター</text>
+</g>
+<g style="stroke-width: 1.5">
+<rect x="1" y="28" width="170" height="76" rx="10" style="fill: var(--color-panel); stroke: var(--color-accent)" />
+<rect x="205" y="28" width="170" height="76" rx="10" style="fill: color-mix(in srgb, var(--color-accent) 16%, transparent); stroke: var(--color-accent)" />
+<rect x="409" y="28" width="170" height="76" rx="10" style="fill: var(--color-panel); stroke: var(--color-accent)" />
+<rect x="1" y="146" width="170" height="76" rx="10" style="fill: var(--color-panel); stroke: var(--color-spark)" />
+<rect x="205" y="146" width="170" height="76" rx="10" style="fill: color-mix(in srgb, var(--color-spark) 22%, transparent); stroke: var(--color-spark)" />
+<rect x="409" y="146" width="170" height="76" rx="10" style="fill: var(--color-panel); stroke: var(--color-spark)" />
+</g>
+<g style="fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round">
+<path d="M177 66 H199 M193 60 L199 66 L193 72" style="stroke: var(--color-accent)" />
+<path d="M381 66 H403 M397 60 L403 66 L397 72" style="stroke: var(--color-accent)" />
+<path d="M177 184 H199 M193 178 L199 184 L193 190" style="stroke: var(--color-spark)" />
+<path d="M381 184 H403 M397 178 L403 184 L397 190" style="stroke: var(--color-spark)" />
+</g>
+<g style="stroke-width: 2; stroke-linecap: round; stroke-linejoin: round">
+<circle cx="236" cy="55" r="9" style="fill: var(--color-panel); stroke: var(--color-accent)" />
+<path d="M220 86 C220 58 252 58 252 86 Z" style="fill: var(--color-panel); stroke: var(--color-accent)" />
+<path d="M236 163 V170" style="fill: none; stroke: var(--color-spark)" />
+<circle cx="236" cy="160" r="3" style="fill: var(--color-spark); stroke: none" />
+<rect x="220" y="170" width="32" height="24" rx="6" style="fill: var(--color-panel); stroke: var(--color-spark)" />
+<circle cx="229" cy="180" r="3" style="fill: var(--color-spark); stroke: none" />
+<circle cx="243" cy="180" r="3" style="fill: var(--color-spark); stroke: none" />
+<path d="M229 187 H243" style="fill: none; stroke: var(--color-spark)" />
+<rect x="224" y="198" width="24" height="14" rx="4" style="fill: var(--color-panel); stroke: var(--color-spark)" />
+</g>
+<g style="font: 15px var(--font-sans); fill: var(--color-ink)" text-anchor="middle">
+<text x="86" y="72">「カレーを作って」</text>
+<text x="314" y="60">相手が考えて</text>
+<text x="314" y="82">補ってくれる</text>
+<text x="494" y="72">カレーができる</text>
+<text x="314" y="178">手順の通りに</text>
+<text x="314" y="200">そのまま動く</text>
+<text x="494" y="178">書いたことだけ</text>
+<text x="494" y="200">が起きる</text>
+</g>
+<g style="font: 13px var(--font-mono); fill: var(--color-code)">
+<text x="16" y="168">1. 玉ねぎを切る</text>
+<text x="16" y="188">2. いためる</text>
+<text x="16" y="208">3. 水を入れて煮る</text>
+</g>
+</svg>
+<figcaption>人同士は、ざっくり頼んでも通じます。コンピューターは、書いた手順の通りにしか動きません。</figcaption>
+</figure>
 
 プログラミングができると、次のことができるようになります。
 
@@ -35,7 +84,34 @@ words:
 
 この教材では、書いたプログラムの通りに、くるりんが話します。まずは、くるりんに声を出させてみましょう。
 
-## やってみる
+## くるりんに話させてみよう
+
+プログラムを動かす流れは、3 ステップです。
+
+<figure class="diagram">
+<svg viewBox="0 0 580 90" role="img" aria-label="コードを書く、実行ボタンを押す、くるりんが話す、という 3 つの流れを示す図">
+<g style="stroke-width: 1.5">
+<rect x="1" y="1" width="170" height="88" rx="10" style="fill: var(--color-editor); stroke: var(--color-line)" />
+<rect x="205" y="1" width="170" height="88" rx="10" style="fill: var(--color-panel); stroke: var(--color-accent)" />
+<rect x="409" y="1" width="170" height="88" rx="10" style="fill: color-mix(in srgb, var(--color-spark) 22%, transparent); stroke: var(--color-spark)" />
+</g>
+<g style="fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round">
+<path d="M177 45 H199 M193 39 L199 45 L193 51" style="stroke: var(--color-accent)" />
+<path d="M381 45 H403 M397 39 L403 45 L397 51" style="stroke: var(--color-accent)" />
+</g>
+<g style="font: 700 15px var(--font-sans); fill: var(--color-ink)" text-anchor="middle">
+<text x="86" y="40">① コードを書く</text>
+<text x="290" y="40">② 実行を押す</text>
+<text x="494" y="40">③ くるりんが話す</text>
+</g>
+<g style="font: 12px var(--font-sans); fill: var(--color-muted)" text-anchor="middle">
+<text x="86" y="62">右のプレイグラウンドで</text>
+<text x="290" y="62">「実行」ボタンを押す</text>
+<text x="494" y="62">吹き出しで言葉が出る</text>
+</g>
+</svg>
+<figcaption>書く、押す、見る。この 3 つをくり返して、プログラミングを覚えていきます。</figcaption>
+</figure>
 
 右のプレイグラウンドを開いて、次のコードを書き写して、実行してみてください。コピーせず自分の手で書くほうが、覚えやすいです。
 
@@ -51,9 +127,9 @@ function main() {
 <p class="k">こんにちは、くるりん！</p>
 </div>
 
-## しくみ
+## プログラムの形を読んでみよう
 
-このプログラムは、2つの部分でできています。
+さっきのプログラムは、2つの部分でできています。
 
 <figure class="diagram">
 <svg viewBox="0 0 580 160" role="img" aria-label="function main の行と閉じかっこが入口（青）、print の行が手順（だいだい色）であることを示す図">
@@ -91,9 +167,9 @@ function main() {
 
 `"こんにちは、くるりん！"`のように、`"`で囲んだものは<strong>文字列</strong>です。`print`は、渡された文字列をくるりんに話させます。
 
-## 広げてみる
+## 言葉を変えてみよう
 
-文字列の中身を変えれば、くるりんの言葉が変わります。日本語でも、ほかの文字でも書けます。
+`"`で囲んだ文字列の中身を変えれば、くるりんの言葉が変わります。日本語でも、ほかの文字でも書けます。
 
 ```kururi
 function main() {
@@ -101,11 +177,35 @@ function main() {
 }
 ```
 
-`"`で囲むのを忘れると、ただの言葉ではなく、プログラムとして意味のある言葉（名前など）だと思われて、エラーになります。
+`"`で囲むのが、大事な目印です。囲んであれば「ただの言葉」として、そのまま話します。囲むのを忘れると、プログラムの中の「名前」だと思われて、エラーになります。
 
-## わざと間違える
+<figure class="diagram">
+<svg viewBox="0 0 580 130" role="img" aria-label="引用符で囲むとただの言葉として話し、囲まないと名前だと思われてエラーになることを比べた図">
+<g style="stroke-width: 1.5">
+<rect x="1" y="1" width="318" height="56" rx="10" style="fill: var(--color-editor); stroke: var(--color-line)" />
+<rect x="361" y="1" width="218" height="56" rx="10" style="fill: color-mix(in srgb, var(--color-accent) 16%, transparent); stroke: var(--color-accent)" />
+<rect x="1" y="73" width="318" height="56" rx="10" style="fill: var(--color-editor); stroke: var(--color-line)" />
+<rect x="361" y="73" width="218" height="56" rx="10" style="fill: color-mix(in srgb, var(--color-danger) 14%, transparent); stroke: var(--color-danger)" />
+</g>
+<g style="fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round">
+<path d="M325 29 H355 M349 23 L355 29 L349 35" style="stroke: var(--color-accent)" />
+<path d="M325 101 H355 M349 95 L355 101 L349 107" style="stroke: var(--color-danger)" />
+</g>
+<g style="font: 14px var(--font-mono); fill: var(--color-code)">
+<text x="16" y="34"><tspan style="fill: var(--color-code-func)">print</tspan>(<tspan style="fill: var(--color-code-string)">"きょうは、いい天気だね"</tspan>)</text>
+<text x="16" y="106"><tspan style="fill: var(--color-code-func)">print</tspan>(きょうは、いい天気だね)</text>
+</g>
+<g style="font: 700 14px var(--font-sans)" text-anchor="middle">
+<text x="470" y="34" style="fill: var(--color-accent)">ただの言葉として話す</text>
+<text x="470" y="106" style="fill: var(--color-danger)">名前だと思われてエラー</text>
+</g>
+</svg>
+<figcaption>文字列は、<code>"</code>で囲んで書きます。</figcaption>
+</figure>
 
-エラーも、プログラミングの道具のひとつです。わざとかっこを閉じ忘れてみます。
+## エラーを読んでみよう
+
+プログラムを書いていると、まちがえて動かないことが、よくあります。エラーは、そのときに出る知らせです。わざとかっこを閉じ忘れて、見てみましょう。
 
 <div class="say">
 
