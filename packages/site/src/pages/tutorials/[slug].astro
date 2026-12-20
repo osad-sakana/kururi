@@ -29,7 +29,7 @@ const home = base.endsWith("/") ? base : `${base}/`
       </p>
       <p class="crumb">学ぶ概念：{lesson.data.concept}</p>
       <h1><span class="chapter-no">{labelOf(lesson.data)}</span>{lesson.data.title}</h1>
-      {lesson.data.goal !== undefined && <p class="goal"><span>今回できるようになること</span>{lesson.data.goal}</p>}
+      {lesson.data.goal !== undefined && <p class="goal"><span>今回のゴール</span>{lesson.data.goal}</p>}
       {(lesson.data.needs !== undefined || lesson.data.kind !== undefined) && (
         <ul class="chapter-meta">
           {lesson.data.needs !== undefined && <li><span>使う前の章</span>{lesson.data.needs}</li>}

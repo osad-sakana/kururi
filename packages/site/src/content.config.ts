@@ -14,7 +14,7 @@ const tutorials = defineCollection({
     summary: z.string(),
     /** この回で学ぶ概念 */
     concept: z.string(),
-    /** 今回できるようになること（1 文） */
+    /** 今回のゴール（できるようになること。1 文） */
     goal: z.string().optional(),
     /** 使う前の章 */
     needs: z.string().optional(),
