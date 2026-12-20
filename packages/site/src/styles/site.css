@@ -57,7 +57,23 @@ a.card:hover p, a.card:hover .num { color: inherit; }
 .compare figcaption { font-size: 12px; letter-spacing: 0.08em; color: var(--color-muted); margin-bottom: 0.3rem; }
 pre.code, .prose pre { margin: 0; padding: 1rem 1.2rem; overflow-x: auto; border-radius: 12px; background: var(--color-editor); border: 1px solid var(--color-line); font-size: 13.5px; line-height: 1.7; color: var(--color-code); }
 .prose pre.astro-code { background: var(--color-editor) !important; }
-:root:not([data-theme="light"]) .astro-code span { color: var(--shiki-dark) !important; }
+/* コードブロックの見た目（ダーク / ライト）は、ページの色とは別に、保存した選択（既定はダーク）に従う */
+:root[data-code-theme="dark"] .astro-code span { color: var(--shiki-dark) !important; }
+:root[data-code-theme="dark"] .codeblock, :root[data-code-theme="dark"] .prose pre.astro-code {
+  --color-editor: #031219; --color-code: #d5e4ea; --color-line: #174050; --color-muted: #8aa6b1; --color-hover: #123240; --color-ink: #e8f2f5;
+  --color-accent: #fbbf24; --color-danger: #f2706d; --color-code-keyword: #b9a0f5; --color-code-string: #6dba70; --color-code-number: #f1944f; --color-code-builtin: #fbbf24; --color-code-func: #5ec8e0;
+}
+.codeblock { margin: 1rem 0; border-radius: 12px; box-shadow: 0 1px 0 color-mix(in srgb, var(--color-ink) 6%, transparent), 0 6px 18px -10px color-mix(in srgb, var(--color-ink) 40%, transparent); }
+.codeblock-bar { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; padding: 0.3rem 0.5rem 0.3rem 0.9rem; border: 1px solid var(--color-line); border-bottom: 0; border-radius: 12px 12px 0 0; background: var(--color-hover); color: var(--color-muted); font: 700 12px var(--font-sans); letter-spacing: 0.06em; }
+.codeblock-label { display: inline-flex; align-items: baseline; gap: 0.45em; font-size: 14px; color: var(--color-ink); }
+.codeblock-label .logo-inline { font-size: 14px; }
+.codeblock-controls { display: flex; align-items: center; gap: 0.7rem; }
+.codeblock-chips { display: inline-flex; align-items: center; gap: 0.3rem; font: 12px var(--font-sans); letter-spacing: 0; cursor: pointer; user-select: none; white-space: nowrap; }
+.codeblock-chips:hover { color: var(--color-ink); }
+.codeblock-chips input { margin: 0; accent-color: var(--color-accent); cursor: pointer; }
+.codeblock-theme { font: 12px var(--font-sans); padding: 0.15rem 0.7rem; border-radius: 999px; border: 1px solid var(--color-line); background: transparent; color: var(--color-muted); cursor: pointer; }
+.codeblock-theme:hover { color: var(--color-ink); border-color: var(--color-muted); }
+.codeblock > pre.astro-code { margin: 0; border-radius: 0 0 12px 12px; }
 
 .table-scroll { overflow-x: auto; margin-top: 1.2rem; }
 table.langs { border-collapse: collapse; min-width: 40rem; width: 100%; font-size: 0.9rem; }
@@ -220,3 +236,27 @@ ul.plain li { margin: 0.3rem 0; }
 .prose pre code { padding: 0; background: none; font-size: inherit; }
 .prose td { max-width: 28rem; }
 
+
+/* 構文のハイライト：予約語や記号を、役割ごとの色のチップにして、上に日本語の呼び名を出す（プレイグラウンドと同じ見た目） */
+.codeblock > pre.astro-code code { display: grid; }
+.codeblock > pre.astro-code .line { min-height: 1.7em; }
+:root[data-chips="on"] .codeblock > pre.astro-code .line { line-height: 2.5; min-height: 2.5em; }
+.cb-chip { --chip: var(--color-code-func); position: relative; border-radius: 4px; }
+:root[data-chips="on"] .cb-chip { font-weight: 700; color: color-mix(in srgb, var(--chip) 65%, var(--color-ink)) !important;
+  --chip-fill: color-mix(in srgb, var(--chip) 34%, var(--color-editor));
+  --chip-ring: color-mix(in srgb, var(--chip) 75%, var(--color-editor));
+  background:
+    linear-gradient(var(--chip-fill), var(--chip-fill)) center / calc(100% - 2px) calc(100% - 6px) no-repeat,
+    linear-gradient(var(--chip-ring), var(--chip-ring)) center / 100% calc(100% - 4px) no-repeat; }
+:root[data-chips="on"] .cb-chip[data-label]::before { content: attr(data-label); position: absolute; left: 0; bottom: calc(100% + 1px); font: 500 9px/1 var(--font-sans); white-space: nowrap; letter-spacing: 0; pointer-events: none; color: color-mix(in srgb, var(--chip) 65%, var(--color-ink)); }
+.cb-chip-var { --chip: var(--color-code-func); }
+.cb-chip-function { --chip: var(--color-code-string); }
+.cb-chip-class { --chip: color-mix(in srgb, var(--color-code-func) 50%, var(--color-code-keyword)); }
+.cb-chip-branch { --chip: var(--color-code-number); }
+.cb-chip-loop { --chip: var(--color-code-keyword); }
+.cb-chip-logic { --chip: color-mix(in srgb, var(--color-danger) 55%, var(--color-code-keyword)); }
+.cb-chip-compare { --chip: color-mix(in srgb, var(--color-code-number) 55%, var(--color-code-string)); }
+.cb-chip-assign { --chip: var(--color-code-builtin); }
+.cb-chip-bracket { --chip: var(--color-muted); }
+/* 組み込み関数（print など）：チップにはせず、実線の下線と、上の呼び名だけ付ける */
+:root[data-chips="on"] .cb-chip-builtin { --chip: var(--color-code-string); background: none; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; text-decoration-skip-ink: none; text-decoration-color: var(--color-code-string); }

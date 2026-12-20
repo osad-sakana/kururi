@@ -231,6 +231,13 @@ themeButton.addEventListener("click", () => {
   showPreferences()
 })
 showPreferences()
+// 別の画面（チュートリアルのコードブロックなど）で見た目を切り替えたときも、合わせる
+window.addEventListener("storage", (event) => {
+  if (event.key !== "kururi.theme") return
+  themePreference = loadThemePreference()
+  applyTheme(themePreference)
+  showPreferences()
+})
 
 /** エディタの中身を入れ替える（元に戻す操作で、書いていたコードに戻せる） */
 function replaceSource(text: string, focus: boolean): void {
