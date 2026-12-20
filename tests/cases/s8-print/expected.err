@@ -1,4 +1,4 @@
-error[K0201]: 「println」という名前は見つかりません
+error[K0201]: 「println」という言葉は、プログラムの中に見つかりません
  --> input.kururi:2:5
   |
 2 |     println("hi")

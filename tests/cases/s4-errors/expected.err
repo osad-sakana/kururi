@@ -54,12 +54,12 @@ error[K0208]: 「Missing」という型はありません
    |
 help: 使える型は int、float、string、boolean、自分で作ったクラス（Player）です。配列は int[]、null を許すときは int? と書きます
 
-error[K0201]: 「Missing」という名前は見つかりません
+error[K0201]: 「Missing」という言葉は、プログラムの中に見つかりません
   --> input.kururi:23:26
    |
 23 |     var q: Missing = new Missing()
    |                          ^^^^^^^ 綴りを確かめます
    |
-help: 綴りを確かめてください（大文字・小文字も区別されます）。まだ作っていない変数や関数なら、先に var や function で作ります
+help: 綴りを確かめてください（大文字・小文字も区別されます）。ただの言葉として使うなら、" で囲みます。まだ作っていない変数や関数なら、先に var や function で作ります
 
 エラー 8 件

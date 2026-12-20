@@ -76,7 +76,7 @@ function undeclaredHint(name: string, suggestion: string): string {
   const other = OTHER_LANGUAGE_NAMES[name]
   if (other !== undefined) return other
   const spelling = suggestion === "" ? "綴りを確かめてください" : `綴りが違っていませんか？ もしかして「${suggestion}」ではありませんか`
-  return `${spelling}（大文字・小文字も区別されます）。まだ作っていない変数や関数なら、先に var や function で作ります`
+  return `${spelling}（大文字・小文字も区別されます）。ただの言葉として使うなら、\" で囲みます。まだ作っていない変数や関数なら、先に var や function で作ります`
 }
 
 /** 診断の文言はここに集める。文言の見直しはこのファイルだけで済むようにする。 */
@@ -177,7 +177,7 @@ export const DIAGNOSTIC_CATALOG = {
   K0201: {
     code: "K0201",
     severity: "error",
-    message: ({ name = "" }) => `「${name}」という名前は見つかりません`,
+    message: ({ name = "" }) => `「${name}」という言葉は、プログラムの中に見つかりません`,
     label: () => "綴りを確かめます",
     hint: ({ name = "", suggestion = "" }) => undeclaredHint(name, suggestion),
   },
