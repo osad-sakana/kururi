@@ -93,6 +93,7 @@ ul.plain li { margin: 0.3rem 0; }
 .prose h1 { font-size: 1.9rem; line-height: 1.4; margin: 0.3rem 0 0.8rem; }
 .prose h2 { font-size: 1.25rem; margin: 2.2rem 0 0.4rem; padding-top: 0.4rem; }
 .prose p, .prose li { max-width: 42rem; }
+.prose.chapter p, .prose.chapter li { max-width: none; }
 .prose .lead { color: var(--color-muted); font-size: 1.05rem; }
 .prose .crumb { font-size: 13px; color: var(--color-muted); }
 .prose .crumb a { color: inherit; }
@@ -240,7 +241,7 @@ ul.plain li { margin: 0.3rem 0; }
 /* 構文のハイライト：予約語や記号を、役割ごとの色のチップにして、上に日本語の呼び名を出す（プレイグラウンドと同じ見た目） */
 .codeblock > pre.astro-code code { display: grid; }
 .codeblock > pre.astro-code .line { min-height: 1.7em; }
-:root[data-chips="on"] .codeblock > pre.astro-code .line { line-height: 2.5; min-height: 2.5em; }
+:root[data-chips="on"] .codeblock-kururi > pre.astro-code .line { line-height: 2.5; min-height: 2.5em; }
 .cb-chip { --chip: var(--color-code-func); position: relative; border-radius: 4px; }
 :root[data-chips="on"] .cb-chip { font-weight: 700; color: color-mix(in srgb, var(--chip) 65%, var(--color-ink)) !important;
   --chip-fill: color-mix(in srgb, var(--chip) 34%, var(--color-editor));
@@ -260,3 +261,9 @@ ul.plain li { margin: 0.3rem 0; }
 .cb-chip-bracket { --chip: var(--color-muted); }
 /* 組み込み関数（print など）：チップにはせず、実線の下線と、上の呼び名だけ付ける */
 :root[data-chips="on"] .cb-chip-builtin { --chip: var(--color-code-string); background: none; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; text-decoration-skip-ink: none; text-decoration-color: var(--color-code-string); }
+
+/* エラー・警告になるコードに添える、実際のメッセージのカード */
+.cb-err { text-decoration: underline wavy; text-decoration-thickness: 1.5px; text-underline-offset: 4px; text-decoration-skip-ink: none; }
+.cb-err-error { text-decoration-color: var(--color-danger); }
+.cb-err-warning { text-decoration-color: var(--color-warn); }
+.errcards { max-width: none; display: grid; gap: 0.7rem; margin: -0.4rem 0 1.2rem; padding: 0; list-style: none; }

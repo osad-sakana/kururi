@@ -5,7 +5,9 @@
  * 選んだ値は、プレイグラウンドと同じ保存先を使う。なので、プレイグラウンドの選択に揃い、ダークが基本になる。
  */
 import { loadChipsOn, loadThemePreference, saveChipsOn, saveThemePreference, type ThemePreference } from "../playground/preferences"
-import { syntaxChips, type Chip } from "../playground/syntax-chips"
+import { syntaxChips } from "../playground/syntax-chips"
+import { showDiagnostics } from "./error-card"
+import { wrapRange } from "./wrap-range"
 
 const THEME_LABELS: Readonly<Record<ThemePreference, string>> = { dark: "ダーク", light: "ライト" }
 const root = document.documentElement
@@ -23,43 +25,18 @@ function showChips(on: boolean): void {
   for (const box of document.querySelectorAll<HTMLInputElement>(".codeblock-chips input")) box.checked = on
 }
 
-/** 1 行の中の、文字の範囲（0 始まり、end は含まない）を、チップの印で包む。範囲が複数の色の部分にまたがっても包める */
-function wrapRange(line: HTMLElement, chip: Chip): void {
-  const start = chip.startColumn - 1
-  const end = chip.endColumn - 1
-  const walker = document.createTreeWalker(line, NodeFilter.SHOW_TEXT)
-  const parts: { node: Text; from: number; to: number }[] = []
-  let position = 0
-  for (let node = walker.nextNode(); node !== null && position < end; node = walker.nextNode()) {
-    const text = node as Text
-    const from = Math.max(start, position)
-    const to = Math.min(end, position + text.data.length)
-    if (from < to) parts.push({ node: text, from: from - position, to: to - position })
-    position += text.data.length
-  }
-  parts.forEach(({ node, from, to }, index) => {
-    if (to < node.data.length) node.splitText(to)
-    const target = from > 0 ? node.splitText(from) : node
-    const mark = document.createElement("span")
-    mark.className = `cb-chip cb-chip-${chip.kind}`
-    if (index === 0 && chip.label !== "") mark.dataset.label = chip.label
-    target.replaceWith(mark)
-    mark.append(target)
-  })
-}
-
 function addChips(pre: HTMLPreElement): void {
   const lines = [...pre.querySelectorAll<HTMLElement>("code > .line")]
   for (const chip of syntaxChips(lines.map((line) => line.textContent ?? "").join("\n"))) {
     const line = lines[chip.line - 1]
-    if (line !== undefined) wrapRange(line, chip)
+    if (line !== undefined) wrapRange(line, chip.startColumn, chip.endColumn, `cb-chip cb-chip-${chip.kind}`, chip.label)
   }
 }
 
 function wrap(pre: HTMLPreElement): void {
-  const isKururi = pre.dataset.language === "kururi"
+  const isKururi = pre.dataset.language?.startsWith("kururi") === true
   const box = document.createElement("div")
-  box.className = "codeblock"
+  box.className = isKururi ? "codeblock codeblock-kururi" : "codeblock"
   const bar = document.createElement("div")
   bar.className = "codeblock-bar"
   const label = document.createElement("span")
@@ -95,6 +72,8 @@ function wrap(pre: HTMLPreElement): void {
   pre.replaceWith(box)
   box.append(bar, pre)
   if (isKururi) addChips(pre)
+  const expected = pre.dataset.language === "kururi-error" ? "error" : pre.dataset.language === "kururi-warning" ? "warning" : undefined
+  if (expected !== undefined) showDiagnostics(box, pre, expected)
 }
 
 for (const pre of document.querySelectorAll<HTMLPreElement>(".prose pre.astro-code")) wrap(pre)
