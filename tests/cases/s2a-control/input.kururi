@@ -1,6 +1,6 @@
 var total: int = 0
 
-function main = () {
+function main() {
     var n: int = 0
     while true {
         n += 1

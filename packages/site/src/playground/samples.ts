@@ -9,7 +9,7 @@ export const SAMPLES: readonly SampleProgram[] = [
   {
     id: "hello",
     title: "1. こんにちは（print）",
-    source: `function main = () {
+    source: `function main() {
     print("こんにちは、Kururi！")
 }
 `,
@@ -17,7 +17,7 @@ export const SAMPLES: readonly SampleProgram[] = [
   {
     id: "variables",
     title: "2. 変数と型",
-    source: `function main = () {
+    source: `function main() {
     var name: string = "さくら"
     var age: int = 12
     var height: float = 148.5
@@ -34,7 +34,7 @@ export const SAMPLES: readonly SampleProgram[] = [
   {
     id: "branch",
     title: "3. 分岐（if / else if / else）",
-    source: `function main = () {
+    source: `function main() {
     var score: int = 75
 
     if score >= 90 {
@@ -50,7 +50,7 @@ export const SAMPLES: readonly SampleProgram[] = [
   {
     id: "loop",
     title: "4. 繰り返し（for / while）",
-    source: `function main = () {
+    source: `function main() {
     // 0 から 4 まで（終わりの 5 は含まない）
     for i 5 times {
         print(i)
@@ -72,7 +72,7 @@ export const SAMPLES: readonly SampleProgram[] = [
   {
     id: "array",
     title: "5. 配列（push / remove_at / length）",
-    source: `function main = () {
+    source: `function main() {
     var numbers: int[] = [10, 20, 30]
     numbers.push(40)
     numbers.remove_at(0)
@@ -88,15 +88,15 @@ export const SAMPLES: readonly SampleProgram[] = [
   {
     id: "function",
     title: "6. 関数（引数と戻り値）",
-    source: `function add = (a: int, b: int) -> int {
+    source: `function add(a: int, b: int) -> int {
     return a + b
 }
 
-function greet = (name: string) {
+function greet(name: string) {
     print("こんにちは、\${name}さん")
 }
 
-function main = () {
+function main() {
     greet("たろう")
     print(add(3, 4))
 }
@@ -105,25 +105,25 @@ function main = () {
   {
     id: "class",
     title: "7. クラス（fields / constructor / method）",
-    source: `class Counter = {
-    fields = {
+    source: `class Counter {
+    fields {
         private count: int = 0
     }
 
-    constructor = (start: int) {
+    constructor(start: int) {
         self.count = start
     }
 
-    public method up = () {
+    public method up() {
         self.count += 1
     }
 
-    public method show = () {
+    public method show() {
         print("いまの数は \${self.count}")
     }
 }
 
-function main = () {
+function main() {
     var counter: Counter = new Counter(10)
     counter.up()
     counter.up()
@@ -134,7 +134,7 @@ function main = () {
   {
     id: "input",
     title: "8. 入力（input と to_int）",
-    source: `function main = () {
+    source: `function main() {
     var text: string = input()
     var number: int = to_int(text)
     print("2 倍は \${number * 2}")

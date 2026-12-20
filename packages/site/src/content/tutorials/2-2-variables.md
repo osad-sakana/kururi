@@ -27,7 +27,7 @@ words:
 名前を何度も使うプログラムを考えてみます。
 
 ```kururi
-function main = () {
+function main() {
     print("こんにちは、さくらさん")
     print("さくらさん、今日もがんばろう")
     print("さくらさん、またね")
@@ -39,7 +39,7 @@ function main = () {
 ## やってみる
 
 ```kururi
-function main = () {
+function main() {
     var name: string = "さくら"
     print("こんにちは、${name}さん")
     print("${name}さん、今日もがんばろう")
@@ -65,10 +65,10 @@ function main = () {
 
 書き方は`var 名前: 型 = 値`で、型は必ず書きます。この1行が<strong>宣言代入文</strong>です。
 
-変数の中身は、あとから<strong>代入</strong>で変えられます。`=`は、等しいという意味ではなく、右の値を左に入れるという意味です。Kururiでは、`=`は「名前に中身を結びつける」記号でもあります。`function`や`class`で名前を付けるときにも、同じ`=`を使います。
+変数の中身は、あとから<strong>代入</strong>で変えられます。`=`は、等しいという意味ではなく、右の値を左に入れるという意味です。Kururiでは、`=`は値を入れるときだけに使います。`function`や`class`で名前を付けるときには、`=`は使いません。
 
 ```kururi
-function main = () {
+function main() {
     var count: int = 0
     print(count)
     count = count + 1
@@ -93,7 +93,7 @@ function main = () {
 `count = count + 1`は、`count += 1`と短く書けます。`-=`と`*=`も同じ仕組みです。
 
 ```kururi
-function main = () {
+function main() {
     var score: int = 10
     score += 5
     score *= 2
@@ -106,7 +106,7 @@ function main = () {
 あとから変えない値には、`var`ではなく`const`を使います。
 
 ```kururi
-function main = () {
+function main() {
     const GREETING: string = "こんにちは"
     print(GREETING)
 }
@@ -117,7 +117,7 @@ function main = () {
 `const`の中身を書き換えてみます。
 
 ```kururi-error K0212
-function main = () {
+function main() {
     const GREETING: string = "こんにちは"
     GREETING = "おはよう"
 }
@@ -142,7 +142,7 @@ function main = () {
 3. 次のコードを実行する前に、最後に話す値を予想してください。
 
    ```kururi
-   function main = () {
+   function main() {
        var a: int = 1
        a = a + 10
        a = a * 2
@@ -156,7 +156,7 @@ function main = () {
 1つ目です。
 
 ```kururi
-function main = () {
+function main() {
     var name: string = "さくら"
     var age: int = 10
     print("${name}さんは、${age}歳です")
@@ -166,7 +166,7 @@ function main = () {
 2つ目です。
 
 ```kururi
-function main = () {
+function main() {
     var n: int = 3
     n *= 2
     print(n)

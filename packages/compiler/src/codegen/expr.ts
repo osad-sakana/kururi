@@ -1,6 +1,6 @@
 import type { Expr } from "../syntax/ast"
 import { STRING_METHODS } from "../semantics/builtin-methods"
-import { isArray, isNullable } from "../semantics/types"
+import { elementType, isArray, isNullable, nonNull } from "../semantics/types"
 import type { Type } from "../semantics/types"
 
 /** 型検査の結果のうち、Python の生成に要るもの。 */
@@ -10,12 +10,14 @@ export interface TypeInfo {
   readonly widened: ReadonlySet<Expr>
   /** 0 以上と分かっている添字の式（これ以外の添字は、実行時に負の数を検査する） */
   readonly safeIndexes: ReadonlySet<Expr>
+  /** true なら、補助関数を使わない、読むための Python にする（負の添字の検査と、null・配列の表示は、近い形にする） */
+  readonly readable?: boolean
 }
 
 /** 添字の Python コード。負の数になりうるときは、検査の関数を通す（Python は負の添字を「後ろから数える」ため）。 */
 function emitIndex(index: Expr, info: TypeInfo): string {
   const code = emitExpr(index, info)
-  return info.safeIndexes.has(index) ? code : `__kururi_index(${code})`
+  return info.readable === true || info.safeIndexes.has(index) ? code : `__kururi_index(${code})`
 }
 
 /** boolean は true / false と表示する（Python の True / False のままにしない）。 */
@@ -80,10 +82,38 @@ function isShownByHelper(expr: Expr, info: TypeInfo): boolean {
   return type === "null" || (type !== undefined && (isNullable(type) || isArray(type)))
 }
 
+/** 何回書いても同じ値になる式（変数・self・フィールド）。読むための Python で、2 回書いてよいかの判断に使う。 */
+function isSimple(expr: Expr): boolean {
+  if (expr.kind === "ident" || expr.kind === "self") return true
+  return expr.kind === "member" && isSimple(expr.object)
+}
+
+/** 配列を、Kururi の書き方で表示する式。数の配列は Python の表示と同じなので、そのまま。 */
+function showArrayReadable(code: string, type: Type): string {
+  const element = elementType(type)
+  if (element === "string") return `"[" + ", ".join('"' + x + '"' for x in ${code}) + "]"`
+  if (element === "boolean") return `"[" + ", ".join("true" if x else "false" for x in ${code}) + "]"`
+  return code
+}
+
+/** 補助関数を使わずに、null・配列を Kururi の書き方で表示するコード。近い形にできないときは、Python の表示のまま。 */
+function showReadable(expr: Expr, code: string, type: Type): string {
+  if (isNullable(type)) {
+    if (!isSimple(expr)) return code
+    const base = nonNull(type)
+    const inner = base === "boolean" ? showBoolean(code) : isArray(base) ? showArrayReadable(code, base) : code
+    return `("null" if ${code} is None else ${inner})`
+  }
+  return isArray(type) ? showArrayReadable(code, type) : code
+}
+
 /** 文字列として表示するときの Python コード（括弧なし）。boolean と T? は true / false / null と表示する。 */
 function emitShown(expr: Expr, info: TypeInfo): string {
   const code = emitExpr(expr, info)
-  if (isShownByHelper(expr, info)) return `__kururi_show(${code})`
+  if (isShownByHelper(expr, info)) {
+    const type = info.types.get(expr)
+    return info.readable === true && type !== undefined ? showReadable(expr, code, type) : `__kururi_show(${code})`
+  }
   return info.types.get(expr) === "boolean" ? showBoolean(code) : code
 }
 
@@ -138,7 +168,7 @@ function emitCall(expr: Extract<Expr, { kind: "call" }>, info: TypeInfo): string
   if (arg === undefined) return ""
   if (name === "print") return `print(${emitShown(arg, info)})`
   const type = info.types.get(arg)
-  if (isShownByHelper(arg, info)) return `__kururi_show(${emitExpr(arg, info)})`
+  if (isShownByHelper(arg, info)) return info.readable === true ? `str(${emitShown(arg, info)})` : `__kururi_show(${emitExpr(arg, info)})`
   if (type === "string") return emitExpr(arg, info)
   if (type === "boolean") return `(${showBoolean(emitExpr(arg, info))})`
   return `str(${emitExpr(arg, info)})`
@@ -156,7 +186,7 @@ function emitTemplate(expr: Extract<Expr, { kind: "template" }>, info: TypeInfo)
     .map((part) => {
       if (part.kind === "text") return escapeText(part.value)
       const code = emitExpr(part.expr, info)
-      if (isShownByHelper(part.expr, info)) return `{__kururi_show(${code})}`
+      if (isShownByHelper(part.expr, info)) return info.readable === true ? `{${emitShown(part.expr, info)}}` : `{__kururi_show(${code})}`
       return info.types.get(part.expr) === "boolean" ? `{(${showBoolean(code)})}` : `{${code}}`
     })
     .join("")

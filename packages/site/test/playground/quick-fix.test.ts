@@ -25,10 +25,10 @@ describe("renameIdentifier", () => {
 describe("applyFix", () => {
   it("診断の直し方を当てると、そのエラーがなくなる", () => {
     const sources = [
-      "function main = () {\n    let x: int = 1\n    print(x)\n}\n",
-      "function main = () {\n    var someValue: int = 1\n    print(someValue)\n}\n",
-      "function main = () {\n    var count: int = 0\n    count++\n}\n",
-      "function main = () {\n    var is_a: boolean = true && false\n}\n",
+      "function main() {\n    let x: int = 1\n    print(x)\n}\n",
+      "function main() {\n    var someValue: int = 1\n    print(someValue)\n}\n",
+      "function main() {\n    var count: int = 0\n    count++\n}\n",
+      "function main() {\n    var is_a: boolean = true && false\n}\n",
     ]
     for (const source of sources) {
       const marker = analyze(source).markers.find((m) => m.fix !== undefined)
@@ -41,7 +41,7 @@ describe("applyFix", () => {
 
 describe("比較の連鎖（K0106）の直し方", () => {
   it("a < b < c を a < b and b < c にする", () => {
-    const source = "function main = () {\n    var b: int = 2\n    print(1 < b < 3)\n}\n"
+    const source = "function main() {\n    var b: int = 2\n    print(1 < b < 3)\n}\n"
     const diagnostic = compile(source).diagnostics[0]
     expect(diagnostic?.code).toBe("K0106")
     const fix = diagnostic?.fix

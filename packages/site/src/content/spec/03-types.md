@@ -22,11 +22,11 @@ Kururiは<strong>静的型付け</strong>の言語です。変数、引数、フ
 ## 型を書く場所
 
 ```kururi
-function add = (a: int, b: int) -> int {
+function add(a: int, b: int) -> int {
     return a + b
 }
 
-function main = () {
+function main() {
     var count: int = add(1, 2)
     const NAME: string = "kururi"
     print("${NAME}: ${count}")
@@ -48,7 +48,7 @@ function main = () {
 3. 空の配列`[]`を、配列の型が決まる場所に入れられる。
 
 ```kururi
-function main = () {
+function main() {
     var a: float = 1
     var b: string? = null
     var xs: int[] = []
@@ -59,7 +59,7 @@ function main = () {
 ```
 
 ```kururi-error K0301
-function main = () {
+function main() {
     var count: int = "three"
 }
 ```
@@ -67,7 +67,7 @@ function main = () {
 `float`の値を`int`に入れることも、文字列と数を`+`でつなぐこともできません。
 
 ```kururi-error K0302
-function main = () {
+function main() {
     print("年齢は" + 20)
 }
 ```

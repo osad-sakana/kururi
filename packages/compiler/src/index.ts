@@ -1,4 +1,5 @@
 export { compile } from "./compile"
+export { formatSource } from "./format-source"
 export type { CompileOptions, CompileResult, LineMapping } from "./compile"
 export {
   DIAGNOSTIC_CATALOG,

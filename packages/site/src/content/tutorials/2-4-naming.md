@@ -25,7 +25,7 @@ words:
 次の2つのコードは、同じ計算をしています。
 
 ```kururi
-function main = () {
+function main() {
     var a: int = 1200
     var b: int = 3
     var c: int = a * b
@@ -34,7 +34,7 @@ function main = () {
 ```
 
 ```kururi
-function main = () {
+function main() {
     var price: int = 1200
     var count: int = 3
     var total: int = price * count
@@ -49,7 +49,7 @@ function main = () {
 ```kururi
 const TAX_PERCENT: int = 10
 
-function main = () {
+function main() {
     var item_price: int = 1200
     var item_count: int = 3
     var subtotal: int = item_price * item_count
@@ -83,7 +83,7 @@ function main = () {
 日本語の名前も使えます。
 
 ```kururi
-function main = () {
+function main() {
     var 名前: string = "さくら"
     var 年齢: int = 10
     print("${名前}さんは、${年齢}歳です")
@@ -97,7 +97,7 @@ function main = () {
 大文字を使った名前を付けてみます。
 
 ```kururi-error K0506
-function main = () {
+function main() {
     var itemPrice: int = 1200
     print(itemPrice)
 }
@@ -127,7 +127,7 @@ function main = () {
 1つ目です。
 
 ```kururi
-function main = () {
+function main() {
     var total_price: int = 100
     print(total_price)
 }
@@ -138,7 +138,7 @@ function main = () {
 ```kururi
 const TAX_PERCENT: int = 10
 
-function main = () {
+function main() {
     print(TAX_PERCENT)
 }
 ```
@@ -146,7 +146,7 @@ function main = () {
 3つ目は、たとえば、りんごの数なら`apple_count`のような名前です。
 
 ```kururi
-function main = () {
+function main() {
     var apple_count: int = 3
     print(apple_count)
 }

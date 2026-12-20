@@ -39,7 +39,8 @@ export function resolveType(
     reporter.report("K0403", range, { name: base })
     return "error"
   }
-  reporter.report("K0208", range, { name: base })
+  const classes = [...globals.entries()].filter(([, s]) => s.kind === "class").map(([n]) => n).join("、")
+  reporter.report("K0208", range, { name: base, classes })
   return "error"
 }
 

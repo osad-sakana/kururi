@@ -25,12 +25,12 @@ to_int("12") + 1
 演算子は左から右へ評価されます。ただし`and`と`or`は、左を評価した時点で答えが決まれば、右を評価しません。これを短絡評価と呼びます。
 
 ```kururi
-function is_noisy = () -> boolean {
+function is_noisy() -> boolean {
     print("評価された")
     return true
 }
 
-function main = () {
+function main() {
     print(true or is_noisy())
     print(false and is_noisy())
 }
@@ -74,7 +74,7 @@ function main = () {
 文字列は`+`でつなげます。文字列と数は、`+`ではつなげません。
 
 ```kururi
-function main = () {
+function main() {
     var name: string = "Kururi"
     var count: int = 3
     print("こんにちは、" + name)
@@ -87,7 +87,7 @@ function main = () {
 文字列`"..."`の中の`${式}`は、式を評価した値に置き換わります。`${ }`の中には、ふつうの式をすべて書けます。文字列を入れ子にすることもできます。
 
 ```kururi
-function main = () {
+function main() {
     var name: string = "Kururi"
     var xs: int[] = [1, 2]
     print("こんにちは、${name}！")
@@ -111,11 +111,11 @@ function main = () {
 関数の呼び出し`f(x)`は、評価すると<strong>戻り値</strong>になります。`print`のように値を返さない関数の呼び出しは、`null`になります。
 
 ```kururi
-function double = (n: int) -> int {
+function double(n: int) -> int {
     return n * 2
 }
 
-function main = () {
+function main() {
     print(double(double(3)))
 }
 ```

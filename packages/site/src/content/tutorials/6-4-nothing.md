@@ -29,14 +29,14 @@ words:
 ## やってみる
 
 ```kururi
-function find_name = (id: int) -> string? {
+function find_name(id: int) -> string? {
     if id == 1 {
         return "さくら"
     }
     return null
 }
 
-function main = () {
+function main() {
     var name: string? = find_name(2)
     if name != null {
         print("こんにちは、${name}さん")
@@ -83,13 +83,13 @@ function main = () {
 クラスのフィールドにも`?`を付けられます。「まだ決まっていない」ものを表せます。
 
 ```kururi
-class Person = {
-    fields = {
+class Person {
+    fields {
         public name: string = "さくら"
         public nickname: string? = null
     }
 
-    public method show = () {
+    public method show() {
         print("名前は、${self.name}")
         if self.nickname != null {
             print("あだ名は、${self.nickname}")
@@ -97,7 +97,7 @@ class Person = {
     }
 }
 
-function main = () {
+function main() {
     var person: Person = new Person()
     person.show()
     person.nickname = "さくちゃん"
@@ -118,14 +118,14 @@ function main = () {
 `null`かもしれない値を、確かめずに使ってみます。
 
 ```kururi-error K0330
-function find_name = (id: int) -> string? {
+function find_name(id: int) -> string? {
     if id == 1 {
         return "さくら"
     }
     return null
 }
 
-function main = () {
+function main() {
     var name: string? = find_name(2)
     print(name.length)
 }
@@ -153,14 +153,14 @@ function main = () {
 <summary>答えの例</summary>
 
 ```kururi
-function nonzero = (n: int) -> int? {
+function nonzero(n: int) -> int? {
     if n == 0 {
         return null
     }
     return n
 }
 
-function main = () {
+function main() {
     var value: int? = nonzero(0)
     if value != null {
         print(value)

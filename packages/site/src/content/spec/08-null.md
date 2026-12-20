@@ -13,7 +13,7 @@ summary: 値がないことの表し方と、null許容型を安全に使うた�
 - `?`は配列にも付けられます。`int[]?`は配列か`null`で、`int?[]`は`int`か`null`が並ぶ配列です。
 
 ```kururi
-function main = () {
+function main() {
     var name: string? = null
     var ages: int?[] = [20, null]
     print(name)
@@ -26,7 +26,7 @@ function main = () {
 `T?`の値を、`T`として使おうとするとエラーです。
 
 ```kururi-error K0330
-function main = () {
+function main() {
     var name: string? = null
     print(name.length)
 }
@@ -35,7 +35,7 @@ function main = () {
 使う前に、`null`でないことを確かめます。
 
 ```kururi
-function main = () {
+function main() {
     var name: string? = "kururi"
     if name != null {
         print(name.length)
@@ -60,13 +60,13 @@ function main = () {
 `x`に書けるのは、ローカル変数、引数、フィールドです。フィールドは、`self.next`や`a.b`のように`.`でたどったものを指します。トップレベルの変数は、どの関数からでも書き換えられるので、絞り込めません。
 
 ```kururi
-class Node = {
-    fields = {
+class Node {
+    fields {
         public next: Node? = null
         public value: int = 0
     }
 
-    public method next_value = () -> int {
+    public method next_value() -> int {
         if self.next != null {
             return self.next.value
         }
@@ -74,7 +74,7 @@ class Node = {
     }
 }
 
-function main = () {
+function main() {
     var node: Node = new Node()
     print(node.next_value())
 }

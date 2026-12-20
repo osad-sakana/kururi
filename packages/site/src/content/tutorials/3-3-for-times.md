@@ -25,7 +25,7 @@ words:
 くるりんに「がんばれ」を3回言わせたいとします。`print`を3回書けば済みます。
 
 ```kururi
-function main = () {
+function main() {
     print("がんばれ")
     print("がんばれ")
     print("がんばれ")
@@ -37,7 +37,7 @@ function main = () {
 ## やってみる
 
 ```kururi
-function main = () {
+function main() {
     for i 3 times {
         print("がんばれ")
     }
@@ -66,7 +66,7 @@ function main = () {
 `i`を使えば、何周目かを話させることもできます。
 
 ```kururi
-function main = () {
+function main() {
     for i 3 times {
         print("${i}周目")
     }
@@ -86,7 +86,7 @@ function main = () {
 `i`は、配列の位置としても使えます。位置も0から始まるからです。
 
 ```kururi
-function main = () {
+function main() {
     var names: string[] = ["さくら", "たろう", "はなこ"]
     for i names.length times {
         print("${i + 1}番目は、${names[i]}さん")
@@ -114,7 +114,7 @@ function main = () {
 ループ変数の中身を書き換えてみます。
 
 ```kururi-error K0213
-function main = () {
+function main() {
     for i 3 times {
         i = 10
     }
@@ -145,7 +145,7 @@ function main = () {
 1つ目です。
 
 ```kururi
-function main = () {
+function main() {
     for i 5 times {
         print("おはよう")
     }
@@ -155,7 +155,7 @@ function main = () {
 2つ目です。
 
 ```kururi
-function main = () {
+function main() {
     for i 5 times {
         print(i + 1)
     }
@@ -165,7 +165,7 @@ function main = () {
 3つ目です。
 
 ```kururi
-function main = () {
+function main() {
     var scores: int[] = [80, 65, 90]
     var total: int = 0
     for i scores.length times {

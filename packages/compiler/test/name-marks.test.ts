@@ -12,7 +12,7 @@ function marksOf(source: string): string[] {
 describe("nameMarks", () => {
   it("var の変数は、宣言と使う所すべてに付く。const には付かない", () => {
     const source = [
-      "function main = () {",
+      "function main() {",
       "    const limit: int = 3",
       "    var n: int = 0",
       "    n += limit",
@@ -24,12 +24,12 @@ describe("nameMarks", () => {
 
   it("引数は書き換えられるので、変数と同じ印が付く。繰り返しの変数は付かない", () => {
     const source = [
-      "function show = (x: int) {",
+      "function show(x: int) {",
       "    for i 3 times {",
       "        print(i + x)",
       "    }",
       "}",
-      "function main = () {",
+      "function main() {",
       "    show(1)",
       "}",
     ].join("\n")
@@ -39,11 +39,11 @@ describe("nameMarks", () => {
   it("同じ名前でも、別の関数の変数は別のもの（トップレベルの const は付かない）", () => {
     const source = [
       "const base: int = 1",
-      "function a = () {",
+      "function a() {",
       "    var base2: int = base",
       "    print(base2)",
       "}",
-      "function main = () {",
+      "function main() {",
       "    const base2: int = 2",
       "    print(base2)",
       "}",
@@ -53,19 +53,19 @@ describe("nameMarks", () => {
 
   it("クラスのフィールドとメソッドは、呼び出しの側にも付く", () => {
     const source = [
-      "class Counter = {",
-      "    fields = {",
+      "class Counter {",
+      "    fields {",
       "      private count: int = 0",
       "    }",
-      "    constructor = (start: int) {",
+      "    constructor(start: int) {",
       "        self.count = start",
       "    }",
-      "    public method next = () -> int {",
+      "    public method next() -> int {",
       "        self.count += 1",
       "        return self.count",
       "    }",
       "}",
-      "function main = () {",
+      "function main() {",
       "    const c: Counter = new Counter(1)",
       "    print(c.next())",
       "}",
@@ -84,6 +84,6 @@ describe("nameMarks", () => {
   })
 
   it("書き方に間違いがあっても、例外を出さない", () => {
-    expect(() => nameMarks("function main = ( {")).not.toThrow()
+    expect(() => nameMarks("function main( {")).not.toThrow()
   })
 })

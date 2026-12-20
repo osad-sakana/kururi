@@ -7,26 +7,26 @@ summary: クラスの宣言、フィールド、constructor、メソッド、pub
 ## 宣言
 
 ```kururi
-class Counter = {
-    fields = {
+class Counter {
+    fields {
         private count: int = 0
         public label: string = "カウンター"
     }
 
-    constructor = (start: int) {
+    constructor(start: int) {
         self.count = start
     }
 
-    public method up = () {
+    public method up() {
         self.count += 1
     }
 
-    public method show = () {
+    public method show() {
         print("${self.label}: ${self.count}")
     }
 }
 
-function main = () {
+function main() {
     var counter: Counter = new Counter(10)
     counter.up()
     counter.show()
@@ -39,9 +39,9 @@ function main = () {
 
 | 部分 | 書き方 | 意味 |
 |---|---|---|
-| `fields` | `fields = { ... }` | 持っているデータ。クラスの中で1回だけ、最初に書く |
-| `constructor` | `constructor = (引数) { ... }` | `new`で作るときの手順 |
-| `method` | `public method 名前 = (引数) -> 型 { ... }` | できること |
+| `fields` | `fields { ... }` | 持っているデータ。クラスの中で1回だけ、最初に書く |
+| `constructor` | `constructor(引数) { ... }` | `new`で作るときの手順 |
+| `method` | `public method 名前(引数) -> 型 { ... }` | できること |
 
 ### フィールド
 
@@ -67,26 +67,26 @@ function main = () {
 フィールドとメソッドには、`public`か`private`のどちらかを必ず書きます。書き忘れるとエラー（K0409）です。「外から使ってよいか」を、1つずつ自分で決めるためです。迷ったら`private`にします。`constructor`は常に外から呼べるので、付けられません。
 
 ```kururi-error K0409
-class Counter = {
-    fields = {
+class Counter {
+    fields {
         count: int = 0
     }
 }
 
-function main = () {
+function main() {
 }
 ```
 
 `private`のフィールドやメソッドを外から使うと、エラーです。
 
 ```kururi-error K0401
-class Counter = {
-    fields = {
+class Counter {
+    fields {
         private count: int = 0
     }
 }
 
-function main = () {
+function main() {
     var counter: Counter = new Counter()
     counter.count = 100
 }

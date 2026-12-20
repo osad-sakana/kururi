@@ -9,7 +9,7 @@ summary: 配列と文字列の書き方、添字、使えるメソッドの一�
 `T[]`は、`T`の値を並べた配列です。要素の型は1種類に限ります。
 
 ```kururi
-function main = () {
+function main() {
     var scores: int[] = [80, 65, 90]
     var grid: int[][] = [[1, 2], [3, 4]]
     var empty: string[] = []
@@ -24,7 +24,7 @@ function main = () {
 `xs[i]`で、`i`番目の要素を読み書きします。位置は0から数えます。
 
 ```kururi
-function main = () {
+function main() {
     var xs: int[] = [10, 20, 30]
     xs[0] = 11
     print(xs[0])
@@ -37,7 +37,7 @@ function main = () {
 - 実行中に添字が負になるか、長さ以上になると、実行時エラーで止まります。Pythonと違って、後ろから数えることはしません。
 
 ```kururi-error K0315
-function main = () {
+function main() {
     var xs: int[] = [1, 2, 3]
     print(xs[-1])
 }
@@ -56,7 +56,7 @@ function main = () {
 `push`と`remove_at`は値を返さず、呼び出しは`null`になります。
 
 ```kururi
-function main = () {
+function main() {
     var xs: int[] = [1, 2]
     xs.push(3)
     xs.remove_at(0)
@@ -76,7 +76,7 @@ function main = () {
 文字列は`"`で囲みます。中身は変更できず、`s[i] = "x"`のような代入はエラーです。
 
 ```kururi
-function main = () {
+function main() {
     var s: string = "hello"
     print(s[1])
     print(s.length)

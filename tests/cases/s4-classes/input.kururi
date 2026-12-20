@@ -1,35 +1,35 @@
-class Player = {
-    fields = {
+class Player {
+    fields {
       private name: string
       public age: int = 20
       private nickname: string = "none"
       private items: string[] = []
     }
 
-    constructor = (name: string) {
+    constructor(name: string) {
         self.name = name
     }
 
-    public method run = () {
+    public method run() {
         self.draw()
         self.update()
     }
 
-    public method describe = () -> string {
+    public method describe() -> string {
         return "${self.name}（${self.age}歳）"
     }
 
-    private method draw = () {
+    private method draw() {
         print("draw")
     }
 
-    private method update = () {
+    private method update() {
         self.age += 1
         self.items.push(self.nickname)
     }
 }
 
-function main = () {
+function main() {
     var pl: Player = new Player("taro")
     pl.run()
     print(pl.describe())

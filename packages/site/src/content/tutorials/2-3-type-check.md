@@ -35,7 +35,7 @@ Kururiは、型が合わないと、実行する前にエラーで教えてく�
 まず、型が合っているプログラムを書いてみます。
 
 ```kururi
-function main = () {
+function main() {
     var name: string = "さくら"
     var score: int = 85
     var average: float = 72.5
@@ -59,7 +59,7 @@ function main = () {
 例外は1つだけです。`int`の値は、`float`の変数にそのまま入れられます。`1`は`1.0`として入ります。
 
 ```kururi
-function main = () {
+function main() {
     var price: float = 100
     print(price)
 }
@@ -80,7 +80,7 @@ function main = () {
 `input()`は文字列を返します。計算に使うときは、`to_int`で数に変えます。
 
 ```kururi
-function main = () {
+function main() {
     print("年齢は？")
     var age: int = to_int(input())
     print("来年は、${age + 1}歳だね")
@@ -98,7 +98,7 @@ function main = () {
 `int`の変数に、文字列を入れてみます。
 
 ```kururi-error K0301
-function main = () {
+function main() {
     var count: int = "three"
     print(count)
 }
@@ -130,7 +130,7 @@ function main = () {
 1つ目は、値を数にするか、型を`string`にします。
 
 ```kururi
-function main = () {
+function main() {
     var age: int = 10
     var age_text: string = "10"
     print(age)
@@ -141,7 +141,7 @@ function main = () {
 2つ目です。
 
 ```kururi
-function main = () {
+function main() {
     print("番号は" + to_string(123))
 }
 ```
@@ -149,7 +149,7 @@ function main = () {
 3つ目は、`float`の値を`int`には入れられないので、エラーになります。`to_int`で、小数点以下を切り捨てて変換します。
 
 ```kururi
-function main = () {
+function main() {
     var a: int = to_int(3.5)
     print(a)
 }

@@ -29,6 +29,13 @@ export function parse(tokens: readonly Token[], source: string): ParseResult {
   return { program: { items }, diagnostics: reporter.list() }
 }
 
+/** 旧い書き方の「名前 = (」「class C = {」の = を読み飛ばす。案内を出し、1 クリックで消せるようにする。 */
+function skipOldEquals(c: Cursor, before: Token, hint: string): void {
+  if (!c.isOp("=")) return
+  const eq = c.next()
+  c.report("K0114", { start: before.range.end, end: eq.range.end }, { old: "=", hint }, { title: "= を消す", text: "" })
+}
+
 function parseTopLevel(c: Cursor): TopLevel | undefined {
   const tok = c.peek()
   if (tok.kind === "keyword" && (tok.text === "var" || tok.text === "let" || tok.text === "const")) return parseVarDecl(c)
@@ -48,16 +55,13 @@ function parseClass(c: Cursor): ClassDecl | undefined {
     return undefined
   }
   c.next()
-  if (c.expectOp("=", "クラスは class Player = { ... } と書きます") === undefined) {
-    c.recover()
-    return undefined
-  }
+  skipOldEquals(c, nameTok, "クラスは class Player { ... } と書きます（= は要りません）")
   if (c.isOp("(")) {
-    c.report("K0002", c.peek().range, { text: "継承（class A = (B) { }）" })
+    c.report("K0002", c.peek().range, { text: "継承（class A(B) { }）" })
     c.recover()
     return undefined
   }
-  if (c.expectOp("{", "クラスの中身は { } で囲みます（例: class Player = { ... }）") === undefined) {
+  if (c.expectOp("{", "クラスの中身は { } で囲みます（例: class Player { ... }）") === undefined) {
     c.recover()
     return undefined
   }
@@ -89,13 +93,13 @@ interface ClassState {
   behaviorSeen: boolean
 }
 
-/** fields = { ... } を読む。フィールドを 1 つずつ並べる。 */
+/** fields { ... } を読む。フィールドを 1 つずつ並べる。 */
 function parseFieldsBlock(c: Cursor, state: ClassState): ClassMember[] {
   const keyword = c.next()
   if (state.fieldsSeen || state.behaviorSeen) c.report("K0115", keyword.range)
   state.fieldsSeen = true
-  c.next() // =
-  if (c.expectOp("{", "フィールドは fields = { ... } の中に書きます") === undefined) {
+  skipOldEquals(c, keyword, "フィールドは fields { ... } と書きます（= は要りません）")
+  if (c.expectOp("{", "フィールドは fields { ... } の中に書きます") === undefined) {
     c.recover()
     return []
   }
@@ -118,7 +122,7 @@ function parseFieldsBlock(c: Cursor, state: ClassState): ClassMember[] {
 /** クラスの直下の中身を読む。fields は複数のフィールドを返す。失敗したら次の行まで読み飛ばす。 */
 function parseMembers(c: Cursor, state: ClassState): ClassMember[] {
   const tok = c.peek()
-  if (tok.kind === "ident" && tok.text === "fields" && c.peek(1).kind === "op" && c.peek(1).text === "=") {
+  if (tok.kind === "ident" && tok.text === "fields" && c.peek(1).kind === "op" && (c.peek(1).text === "{" || c.peek(1).text === "=")) {
     return parseFieldsBlock(c, state)
   }
   const accessTok = c.isKeyword("public") || c.isKeyword("private") ? c.next() : undefined
@@ -131,7 +135,7 @@ function parseMembers(c: Cursor, state: ClassState): ClassMember[] {
   if (c.isKeyword("method") || c.isKeyword("function")) {
     state.behaviorSeen = true
     if (c.isKeyword("function")) {
-      c.report("K0114", c.peek().range, { old: "function", hint: "クラスの中の関数は method と書きます（例: public method run = () { ... }）" }, { title: "method に直す", text: "method" })
+      c.report("K0114", c.peek().range, { old: "function", hint: "クラスの中の関数は method と書きます（例: public method run() { ... }）" }, { title: "method に直す", text: "method" })
     }
     if (accessTok === undefined) {
       const kw = c.peek()
@@ -145,7 +149,7 @@ function parseMembers(c: Cursor, state: ClassState): ClassMember[] {
   }
   // クラスの直下のフィールドは、fields の外なので案内を出す（読み進めて、続きのエラーを増やさない）
   if (tok.kind === "ident" || accessTok !== undefined) {
-    c.report("K0114", accessTok?.range ?? tok.range, { old: "クラスの直下のフィールド", hint: "フィールドは fields = { ... } の中に書きます" })
+    c.report("K0114", accessTok?.range ?? tok.range, { old: "クラスの直下のフィールド", hint: "フィールドは fields { ... } の中に書きます" })
   }
   const field = parseFieldAfterAccess(c, accessTok, access)
   return field === undefined ? [] : [field]
@@ -192,11 +196,8 @@ function parseFieldRest(c: Cursor, nameTok: Token, access: Access, accessStart: 
 function parseConstructor(c: Cursor, accessTok: Token | undefined): ConstructorDecl | undefined {
   const keyword = c.next()
   if (accessTok !== undefined) c.report("K0408", accessTok.range)
-  if (c.expectOp("=", "constructor は constructor = (引数) { ... } と書きます") === undefined) {
-    c.recover()
-    return undefined
-  }
-  const params = parseParamList(c)
+  skipOldEquals(c, keyword, "constructor は constructor(引数) { ... } と書きます（= は要りません）")
+  const params = parseParamList(c, "constructor は constructor(引数) { ... } と書きます")
   const body = params === undefined ? undefined : parseBlock(c)
   if (params === undefined || body === undefined) {
     c.recover()
@@ -281,10 +282,7 @@ function parseFunction(c: Cursor): FunctionDecl | undefined {
     return undefined
   }
   c.next()
-  if (c.expectOp("=", "関数は function 名前 = (引数) -> 戻り値の型 { ... } と書きます（戻り値がなければ -> は不要です）") === undefined) {
-    c.recover()
-    return undefined
-  }
+  skipOldEquals(c, nameTok, "関数は function 名前(引数) -> 戻り値の型 { ... } と書きます（= は要りません。戻り値がなければ -> も不要です）")
   const header = parseFunctionHeader(c)
   if (header === undefined) {
     c.recover()
@@ -309,8 +307,8 @@ function parseFunction(c: Cursor): FunctionDecl | undefined {
 }
 
 /** ( から ) までの引数の宣言を読む。 */
-function parseParamList(c: Cursor): readonly Param[] | undefined {
-  if (c.expectOp("(") === undefined) return undefined
+function parseParamList(c: Cursor, hint = "関数は function 名前(引数) -> 戻り値の型 { ... } と書きます（戻り値がなければ -> は不要です）"): readonly Param[] | undefined {
+  if (c.expectOp("(", hint) === undefined) return undefined
   const params: Param[] = []
   while (!c.isOp(")")) {
     const nameTok = c.peek()
@@ -338,7 +336,7 @@ function parseFunctionHeader(c: Cursor): { params: readonly Param[]; returnType:
   if (c.isKeyword("void")) {
     // 古い -> void は、案内を出したうえで、戻り値なし（null）として読み進める
     const old = c.next()
-    c.report("K0114", old.range, { old: "-> void", hint: "値を返さない関数は、-> を書きません（例: function main = () { ... }）" })
+    c.report("K0114", old.range, { old: "-> void", hint: "値を返さない関数は、-> を書きません（例: function main() { ... }）" })
     return { params, returnType: { name: "null", range: old.range } }
   }
   const returnType = parseType(c)

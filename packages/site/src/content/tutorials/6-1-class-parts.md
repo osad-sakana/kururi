@@ -29,15 +29,15 @@ words:
 ```kururi
 var count: int = 0
 
-function count_up = () {
+function count_up() {
     count += 1
 }
 
-function show_count = () {
+function show_count() {
     print("いまの数は${count}")
 }
 
-function main = () {
+function main() {
     count_up()
     show_count()
 }
@@ -48,25 +48,25 @@ function main = () {
 ## やってみる
 
 ```kururi
-class Counter = {
-    fields = {
+class Counter {
+    fields {
         public count: int = 0
     }
 
-    constructor = (start: int) {
+    constructor(start: int) {
         self.count = start
     }
 
-    public method up = () {
+    public method up() {
         self.count += 1
     }
 
-    public method show = () {
+    public method show() {
         print("いまの数は${self.count}")
     }
 }
 
-function main = () {
+function main() {
     var counter: Counter = new Counter(10)
     counter.up()
     counter.up()
@@ -80,7 +80,7 @@ function main = () {
 
 ## しくみ
 
-`class Counter = { ... }`と書くと、<strong>クラス</strong>ができます。クラスはモノの設計図です。名前は`UpperCamelCase`で、先頭を大文字にします。
+`class Counter { ... }`と書くと、<strong>クラス</strong>ができます。クラスはモノの設計図です。名前は`UpperCamelCase`で、先頭を大文字にします。
 
 <figure class="diagram">
 <svg viewBox="0 0 560 250" role="img" aria-label="Counter クラスの、fields、constructor、method の、3つの部分を示す図">
@@ -106,6 +106,15 @@ function main = () {
 - `constructor`は、`new Counter(10)`のようにモノを作るとき、最初に実行される手順です。
 - `method`は、できること、つまり動きです。書き方は関数と同じで、`counter.up()`のように呼び出します。
 
+フィールドとメソッドの前には、`public`か`private`を必ず書きます。これは「そのクラスの外から使ってよいか」を決める印です。
+
+| 印 | 意味 |
+|---|---|
+| `public` | クラスの外（`main`など）からも使える |
+| `private` | そのクラスの中だけで使える |
+
+この章では、`main`から使うものに`public`を付けています。どちらを付けるかは次の章（6-2）でくわしく学ぶので、今は「必ずどちらかを書く」ことだけ覚えてください。書き忘れると、エラーが出ます。迷ったら`private`にします。
+
 クラスの中では、`self`がそのモノ自身を指します。フィールドは、`self.count`のように`self.`を付けて読み書きします。
 
 ## 広げてみる
@@ -120,18 +129,18 @@ function main = () {
 メソッドも、関数と同じ書き方で値を返せます。
 
 ```kururi
-class Counter = {
-    fields = {
+class Counter {
+    fields {
         public count: int = 0
     }
 
-    public method next_value = () -> int {
+    public method next_value() -> int {
         self.count += 1
         return self.count
     }
 }
 
-function main = () {
+function main() {
     var counter: Counter = new Counter()
     print(counter.next_value())
     print(counter.next_value())
@@ -148,17 +157,17 @@ function main = () {
 メソッドの中で、`self.`をわざと付け忘れてみます。
 
 ```kururi-error K0201
-class Counter = {
-    fields = {
+class Counter {
+    fields {
         public count: int = 0
     }
 
-    public method up = () {
+    public method up() {
         count += 1
     }
 }
 
-function main = () {
+function main() {
 }
 ```
 
@@ -186,17 +195,17 @@ function main = () {
 1つ目と、2つ目です。
 
 ```kururi
-class Robot = {
-    fields = {
+class Robot {
+    fields {
         public name: string = "ロボ"
     }
 
-    public method say_hello = () {
+    public method say_hello() {
         print("ぼくは、${self.name}だよ")
     }
 }
 
-function main = () {
+function main() {
     var robot: Robot = new Robot()
     robot.say_hello()
 }
@@ -205,17 +214,17 @@ function main = () {
 3つ目です。
 
 ```kururi
-class Counter = {
-    fields = {
+class Counter {
+    fields {
         public count: int = 5
     }
 
-    public method reset = () {
+    public method reset() {
         self.count = 0
     }
 }
 
-function main = () {
+function main() {
     var counter: Counter = new Counter()
     counter.reset()
     print(counter.count)

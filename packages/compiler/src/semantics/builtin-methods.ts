@@ -23,3 +23,16 @@ export const STRING_METHODS: Readonly<Record<string, MethodSpec>> = {
 
 /** 配列のメソッド（push / remove_at は別に扱う）。要素の型は検査のときに決まる。 */
 export const ARRAY_EXTRA_METHODS: ReadonlySet<string> = new Set(["contains", "join"])
+
+/** 組み込みの型で使えるメンバーの案内（K0317 の直し方）。 */
+export function builtinMembersHint(type: string): string {
+  if (type === "string") {
+    const methods = Object.keys(STRING_METHODS).map((name) => `${name}(...)`)
+    return `文字列で使えるのは ${["length", ...methods].join("、")} です`
+  }
+  if (type.endsWith("[]")) {
+    const join = type === "string[]" ? "、join(sep)" : ""
+    return `配列で使えるのは length、push(x)、remove_at(i)、contains(x)${join} です`
+  }
+  return `${type} には、使えるフィールドもメソッドもありません`
+}

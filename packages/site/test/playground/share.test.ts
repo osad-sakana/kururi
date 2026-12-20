@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest"
 import { codeHash, decodeSource, encodeSource, sourceFromHash } from "../../src/playground/share"
 
-const source = 'function main = () {\n    print("こんにちは ${1} 😀")\n}\n'
+const source = 'function main() {\n    print("こんにちは ${1} 😀")\n}\n'
 
 describe("share", () => {
   it("日本語や絵文字を含むソースを往復できる", () => {

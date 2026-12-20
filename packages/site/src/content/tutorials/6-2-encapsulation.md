@@ -25,13 +25,13 @@ words:
 カウンターの数がマイナスになったら、おかしいですね。ところが`count`が`public`だと、外からこんなことができてしまいます。
 
 ```kururi
-class Counter = {
-    fields = {
+class Counter {
+    fields {
         public count: int = 0
     }
 }
 
-function main = () {
+function main() {
     var counter: Counter = new Counter()
     counter.count = -999
     print(counter.count)
@@ -43,21 +43,21 @@ function main = () {
 ## やってみる
 
 ```kururi
-class Counter = {
-    fields = {
+class Counter {
+    fields {
         private count: int = 0
     }
 
-    public method up = () {
+    public method up() {
         self.count += 1
     }
 
-    public method show = () {
+    public method show() {
         print("いまの数は${self.count}")
     }
 }
 
-function main = () {
+function main() {
     var counter: Counter = new Counter()
     counter.up()
     counter.up()
@@ -103,23 +103,23 @@ function main = () {
 入口になるメソッドの中で、おかしな値をはじくこともできます。
 
 ```kururi
-class Counter = {
-    fields = {
+class Counter {
+    fields {
         private count: int = 0
     }
 
-    public method add = (amount: int) {
+    public method add(amount: int) {
         if amount > 0 {
             self.count += amount
         }
     }
 
-    public method show = () {
+    public method show() {
         print("いまの数は${self.count}")
     }
 }
 
-function main = () {
+function main() {
     var counter: Counter = new Counter()
     counter.add(5)
     counter.add(-3)
@@ -138,13 +138,13 @@ function main = () {
 `private`のフィールドを、外から書き換えてみます。
 
 ```kururi-error K0401
-class Counter = {
-    fields = {
+class Counter {
+    fields {
         private count: int = 0
     }
 }
 
-function main = () {
+function main() {
     var counter: Counter = new Counter()
     counter.count = 100
 }
@@ -174,17 +174,17 @@ function main = () {
 1つ目と、2つ目です。
 
 ```kururi
-class Counter = {
-    fields = {
+class Counter {
+    fields {
         private count: int = 3
     }
 
-    public method get_count = () -> int {
+    public method get_count() -> int {
         return self.count
     }
 }
 
-function main = () {
+function main() {
     var counter: Counter = new Counter()
     print(counter.get_count())
 }

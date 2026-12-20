@@ -26,7 +26,7 @@ words:
 りんごが1個120円で、3個買うとします。合計をくるりんに話させたいなら、自分で計算して書くこともできます。
 
 ```kururi
-function main = () {
+function main() {
     print("合計は360円です")
 }
 ```
@@ -36,7 +36,7 @@ function main = () {
 ## やってみる
 
 ```kururi
-function main = () {
+function main() {
     print(120 * 3)
     print(1 + 2 * 3)
     print((1 + 2) * 3)
@@ -86,7 +86,7 @@ function main = () {
 `/`は、割り切れなくても小数で答えます。`+`は、文字列をつなぐこともできます。
 
 ```kururi
-function main = () {
+function main() {
     print(7 / 2)
     print(7 % 3)
     print("くる" + "りん")
@@ -106,7 +106,7 @@ function main = () {
 式が途中で終わっていたら、評価できません。
 
 ```kururi-error K0101
-function main = () {
+function main() {
     print(3 * )
 }
 ```
@@ -143,7 +143,7 @@ function main = () {
 1つ目です。
 
 ```kururi
-function main = () {
+function main() {
     print(120 * 3 + 50)
 }
 ```

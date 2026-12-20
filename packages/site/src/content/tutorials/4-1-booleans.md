@@ -31,7 +31,7 @@ words:
 ## やってみる
 
 ```kururi
-function main = () {
+function main() {
     print(3 > 2)
     print(3 == 4)
     print(10 != 5)
@@ -65,7 +65,7 @@ function main = () {
 `boolean`の変数の名前は、`is_`か`has_`で始めます。〜である、〜を持っている、という問いかけとして読めるからです。
 
 ```kururi
-function main = () {
+function main() {
     var age: int = 20
     var is_adult: boolean = age >= 20
     print(is_adult)
@@ -83,7 +83,7 @@ function main = () {
 | `not a` | 真偽を逆にする | `false` |
 
 ```kururi
-function main = () {
+function main() {
     var age: int = 15
     var has_ticket: boolean = true
     print(age < 18 and has_ticket)
@@ -105,7 +105,7 @@ function main = () {
 `10 < age < 20`のように、比較を2つ続けて書いてみます。
 
 ```kururi-error K0106
-function main = () {
+function main() {
     var age: int = 15
     print(10 < age < 20)
 }
@@ -137,7 +137,7 @@ function main = () {
 2つ目です。
 
 ```kururi
-function main = () {
+function main() {
     var age: int = 15
     var is_teen: boolean = age >= 10 and age < 20
     print(is_teen)
@@ -147,7 +147,7 @@ function main = () {
 3つ目です。
 
 ```kururi
-function main = () {
+function main() {
     var has_umbrella: boolean = true
     print(has_umbrella)
 }

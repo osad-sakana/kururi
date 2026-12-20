@@ -28,8 +28,8 @@ function complete(source: string): string {
     .split("\n")
     .filter((line) => /^\S/.test(line) && !line.startsWith("//") && !line.startsWith("/*") && !line.startsWith("}"))
     .every((line) => /^(function|class|var|const)\b/.test(line))
-  if (topLevel) return `${source}\nfunction main = () {\n}\n`
-  return `function main = () {\n${source}\n}\n`
+  if (topLevel) return `${source}\nfunction main() {\n}\n`
+  return `function main() {\n${source}\n}\n`
 }
 
 describe("言語仕様のコード", () => {

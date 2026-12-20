@@ -33,7 +33,7 @@ words:
 ## やってみる
 
 ```kururi
-function main = () {
+function main() {
     var count: int = 3
     while count > 0 {
         print(count)
@@ -75,7 +75,7 @@ function main = () {
 繰り返しの途中で抜けたいときは、`break`を使います。`break`は、その場で繰り返し全体を終えます。
 
 ```kururi
-function main = () {
+function main() {
     while true {
         print("合言葉は？")
         var word: string = input()
@@ -102,7 +102,7 @@ function main = () {
 `continue`は、今回の1周だけを終えて次の周に進みます。`break`と`continue`は、<strong>ジャンプ文</strong>です。
 
 ```kururi
-function main = () {
+function main() {
     var n: int = 0
     while n < 5 {
         n += 1
@@ -121,7 +121,7 @@ function main = () {
 `count`を減らす行を、書き忘れてみます。
 
 ```kururi-warning K0606
-function main = () {
+function main() {
     var count: int = 3
     while count > 0 {
         print(count)
@@ -155,7 +155,7 @@ function main = () {
 1つ目です。
 
 ```kururi
-function main = () {
+function main() {
     var count: int = 5
     while count > 0 {
         print(count)
@@ -168,7 +168,7 @@ function main = () {
 2つ目です。
 
 ```kururi
-function main = () {
+function main() {
     var n: int = 1
     while n <= 100 {
         n *= 2

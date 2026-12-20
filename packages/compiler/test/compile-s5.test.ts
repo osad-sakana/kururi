@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest"
 import { compile } from "../src"
 
-const main = (body: string): string => `function main = () {\n${body}\n}\n`
+const main = (body: string): string => `function main() {\n${body}\n}\n`
 const codesOf = (source: string): string[] => compile(source).diagnostics.map((d) => d.code)
 const pyOf = (source: string): string => {
   const { python, diagnostics } = compile(source)
@@ -32,12 +32,12 @@ describe("compile (S5): T? と null の生成", () => {
   })
 
   it("T? のフィールドは初期値がなければ None になる", () => {
-    const py = pyOf("class A = {\n  fields = {\n    private next: A?\n    public v: int = 1\n  }\n}\n" + main(""))
+    const py = pyOf("class A {\n  fields {\n    private next: A?\n    public v: int = 1\n  }\n}\n" + main(""))
     expect(py).toContain("self.next = None\n        self.v = 1")
   })
 
   it("連結リストのような自分自身の型", () => {
-    expect(codesOf("class Node = {\n  fields = {\n    public next: Node? = null\n    public v: int = 0\n  }\n}\n" + main("  var n: Node = new Node()\n  n.next = new Node()\n  n.next = null"))).toEqual([])
+    expect(codesOf("class Node {\n  fields {\n    public next: Node? = null\n    public v: int = 0\n  }\n}\n" + main("  var n: Node = new Node()\n  n.next = new Node()\n  n.next = null"))).toEqual([])
   })
 })
 
@@ -98,7 +98,7 @@ describe("compile (S5): null の検査", () => {
 
   it("配列の T? は表示できる。オブジェクトの T? は表示できない", () => {
     expect(codesOf(main("  var a: int[]? = null\n  print(a)"))).toEqual([])
-    expect(codesOf("class A = {\n}\n" + main("  var a: A? = null\n  print(a)"))).toEqual(["K0313"])
+    expect(codesOf("class A {\n}\n" + main("  var a: A? = null\n  print(a)"))).toEqual(["K0313"])
   })
 })
 
@@ -131,7 +131,7 @@ describe("compile (S5): 絞り込み", () => {
   })
 
   it("引数も絞り込める。トップレベルの変数は絞り込まない", () => {
-    expect(codesOf("function f = (s: string?) -> int {\n  if s != null {\n    return s.length\n  }\n  return 0\n}\n" + main(""))).toEqual([])
+    expect(codesOf("function f(s: string?) -> int {\n  if s != null {\n    return s.length\n  }\n  return 0\n}\n" + main(""))).toEqual([])
     expect(codesOf('var g: string? = null\n' + main("  if g != null {\n    print(g.length)\n  }"))).toEqual(["K0330"])
   })
 

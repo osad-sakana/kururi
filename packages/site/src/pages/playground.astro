@@ -68,6 +68,7 @@ const home = base.endsWith("/") ? base : `${base}/`
           <span>KURURI</span>
           <div class="pane-actions">
             <label class="chip-toggle" title="予約語・代入の記号・かっこに、色の下地を付ける"><input id="chips-toggle" type="checkbox" checked />構文をハイライト</label>
+            <button id="format" type="button" title="インデントなど、書き方をそろえます（元に戻せます）">整形</button>
             <button id="step" type="button" disabled title="1 行ずつ進めながら、変数の値を見る">ステップ実行</button>
             <button id="stop" type="button" hidden>止める</button>
             <button id="run" class="primary" type="button" disabled><span class="label">実行</span><BulbSpinner class="run-bulb" /></button>

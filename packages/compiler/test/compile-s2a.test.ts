@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest"
 import { compile } from "../src"
 
-const main = (body: string): string => `function main = () {\n${body}\n}\n`
+const main = (body: string): string => `function main() {\n${body}\n}\n`
 const codesOf = (source: string): string[] => compile(source).diagnostics.map((d) => d.code)
 const pyBody = (body: string): string => {
   const { python, diagnostics } = compile(main(body))
@@ -39,7 +39,7 @@ describe("compile (S2a): 生成", () => {
   })
 
   it("関数の中で書き換えるトップレベルの var に global を付ける", () => {
-    const { python } = compile(`var count: int = 0\nvar other: int = 1\nfunction main = () {\n  count += 1\n  print(other)\n}\n`)
+    const { python } = compile(`var count: int = 0\nvar other: int = 1\nfunction main() {\n  count += 1\n  print(other)\n}\n`)
     expect(python).toContain("def main():\n    global count\n    count += 1")
     expect(python).not.toContain("global count, other")
   })

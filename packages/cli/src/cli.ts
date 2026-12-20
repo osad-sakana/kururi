@@ -1,4 +1,4 @@
-import { compile, formatDiagnostics } from "@kururi/compiler"
+import { compile, formatDiagnostics, formatSource } from "@kururi/compiler"
 import { buildNarapyArchive, buildProjectUrl, projectFiles } from "@kururi/narapy"
 
 export interface CliIo {
@@ -19,6 +19,8 @@ const USAGE = [
   "使い方:",
   "  kururi check <ファイル.kururi>    エラーを調べる",
   "  kururi run <ファイル.kururi>      Python に変換して実行する",
+  "  kururi fmt <ファイル.kururi> [--write]",
+  "                                    書き方をそろえる（--write でファイルに書き戻す。なければ画面に出す）",
   "  kururi export <ファイル.kururi> [--base-url URL] [--out ファイル.narapy]",
   "                                    narapy で開く URL を出す（--out で .narapy ファイルを書く）",
 ].join("\n")
@@ -37,13 +39,14 @@ export function runCli(args: readonly string[], io: CliIo): CliResult {
     return result(2, "", `${USAGE}\n`)
   }
   if (command === "export") return exportProject(file, options, io)
+  if (command === "fmt") return formatFile(file, options, io)
   if (command !== "check" && command !== "run") {
     return result(2, "", `不明なコマンドです: ${command}\n${USAGE}\n`)
   }
   return build(command, file, io)
 }
 
-type Compiled = { readonly source: string; readonly python: string } | CliResult
+type Compiled = { readonly source: string; readonly python: string; readonly readable: string } | CliResult
 
 function compileFile(file: string, io: CliIo): Compiled {
   let source: string
@@ -52,11 +55,11 @@ function compileFile(file: string, io: CliIo): Compiled {
   } catch {
     return result(2, "", `ファイルを読めません: ${file}\n`)
   }
-  const { python, diagnostics } = compile(source)
+  const { python, readable, diagnostics } = compile(source)
   if (diagnostics.length > 0) {
     return result(1, "", `${formatDiagnostics(diagnostics, { source, fileName: file })}\n`)
   }
-  return { source, python }
+  return { source, python, readable }
 }
 
 function build(command: "check" | "run", file: string, io: CliIo): CliResult {
@@ -90,7 +93,7 @@ function exportProject(file: string, rawOptions: readonly string[], io: CliIo): 
   if ("exitCode" in compiled) return compiled
   if (compiled.python === "") return result(1, "", `${file}: 変換する内容がありません\n`)
 
-  const files = projectFiles({ python: compiled.python, kururi: compiled.source })
+  const files = projectFiles({ python: compiled.readable, kururi: compiled.source })
   if (options.out !== undefined) {
     io.writeFile(options.out, buildNarapyArchive(files))
     return result(0, `${options.out} に書き出しました\n`, "")
@@ -101,4 +104,20 @@ function exportProject(file: string, rawOptions: readonly string[], io: CliIo): 
   } catch (error) {
     return result(1, "", `${error instanceof Error ? error.message : String(error)}\n`)
   }
+}
+
+/** 書き方をそろえる。--write がなければ、整えた結果を画面に出すだけ。 */
+function formatFile(file: string, options: readonly string[], io: CliIo): CliResult {
+  const unknown = options.find((option) => option !== "--write")
+  if (unknown !== undefined) return result(2, "", `不明なオプションです: ${unknown}\n${USAGE}\n`)
+  let source: string
+  try {
+    source = io.readFile(file)
+  } catch {
+    return result(2, "", `ファイルを読めません: ${file}\n`)
+  }
+  const formatted = formatSource(source)
+  if (!options.includes("--write")) return result(0, formatted, "")
+  io.writeFile(file, new TextEncoder().encode(formatted))
+  return result(0, `${file} を整えました\n`, "")
 }

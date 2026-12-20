@@ -1,5 +1,5 @@
 // 文字列と配列のメソッド
-function main = () {
+function main() {
     var line: string = "  Hello, Kururi  "
     var text: string = line.trim()
     print(text.upper())

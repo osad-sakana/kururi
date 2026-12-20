@@ -1,4 +1,4 @@
-function main = () {
+function main() {
     var result: int = 12
     var row: string = "" + " " + result
     print(row)

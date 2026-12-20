@@ -1,19 +1,19 @@
-class Player = {
-    fields = {
+class Player {
+    fields {
       private name: string
       private count: int
       private secret: int = 1
     }
 
-    constructor = () {
+    constructor() {
         self.count = 0
     }
 
-    private method hidden = () {
+    private method hidden() {
     }
 }
 
-function main = () {
+function main() {
     var p: Player = new Player()
     print(p.secret)
     p.hidden()

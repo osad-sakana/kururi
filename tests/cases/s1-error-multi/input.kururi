@@ -1,4 +1,4 @@
-function main = () {
+function main() {
     var a: int = "x"
     var b: string = a + 1
     print(c)
