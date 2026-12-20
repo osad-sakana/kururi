@@ -1,0 +1,51 @@
+name: Pages
+
+# main に入ったときだけ、サイトを GitHub Pages に公開する（PR では公開しない）
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# 公開リポジトリなので、権限は必要な分だけにする
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# 公開が重なったら、古いほうは待たずに止めて、新しいほうだけを公開する
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm typecheck
+      - run: pnpm test
+      # https://<ユーザー名>.github.io/<リポジトリ名>/ に置く
+      - run: pnpm build
+        env:
+          SITE_URL: https://${{ github.repository_owner }}.github.io
+          SITE_BASE: /${{ github.event.repository.name }}/
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: packages/site/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

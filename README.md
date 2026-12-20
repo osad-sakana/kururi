@@ -171,6 +171,8 @@ pnpm dev
 
 `pnpm build` で、公開用のサイトを `packages/site/dist` に作ります。公開先の URL とパスは、環境変数 `SITE_URL`・`SITE_BASE` で渡します。
 
+**GitHub Pages で公開する：** `main` に入ると、`.github/workflows/pages.yml` が、型検査・テスト・ビルドをして、`https://<ユーザー名>.github.io/<リポジトリ名>/` に公開します。手動でも動かせます（Actions の「Pages」→ Run workflow）。初めて使うときは、リポジトリの Settings → Pages → Build and deployment の Source を **GitHub Actions** にしてください。
+
 ### コマンドラインで使う
 
 ```bash
