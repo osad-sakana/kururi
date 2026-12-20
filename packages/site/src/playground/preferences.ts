@@ -1,9 +1,7 @@
-import type { ResolvedTheme } from "./palette"
-
-export type ThemePreference = "system" | "light" | "dark"
+export type ThemePreference = "light" | "dark"
 
 export const FONT_SIZE = { min: 10, max: 24, step: 1, initial: 13 } as const
-const THEME_ORDER: readonly ThemePreference[] = ["system", "light", "dark"]
+const THEME_ORDER: readonly ThemePreference[] = ["dark", "light"]
 const FONT_KEY = "kururi.fontSize"
 const THEME_KEY = "kururi.theme"
 const PYTHON_KEY = "kururi.pythonOpen"
@@ -14,14 +12,9 @@ export function clampFontSize(size: number): number {
   return Math.min(FONT_SIZE.max, Math.max(FONT_SIZE.min, Math.round(size)))
 }
 
-/** 自動 → ライト → ダーク → 自動 の順に切り替える */
+/** ダーク ⇄ ライト に切り替える */
 export function nextThemePreference(current: ThemePreference): ThemePreference {
-  return THEME_ORDER[(THEME_ORDER.indexOf(current) + 1) % THEME_ORDER.length] ?? "system"
-}
-
-export function resolveTheme(preference: ThemePreference, systemIsDark: boolean): ResolvedTheme {
-  if (preference === "system") return systemIsDark ? "dark" : "light"
-  return preference
+  return THEME_ORDER[(THEME_ORDER.indexOf(current) + 1) % THEME_ORDER.length] ?? "dark"
 }
 
 function read(key: string): string | null {
@@ -51,7 +44,7 @@ export function saveFontSize(size: number): void {
 
 export function loadThemePreference(): ThemePreference {
   const saved = read(THEME_KEY)
-  return THEME_ORDER.find((value) => value === saved) ?? "system"
+  return THEME_ORDER.find((value) => value === saved) ?? "dark"
 }
 
 export function saveThemePreference(preference: ThemePreference): void {

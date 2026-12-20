@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest"
-import { FONT_SIZE, clampFontSize, loadChipsOn, loadPythonOpen, nextThemePreference, resolveTheme } from "../../src/playground/preferences"
+import { FONT_SIZE, clampFontSize, loadChipsOn, loadPythonOpen, loadThemePreference, nextThemePreference } from "../../src/playground/preferences"
 
 describe("clampFontSize", () => {
   it("範囲に収め、整数にする", () => {
@@ -13,16 +13,12 @@ describe("clampFontSize", () => {
 })
 
 describe("theme", () => {
-  it("自動 → ライト → ダーク → 自動 と切り替わる", () => {
-    expect(nextThemePreference("system")).toBe("light")
+  it("ダーク ⇄ ライト と切り替わる", () => {
+    expect(nextThemePreference("dark")).toBe("light")
     expect(nextThemePreference("light")).toBe("dark")
-    expect(nextThemePreference("dark")).toBe("system")
   })
-  it("自動のときだけ OS の明暗に従う", () => {
-    expect(resolveTheme("system", true)).toBe("dark")
-    expect(resolveTheme("system", false)).toBe("light")
-    expect(resolveTheme("light", true)).toBe("light")
-    expect(resolveTheme("dark", false)).toBe("dark")
+  it("保存した値がなければ、ダークにする（OS の設定には従わない）", () => {
+    expect(loadThemePreference()).toBe("dark")
   })
 })
 

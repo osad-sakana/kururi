@@ -57,8 +57,7 @@ a.card:hover p, a.card:hover .num { color: inherit; }
 .compare figcaption { font-size: 12px; letter-spacing: 0.08em; color: var(--color-muted); margin-bottom: 0.3rem; }
 pre.code, .prose pre { margin: 0; padding: 1rem 1.2rem; overflow-x: auto; border-radius: 12px; background: var(--color-editor); border: 1px solid var(--color-line); font-size: 13.5px; line-height: 1.7; color: var(--color-code); }
 .prose pre.astro-code { background: var(--color-editor) !important; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .astro-code span { color: var(--shiki-dark) !important; } }
-:root[data-theme="dark"] .astro-code span { color: var(--shiki-dark) !important; }
+:root:not([data-theme="light"]) .astro-code span { color: var(--shiki-dark) !important; }
 
 .table-scroll { overflow-x: auto; margin-top: 1.2rem; }
 table.langs { border-collapse: collapse; min-width: 40rem; width: 100%; font-size: 0.9rem; }

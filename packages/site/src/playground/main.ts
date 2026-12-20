@@ -30,7 +30,7 @@ import { sourceFromHash } from "./share"
 import { SAMPLES } from "./samples"
 import type { ThemePreference } from "./preferences"
 import { FONT_SIZE, clampFontSize, loadChipsOn, loadFontSize, loadPythonOpen, saveChipsOn, savePythonOpen, loadThemePreference, nextThemePreference, saveFontSize, saveThemePreference } from "./preferences"
-import { applyTheme, defineThemes, onSystemThemeChange } from "./theme"
+import { applyTheme, defineThemes } from "./theme"
 
 applyBrand()
 
@@ -85,11 +85,10 @@ monaco.languages.setLanguageConfiguration(LANGUAGE_ID, {
 })
 
 defineThemes()
-// チュートリアルの横に埋め込まれているときは、チュートリアルに合わせてライトに固定する
+// 見た目はダークが基本。切り替えた選択は保存して、チュートリアルの横に埋め込んだときも引き継ぐ
 const embedded = new URLSearchParams(location.search).has("embed")
-let themePreference: ThemePreference = embedded ? "light" : loadThemePreference()
+let themePreference: ThemePreference = loadThemePreference()
 applyTheme(themePreference)
-onSystemThemeChange(() => applyTheme(themePreference))
 let fontSize = loadFontSize()
 // narapy のエディタと同じ設定（書体、折り返し、細いスクロールバー など）
 registerEditorHelp(LANGUAGE_ID)
@@ -200,7 +199,7 @@ chipsToggle.addEventListener("change", () => {
   renderChips(editor.getValue())
 })
 
-const THEME_LABELS = { system: "見た目：自動", light: "見た目：ライト", dark: "見た目：ダーク" } as const
+const THEME_LABELS = { light: "見た目：ライト", dark: "見た目：ダーク" } as const
 const themeButton = element<HTMLButtonElement>("theme")
 const fontLabel = element("font-size")
 const fontDown = element<HTMLButtonElement>("font-down")

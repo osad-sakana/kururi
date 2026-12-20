@@ -24,7 +24,6 @@
 .lp-hero .bg .b2 { width: 26rem; height: 26rem; left: -8rem; bottom: -8rem; background: color-mix(in srgb, var(--color-spark) 26%, transparent); animation: float-b 22s ease-in-out infinite alternate; }
 .lp-hero .bg .dots { position: absolute; inset: 0; background-image: radial-gradient(color-mix(in srgb, var(--color-ink) 16%, transparent) 1px, transparent 1.4px); background-size: 28px 28px; mask-image: radial-gradient(ellipse at 60% 40%, #000 20%, transparent 72%); -webkit-mask-image: radial-gradient(ellipse at 60% 40%, #000 20%, transparent 72%); }
 :root[data-theme="light"] .lp-hero .bg .blob { opacity: 0.35; }
-@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) .lp-hero .bg .blob { opacity: 0.35; } }
 @keyframes float-a { to { transform: translate(-6rem, 5rem) scale(1.1); } }
 @keyframes float-b { to { transform: translate(8rem, -4rem) scale(1.2); } }
 .lp-hero .wrap { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 2rem; align-items: center; position: relative; }

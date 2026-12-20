@@ -46,7 +46,6 @@ section + section { border-left: 1px solid var(--color-line); }
 .chat-row.you { align-self: flex-end; transform-origin: right bottom; }
 /* くるりんの絵は、白地に黒い線。枠や丸い地を付けず、地の白だけ画面になじませる（ダークは線を白くする） */
 .chat-row .avatar { flex: none; width: 36px; height: 36px; mix-blend-mode: multiply; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme]) .chat-row .avatar { filter: invert(1); mix-blend-mode: screen; } }
 :root[data-theme="dark"] .chat-row .avatar { filter: invert(1); mix-blend-mode: screen; }
 .bubble { max-width: min(80%, 36rem); padding: 0.45rem 0.8rem; border-radius: 1rem; white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.5; }
 .kururin .bubble { background: var(--color-panel); border: 1px solid var(--color-line); border-bottom-left-radius: 0.25rem; color: var(--color-code); }
@@ -87,7 +86,7 @@ section + section { border-left: 1px solid var(--color-line); }
 }
 
 /* チュートリアルの横に埋め込んだとき */
-.embed .brand, .embed .site-links, .embed #theme { display: none; }
+.embed .brand, .embed .site-links { display: none; }
 
 /* 読み込みの画面：エディタなどが立ち上がるまで、画面全体を覆う */
 #boot { position: fixed; inset: 0; z-index: 1000; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.4rem; background: var(--color-canvas); color: var(--color-ink); transition: opacity 0.3s ease, visibility 0.3s; }

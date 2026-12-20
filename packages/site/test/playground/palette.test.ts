@@ -14,12 +14,11 @@ function expectMatches(palette: Palette, vars: Record<string, string>): void {
 
 describe("palette", () => {
   it("style.css（ダーク）と palette.ts が同じ値を持つ", () => {
-    expectMatches(DARK_PALETTE, variablesIn(css.slice(0, css.indexOf("@media"))))
+    expectMatches(DARK_PALETTE, variablesIn(css.slice(0, css.indexOf(':root[data-theme="light"]'))))
   })
 
   it("style.css（ライト）と palette.ts が同じ値を持つ", () => {
-    const start = css.indexOf("@media (prefers-color-scheme: light)")
-    expectMatches(LIGHT_PALETTE, variablesIn(css.slice(start)))
+    expectMatches(LIGHT_PALETTE, variablesIn(css.slice(css.indexOf(':root[data-theme="light"]'))))
   })
 
   it("キー名を CSS 変数名に変える", () => {
