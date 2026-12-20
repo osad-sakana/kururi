@@ -15,7 +15,7 @@ words:
 
 <div class="say">
 
-ぼくは、書いてある順番に、ひとつずつ話すよ。順番を入れ替えたら、どうなるかな？
+ぼくは、書いてある順番に、一つずつ話すよ。順番を入れ替えたら、どうなるかな？
 
 </div>
 
@@ -29,7 +29,7 @@ words:
 <svg viewBox="0 0 580 170" role="img" aria-label="朝の支度を、顔を洗う、服を着る、家を出る、の順に並べると正しく、家を出てから顔を洗う順だと困ることを比べた図">
 <g style="font: 700 14px var(--font-sans)">
 <text x="1" y="16" style="fill: var(--color-accent)">この順番なら、ちゃんと出かけられる</text>
-<text x="1" y="104" style="fill: var(--color-danger)">順番がちがうと、困る</text>
+<text x="1" y="104" style="fill: var(--color-danger)">順番が違うと、困る</text>
 </g>
 <g style="stroke-width: 1.5">
 <rect x="1" y="26" width="170" height="40" rx="10" style="fill: var(--color-panel); stroke: var(--color-accent)" />

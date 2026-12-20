@@ -34,78 +34,70 @@ words:
 ```kururi
 function main() {
     print("お名前は？")
-    print("こんにちは、" + input() + "さん")
+    print(input() + "さん、こんにちは！")
 }
 ```
 
 実行すると、くるりんが名前を聞いて、入力欄が出ます。名前を入れてEnterを押すと、くるりんがその名前であいさつします。
 
-<div class="chat" role="img" aria-label="くるりんが名前を聞き、さくらと答えると、こんにちは、さくらさん、と返す">
+<div class="chat" role="img" aria-label="くるりんが名前を聞き、さくらと答えると、さくらさん、こんにちは！、と返す">
 <p class="k">お名前は？</p>
 <p class="y">さくら</p>
-<p class="k">こんにちは、さくらさん</p>
+<p class="k">さくらさん、こんにちは！</p>
 </div>
+
+コードに出てくる`+`は、足し算ではありません。文字列と文字列を、つなげて1つの文字列にします。`input() + "さん、こんにちは！"`は、入力された名前のうしろに、「さん、こんにちは！」をつなげています。
 
 ## しくみ
 
-`input()`は、キーボードから入力された1行を、文字列として返す関数です。呼び出した式は、評価すると、入力された文字列になります。
+`input()`は、キーボードで入力した言葉を受け取る関数です。`input()`と書いた場所には、あとで、入力した言葉が入ります。たとえば、「さくら」と入力すると、次のように、計算が進みます。
 
 <div class="eval" aria-label="入力が「さくら」のとき、input() が「さくら」になり、文字列がつながる">
-<span>"こんにちは、" + input() + "さん"</span><i>→</i><span>"こんにちは、" + "さくら" + "さん"</span><i>→</i><span>"こんにちは、さくらさん"</span>
-<small>input() を評価すると、入力した文字列になります。ここでは「さくら」です。</small>
+<span>input() + "さん、こんにちは！"</span><i>→</i><span>"さくら" + "さん、こんにちは！"</span><i>→</i><span>"さくらさん、こんにちは！"</span>
+<small>input() の場所に、入力した「さくら」が入ります。そのあとで、文字列がつながります。</small>
 </div>
 
-このように、関数の呼び出し`f(x)`は式です。評価すると、関数が返す値になります。この値を<strong>戻り値</strong>と呼びます。
+このように、関数を呼び出すと、答えが返ってくることがあります。この答えを<strong>戻り値</strong>と呼びます。`input()`の戻り値は、入力した言葉です。
+
+関数の呼び出しも式なので、評価できます。評価すると、関数の中に決められた処理が行われて、そのあと、呼び出した場所が戻り値に変わります。`input()`なら、「入力を受け取る」という処理が行われて、`input()`と書いた場所が、入力した言葉に変わります。
 
 <figure class="diagram">
-<svg viewBox="0 0 560 210" role="img" aria-label="関数に値を渡すと戻り値が返る図。to_int は 12 を返し、print は null を返す">
+<svg viewBox="0 0 560 90" role="img" aria-label="関数を呼び出すと戻り値が返る図。キーボードで入力した言葉が input に渡り、さくらが戻り値として返る">
 <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" style="fill: var(--color-muted)" /></marker></defs>
-<g style="font: 14px var(--font-mono); fill: var(--color-ink)">
-<text x="20" y="52">"12"</text><text x="20" y="152">"こんにちは"</text>
-</g>
-<g style="fill: none; stroke: var(--color-muted); stroke-width: 1.6"><path d="M100 46 H168" marker-end="url(#ah)" /><path d="M148 146 H168" marker-end="url(#ah)" /><path d="M320 46 H388" marker-end="url(#ah)" /><path d="M320 146 H388" marker-end="url(#ah)" /></g>
-<g style="fill: var(--color-panel); stroke: var(--color-line); stroke-width: 1.4"><rect x="172" y="22" width="148" height="48" rx="12" /><rect x="172" y="122" width="148" height="48" rx="12" /></g>
-<g style="font: 700 14px var(--font-mono); fill: var(--color-ink)"><text x="246" y="52" text-anchor="middle">to_int</text><text x="246" y="152" text-anchor="middle">print</text></g>
-<g style="fill: var(--color-accent)"><rect x="392" y="28" width="90" height="36" rx="10" /></g>
-<g style="fill: var(--color-editor); stroke: var(--color-line)"><rect x="392" y="128" width="90" height="36" rx="10" /></g>
-<g style="font: 700 15px var(--font-mono)"><text x="437" y="52" text-anchor="middle" style="fill: var(--color-accent-ink)">12</text><text x="437" y="152" text-anchor="middle" style="fill: var(--color-muted)">null</text></g>
-<g style="font: 12px var(--font-sans); fill: var(--color-muted)"><text x="490" y="52">戻り値</text><text x="490" y="152">値は返さない</text><text x="20" y="196">くるりんが「こんにちは」と話すのが、print のしごとです。</text></g>
+<g style="font: 12px var(--font-sans); fill: var(--color-muted)"><text x="20" y="40">キーボードで</text><text x="20" y="58">入力する</text><text x="490" y="52">戻り値</text></g>
+<g style="fill: none; stroke: var(--color-muted); stroke-width: 1.6"><path d="M100 46 H168" marker-end="url(#ah)" /><path d="M320 46 H388" marker-end="url(#ah)" /></g>
+<rect x="172" y="22" width="148" height="48" rx="12" style="fill: var(--color-panel); stroke: var(--color-line); stroke-width: 1.4" />
+<text x="246" y="52" text-anchor="middle" style="font: 700 14px var(--font-mono); fill: var(--color-ink)">input()</text>
+<rect x="392" y="28" width="90" height="36" rx="10" style="fill: var(--color-accent)" />
+<text x="437" y="52" text-anchor="middle" style="font: 700 15px var(--font-mono); fill: var(--color-accent-ink)">"さくら"</text>
 </svg>
-<figcaption>関数に値を渡すと、戻り値が返ってきます。<code>print</code>は、値を返さないので<code>null</code>です。</figcaption>
+<figcaption><code>input()</code>は、入力した言葉を戻り値として返します。</figcaption>
 </figure>
 
-関数には、2種類あります。
+関数は、どれも戻り値を返すわけではありません。戻り値を返すかどうかは、その関数によって違います。関数には、戻り値を返すものと、返さないものがあります。
 
-| 種類 | 例 | 呼び出しの値 |
+| 種類 | 例 | 呼び出したあと |
 |---|---|---|
-| 値を返す関数 | `input()`、`to_int("12")`、`div(7, 2)`、`random(1, 6)` | 戻り値 |
-| 値を返さない関数 | `print("...")` | 値がない（`null`） |
+| 戻り値を返す関数 | `input()` | 戻り値になる |
+| 戻り値を返さない関数 | `print("...")` | 何もない（`null`） |
 
-`print`の仕事は、くるりんに話させることで、値は返しません。そのため、呼び出しを評価すると「値がない」ことを表す`null`になります。今は「値を返さない関数もある」と覚えておけば十分です。`null`のくわしい話は、あとの章（6-4）で出てきます。値を使わないので、ふつうは1行だけで書きます。
+`print`は、くるりんに話させるのが仕事で、答えは返しません。返すものが何もないことを、`null`と呼びます。今は、「答えを返さない関数もある」と覚えておけば十分です。`null`のくわしい話は、あとの章（6-4）で出てきます。
 
-## 広げてみる
+では、`print`を呼び出すと、どうなるでしょうか。`input()`と同じように見てみます。
 
-文字列を数に変える関数が`to_int`です。`input()`はいつも文字列を返すので、計算に使うときは、`to_int`で数にします。
-
-```kururi
-function main() {
-    print("年齢は？")
-    print("来年は、" + to_string(to_int(input()) + 1) + "歳ですね")
-}
-```
-
-`to_string`は、数を文字列に変えます。文字列と数は、`+`ではそのままつなげません。
-
-ほかにも、関数があります。
-
-```kururi
-function main() {
-    print(div(7, 2))
-    print(random(1, 6))
-}
-```
-
-`div(7, 2)`は、7を2で割った整数の答えで、`3`です。`random(1, 6)`は、1から6までの数をランダムに返します。
+<figure class="diagram">
+<svg viewBox="0 0 560 90" role="img" aria-label="print にこんにちはを渡すと、くるりんが話し、戻り値は何もなく null になる図">
+<defs><marker id="ah2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" style="fill: var(--color-muted)" /></marker></defs>
+<g style="font: 14px var(--font-mono); fill: var(--color-ink)"><text x="20" y="52">"こんにちは"</text></g>
+<g style="font: 12px var(--font-sans); fill: var(--color-muted)"><text x="490" y="52">何も返さない</text></g>
+<g style="fill: none; stroke: var(--color-muted); stroke-width: 1.6"><path d="M148 46 H168" marker-end="url(#ah2)" /><path d="M320 46 H388" marker-end="url(#ah2)" /></g>
+<rect x="172" y="22" width="148" height="48" rx="12" style="fill: var(--color-panel); stroke: var(--color-line); stroke-width: 1.4" />
+<text x="246" y="52" text-anchor="middle" style="font: 700 14px var(--font-mono); fill: var(--color-ink)">print</text>
+<rect x="392" y="28" width="90" height="36" rx="10" style="fill: var(--color-editor); stroke: var(--color-line)" />
+<text x="437" y="52" text-anchor="middle" style="font: 700 15px var(--font-mono); fill: var(--color-muted)">null</text>
+</svg>
+<figcaption>くるりんが「こんにちは」と話すのが、<code>print</code>の仕事です。呼び出したあとは、何も返らないので<code>null</code>になります。</figcaption>
+</figure>
 
 ## わざと間違える
 
@@ -140,8 +132,8 @@ function main() {
 ## 練習
 
 1. 好きな食べ物を聞いて、くるりんに、「〇〇、おいしいよね」と返させてください。
-2. 年齢を聞いて、10年後の年齢をくるりんに話させてください。
-3. `random(1, 6)`でサイコロを1回ふり、出た目を話させてください。
+2. 好きな動物を聞いて、くるりんに、「〇〇が好きなんだね」と返させてください。
+3. 質問を2つ（好きな色と、好きな季節）して、答えを、順番に話させてください。
 
 <details>
 <summary>答えの例</summary>
@@ -159,17 +151,19 @@ function main() {
 
 ```kururi
 function main() {
-    print("年齢は？")
-    print(to_int(input()) + 10)
+    print("好きな動物は？")
+    print(input() + "が好きなんだね")
 }
 ```
 
-3つ目です。
+3つ目です。`input()`は、呼び出すたびに、新しい入力を待ちます。
 
 ```kururi
 function main() {
-    print("サイコロをふるよ")
-    print(random(1, 6))
+    print("好きな色は？")
+    print(input())
+    print("好きな季節は？")
+    print(input())
 }
 ```
 

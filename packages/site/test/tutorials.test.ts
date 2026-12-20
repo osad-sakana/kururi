@@ -25,7 +25,7 @@ function complete(source: string): string {
 const SECTIONS = ["やってみる", "しくみ", "広げてみる", "わざと間違える", "まとめ", "練習", "つぎへ"]
 
 /** 章の内容に合わせて、見出しを自由に付け直した章 */
-const FREE_HEADINGS: ReadonlySet<string> = new Set(["1-1-first-program.md", "1-2-statements.md"])
+const FREE_HEADINGS: ReadonlySet<string> = new Set(["1-1-first-program.md", "1-2-statements.md", "1-3-expressions.md", "1-4-function-calls.md"])
 
 describe("チュートリアルの章（N-M）", () => {
   it("全部で 6 部・20 章ある（1: 4 章、2: 4 章、3: 3 章、4: 3 章、5: 2 章、6: 4 章）", () => {
