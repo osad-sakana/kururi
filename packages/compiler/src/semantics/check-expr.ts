@@ -6,6 +6,7 @@ import type { Range } from "../syntax/tokens"
 import type { ClassInfo, Scope, Symbol } from "./scope"
 import { BUILTIN_FUNCTIONS } from "./scope"
 import { pathOf, union, whenFalse, whenTrue } from "./narrowing"
+import { similarName } from "./similar-name"
 import { EMPTY_ARRAY, NULL_TYPE, elementType, isArray, isAssignable, isClassType, isNullable, isNumeric, nonNull, typeLabel } from "./types"
 import type { Type } from "./types"
 
@@ -206,7 +207,7 @@ export class ExprChecker {
       this.reporter.report("K0309", expr.range, { name, what: "クラス" })
       return "error"
     }
-    this.reporter.report("K0201", expr.range, { name })
+    this.reporter.report("K0201", expr.range, { name, suggestion: suggestionFor(name, scope) })
     return "error"
   }
 
@@ -334,7 +335,7 @@ export class ExprChecker {
       this.reporter.report("K0309", callee.range, { name, what: "クラス" })
       return "error"
     }
-    this.reporter.report("K0201", callee.range, { name })
+    this.reporter.report("K0201", callee.range, { name, suggestion: suggestionFor(name, scope) })
     return "error"
   }
 
@@ -515,4 +516,9 @@ function equalityResult(left: Type, right: Type): Type | undefined {
   }
   const [l, r] = [nonNull(left), nonNull(right)]
   return (isNumeric(l) && isNumeric(r)) || l === r ? "boolean" : undefined
+}
+
+/** 見つからない名前に、綴りが近い、使える名前（ローカル・トップレベル・組み込み関数）を探す。 */
+function suggestionFor(name: string, scope: Scope): string {
+  return similarName(name, [...scope.locals.keys(), ...scope.globals.keys(), ...BUILTIN_FUNCTIONS]) ?? ""
 }

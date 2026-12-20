@@ -71,8 +71,12 @@ const OTHER_LANGUAGE_NAMES: Readonly<Record<string, string>> = {
   append: "配列に足すときは list.push(x) と書きます",
 }
 
-function undeclaredHint(name: string): string {
-  return OTHER_LANGUAGE_NAMES[name] ?? "先に var か const で宣言してください。綴りも見直してください"
+/** 見つからない名前の案内。多くは綴りの間違いなので、まず綴りの確認を案内する。 */
+function undeclaredHint(name: string, suggestion: string): string {
+  const other = OTHER_LANGUAGE_NAMES[name]
+  if (other !== undefined) return other
+  const spelling = suggestion === "" ? "綴りを確かめてください" : `綴りが違っていませんか？ もしかして「${suggestion}」ではありませんか`
+  return `${spelling}（大文字・小文字も区別されます）。まだ作っていない変数や関数なら、先に var や function で作ります`
 }
 
 /** 診断の文言はここに集める。文言の見直しはこのファイルだけで済むようにする。 */
@@ -173,9 +177,9 @@ export const DIAGNOSTIC_CATALOG = {
   K0201: {
     code: "K0201",
     severity: "error",
-    message: ({ name = "" }) => `「${name}」という名前は宣言されていません`,
-    label: () => "この名前は見つかりません",
-    hint: ({ name = "" }) => undeclaredHint(name),
+    message: ({ name = "" }) => `「${name}」という名前は見つかりません`,
+    label: () => "綴りを確かめます",
+    hint: ({ name = "", suggestion = "" }) => undeclaredHint(name, suggestion),
   },
   K0202: {
     code: "K0202",
