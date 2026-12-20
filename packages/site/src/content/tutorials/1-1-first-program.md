@@ -132,7 +132,7 @@ function main() {
 さっきのプログラムは、2つの部分でできています。
 
 <figure class="diagram">
-<svg viewBox="0 0 580 160" role="img" aria-label="function main の行と閉じかっこが入口（青）、print の行が手順（だいだい色）であることを示す図">
+<svg viewBox="0 0 580 160" role="img" aria-label="function main の行と閉じかっこが入口（青）、print の行が命令（だいだい色）であることを示す図">
 <rect x="10" y="14" width="370" height="132" rx="12" style="fill: var(--color-editor); stroke: var(--color-line)" />
 <g style="stroke: none">
 <rect x="11" y="26" width="368" height="36" style="fill: color-mix(in srgb, var(--color-accent) 16%, transparent)" />
@@ -148,7 +148,7 @@ function main() {
 <g style="fill: none; stroke-width: 2"><path d="M386 44 H414" style="stroke: var(--color-accent)" /><path d="M386 80 H414" style="stroke: var(--color-spark)" /><path d="M386 116 H414" style="stroke: var(--color-accent)" /></g>
 <g style="font: 700 15px var(--font-sans)">
 <text x="424" y="42" style="fill: var(--color-accent)">入口</text>
-<text x="424" y="78" style="fill: var(--color-spark)">手順</text>
+<text x="424" y="78" style="fill: var(--color-spark)">命令</text>
 <text x="424" y="114" style="fill: var(--color-accent)">入口の終わり</text>
 </g>
 <g style="font: 12px var(--font-sans); fill: var(--color-muted)">
@@ -156,20 +156,18 @@ function main() {
 <text x="424" y="94">くるりんに話させる</text>
 </g>
 </svg>
-<figcaption>青い行が入口（<code>main</code>）で、だいだい色の行が、入口の中の手順です。</figcaption>
+<figcaption>青い行が入口（<code>main</code>）で、だいだい色の行が、入口の中の命令です。</figcaption>
 </figure>
 
-- `function main() { ... }`は、プログラムの<strong>入口</strong>です。実行すると、ここから始まります。`{ }`の中に、してほしいことを書きます。
-- `function main() { ... }`と書いただけでは、まだ何も動きません。`main`は「こういう手順がある」と教えておく宣言で、実行を始めるときに、Kururiが最初に呼びます。
-- `print("こんにちは、くるりん！")`は、くるりんに言葉を話させる手順です。
+Kururi は、入口の `main() { }` の `{ }` の中に書いた<strong>命令</strong>を、上から順番に実行していきます。図でいえば、だいだい色の行が命令です。命令が何行かあるときは、1 行目から順に 1 つずつ動くので、書いた順番の通りに、くるりんが話します。
 
-`print`のように、名前の付いた手順のまとまりを<strong>関数</strong>と呼びます。`print(...)`と書くと、その手順が実行されます。これを、関数を呼び出す、と言います。
+`print` のような命令を、プログラミングでは<strong>関数</strong>と呼びます。関数は、「こういうことをしてね」と決まった仕事をしてくれる、名前の付いた命令です。`print` は、「言葉を表示する」という仕事をする関数です。`print(...)` と書いて関数を使うことを、関数を<strong>呼び出す</strong>と言います。
 
-`"こんにちは、くるりん！"`のように、`"`で囲んだものは<strong>文字列</strong>です。`print`は、渡された文字列をくるりんに話させます。
+`print` の中では、`"` を使って文字を入れます。`print( )` の `( )` の中に、話させたい言葉を、`"` で挟んで書きます。今のプログラムなら、「こんにちは、くるりん！」の部分です。くるりんは、`"` で挟んだ言葉を、そのまま話します。
 
 ## 言葉を変えてみよう
 
-`"`で囲んだ文字列の中身を変えれば、くるりんの言葉が変わります。日本語でも、ほかの文字でも書けます。
+`print` の中の、`"` で囲んだところを変えれば、くるりんの言葉が変わります。日本語でも、ほかの文字でも書けます。
 
 ```kururi
 function main() {
@@ -177,10 +175,12 @@ function main() {
 }
 ```
 
-`"`で囲むのが、大事な目印です。囲んであれば「ただの言葉」として、そのまま話します。囲むのを忘れると、プログラムの中の「名前」だと思われて、エラーになります。
+`"` で囲んだ言葉を、<strong>文字列</strong>と呼びます。文字列は、ただの言葉として扱われるので、書いた通りに、そのまま話します。
+
+`"` で囲むのを忘れると、ただの言葉ではなく、<strong>関数などのプログラムの言葉</strong>だと思われます。そんな言葉は知らない、とプログラムが困って、エラーになります。`"` を忘れないようにしましょう。
 
 <figure class="diagram">
-<svg viewBox="0 0 580 130" role="img" aria-label="引用符で囲むとただの言葉として話し、囲まないと名前だと思われてエラーになることを比べた図">
+<svg viewBox="0 0 580 130" role="img" aria-label="引用符で囲むとただの言葉として話し、囲まないと関数などのプログラムの言葉だと思われてエラーになることを比べた図">
 <g style="stroke-width: 1.5">
 <rect x="1" y="1" width="318" height="56" rx="10" style="fill: var(--color-editor); stroke: var(--color-line)" />
 <rect x="361" y="1" width="218" height="56" rx="10" style="fill: color-mix(in srgb, var(--color-accent) 16%, transparent); stroke: var(--color-accent)" />
@@ -192,16 +192,25 @@ function main() {
 <path d="M325 101 H355 M349 95 L355 101 L349 107" style="stroke: var(--color-danger)" />
 </g>
 <g style="font: 14px var(--font-mono); fill: var(--color-code)">
-<text x="16" y="34"><tspan style="fill: var(--color-code-func)">print</tspan>(<tspan style="fill: var(--color-code-string)">"きょうは、いい天気だね"</tspan>)</text>
-<text x="16" y="106"><tspan style="fill: var(--color-code-func)">print</tspan>(きょうは、いい天気だね)</text>
+<text x="16" y="34"><tspan style="fill: var(--color-code-func)">print</tspan>(<tspan style="fill: var(--color-code-string)">"こんにちは"</tspan>)</text>
+<text x="16" y="106"><tspan style="fill: var(--color-code-func)">print</tspan>(こんにちは)</text>
 </g>
 <g style="font: 700 14px var(--font-sans)" text-anchor="middle">
 <text x="470" y="34" style="fill: var(--color-accent)">ただの言葉として話す</text>
-<text x="470" y="106" style="fill: var(--color-danger)">名前だと思われてエラー</text>
+<text x="470" y="97" style="fill: var(--color-danger)">関数などのプログラムの言葉</text>
+<text x="470" y="115" style="fill: var(--color-danger)">だと思われてエラー</text>
 </g>
 </svg>
-<figcaption>文字列は、<code>"</code>で囲んで書きます。</figcaption>
+<figcaption>文字列は、<code>"</code>で囲んで書きます。囲み忘れに気をつけましょう。</figcaption>
 </figure>
+
+`"` を忘れたまま実行すると、実際には、次のようなエラーのカードが出ます。
+
+```kururi-error K0201
+function main() {
+    print(こんにちは)
+}
+```
 
 ## エラーを読んでみよう
 
@@ -221,9 +230,9 @@ function main() {
 
 エラーのカードには、次のことが書いてあります。
 
-- 何が起きたか。ここでは、かっこが必要なのに改行があった、と書かれています。
-- どこで起きたか。カードの右上と、コードの波線が示しています。
-- どう直すか。カードの「直し方」に書かれています。
+- 何が起きたか。「`)` が必要ですが、改行がありました」と書かれています。かっこが閉じないまま、行が変わってしまった、という意味です。
+- どこで起きたか。カードの右上の「main.kururi:3:1」（3 行目の 1 文字目）と、コードの波線が示しています。プログラムが、かっこの閉じ忘れに気づいた場所です。本当の間違いは、その少し前にあることもあります。
+- どう直すか。このエラーには「直し方」の文はありません。かわりに、カードのひとこと「`)` が必要です」が、ヒントになります。
 
 読み方が分かれば、エラーは怖くありません。`)`を足して直してみてください。
 
@@ -236,7 +245,7 @@ function main() {
 </div>
 
 - プログラムは、コンピューターへの手順です。
-- `function main() { ... }`が入口で、`{ }`の中に手順を書きます。
+- `function main() { ... }`が入口で、`{ }`の中に書いた命令が、上から順に実行されます。
 - `print("...")`は、くるりんに言葉を話させる関数の呼び出しです。
 
 ## 練習
@@ -256,7 +265,7 @@ function main() {
 }
 ```
 
-3つ目は、名前の大文字と小文字も区別されるので、`Print`という名前は宣言されていません、というエラーになります。
+3つ目は、名前の大文字と小文字も区別されるので、`Print`という言葉は、プログラムの中に見つかりません、というエラーになります。
 
 ```kururi-error K0201
 function main() {
