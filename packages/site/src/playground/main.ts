@@ -19,6 +19,7 @@ import { applyFix } from "./quick-fix"
 import { renderProblems } from "./problems"
 import { kururiLineFor, pythonLinesFor } from "./line-link"
 import { registerEditorHelp } from "./editor-help"
+import { createHintWidget } from "./hint-widget"
 import { LANGUAGE_ID, monarchDefinition } from "./language"
 import { CHIP_LABELS, syntaxChips } from "./syntax-chips"
 import { mapRuntimeError } from "./runtime"
@@ -139,6 +140,7 @@ function renderChips(source: string): void {
   )
 }
 applyLineHeight()
+const inputHints = createHintWidget(editor, () => chipsOn)
 
 /** 書き換えられる値（変数・引数・フィールド）には点線、関数・メソッドには実線の下線を引く。コンパイラが、名前を解決して決める */
 const nameDecorations = editor.createDecorationsCollection()
@@ -197,6 +199,7 @@ chipsToggle.addEventListener("change", () => {
   saveChipsOn(chipsOn)
   applyLineHeight()
   renderChips(editor.getValue())
+  inputHints.refresh()
 })
 
 const THEME_LABELS = { light: "見た目：ライト", dark: "見た目：ダーク" } as const
@@ -231,12 +234,24 @@ themeButton.addEventListener("click", () => {
   showPreferences()
 })
 showPreferences()
-// 別の画面（チュートリアルのコードブロックなど）で見た目を切り替えたときも、合わせる
+// 別の画面（チュートリアルのコードブロックなど）で設定を変えたときも、合わせる（この画面は、チュートリアルの横にも埋め込まれる）
 window.addEventListener("storage", (event) => {
-  if (event.key !== "kururi.theme") return
-  themePreference = loadThemePreference()
-  applyTheme(themePreference)
-  showPreferences()
+  if (event.key === "kururi.theme") {
+    themePreference = loadThemePreference()
+    applyTheme(themePreference)
+    showPreferences()
+  } else if (event.key === "kururi.chips") {
+    chipsOn = loadChipsOn()
+    chipsToggle.checked = chipsOn
+    applyLineHeight()
+    renderChips(editor.getValue())
+    inputHints.refresh()
+  } else if (event.key === "kururi.fontSize") {
+    fontSize = loadFontSize()
+    showPreferences()
+  } else if (event.key === "kururi.pythonOpen") {
+    setPythonOpen(loadPythonOpen())
+  }
 })
 
 /** エディタの中身を入れ替える（元に戻す操作で、書いていたコードに戻せる） */

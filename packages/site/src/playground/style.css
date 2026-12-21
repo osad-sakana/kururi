@@ -151,3 +151,10 @@ section + section { border-left: 1px solid var(--color-line); }
 /* チップの上に、日本語の呼び名を常に出す（行を高くした余白に置く） */
 .kururi-lb { position: relative; }
 .kururi-lb::before { position: absolute; left: 0; bottom: calc(100% + 1px); font: 500 9px/1 var(--font-sans, sans-serif); white-space: nowrap; letter-spacing: 0; pointer-events: none; color: color-mix(in srgb, var(--chip) 65%, var(--color-ink)); }
+
+.input-hint { z-index: 5; margin-bottom: 2px; padding: 0.2rem 0.6rem; border-radius: 0.8rem; border-bottom-left-radius: 0.2rem; font: 500 12px/1.4 var(--font-sans, sans-serif); white-space: nowrap; pointer-events: none; background: var(--color-panel); border: 1px solid var(--color-line); color: var(--color-code); }
+.input-hint:empty { display: none; }
+
+/* 補完の一覧は、名前と説明が省略されないよう、広く出す */
+.monaco-editor .suggest-widget { width: min(760px, 90vw) !important; }
+.monaco-editor .suggest-widget .monaco-list-row > .contents > .main > .right { max-width: none; }
