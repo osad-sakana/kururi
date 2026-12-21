@@ -13,7 +13,6 @@ words:
   - "引数"
   - "戻り値"
   - "return"
-  - "ジャンプ文"
 ---
 
 <div class="say">
@@ -22,7 +21,7 @@ words:
 
 </div>
 
-## なぜ必要か
+## 同じ手順に、名前を付けてまとめたい
 
 何人かに、同じ形であいさつしたいとします。
 
@@ -36,7 +35,46 @@ function main() {
 
 あいさつの文を変えたくなったら、3か所を直すことになります。同じ手順に名前を付けてまとめられたら、楽そうです。
 
-## やってみる
+## 関数の書き方
+
+手順に名前を付けたものを、<strong>関数</strong>と呼びます。関数は、次の形で作ります。
+
+<svg viewBox="0 0 580 194" role="img" aria-label="function 関数名(引数) { 手順 } という関数の作り方の図">
+<g style="stroke-width: 1.5">
+<rect x="1" y="26" width="100" height="40" rx="10" style="fill: var(--color-panel); stroke: var(--color-accent)" />
+<rect x="115" y="26" width="120" height="40" rx="10" style="fill: var(--color-panel); stroke: var(--color-spark)" />
+<rect x="249" y="26" width="110" height="40" rx="10" style="fill: var(--color-panel); stroke: var(--color-success)" />
+<rect x="373" y="26" width="44" height="40" rx="10" style="fill: var(--color-panel); stroke: var(--color-accent)" />
+<rect x="41" y="82" width="260" height="40" rx="10" style="fill: none; stroke: var(--color-muted)" stroke-dasharray="5 4" />
+<rect x="1" y="138" width="44" height="40" rx="10" style="fill: var(--color-panel); stroke: var(--color-accent)" />
+</g>
+<g style="font: 700 16px var(--font-mono); fill: var(--color-text); text-anchor: middle">
+<text x="51" y="52">function</text>
+<text x="175" y="52">関数名</text>
+<text x="304" y="52">(引数)</text>
+<text x="395" y="52">{</text>
+<text x="171" y="108" style="font-family: var(--font-sans); font-weight: 500; fill: var(--color-muted)">ここに手順</text>
+<text x="23" y="164">&#125;</text>
+</g>
+<g style="font: 13px var(--font-sans); fill: var(--color-muted); text-anchor: middle">
+<text x="51" y="16">関数を作る合図</text>
+<text x="175" y="16">呼ぶときの名前</text>
+<text x="304" y="16">受け取る値</text>
+<text x="395" y="16">ここから</text>
+</g>
+<g style="font: 13px var(--font-sans); fill: var(--color-muted)">
+<text x="317" y="107">呼ばれたときの処理</text>
+<text x="61" y="163">ここまで</text>
+</g>
+</svg>
+
+- 関数名は、呼ぶときに使う名前です。`snake_case`で付けます。
+- 引数は、関数が受け取る値です。`名前: 型`の形で書き、複数あるときは`,`で区切ります。受け取る値がなければ、`( )`の中は空にします。
+- `{ }`の中に、呼ばれたときに行う手順を書きます。
+
+`function`で関数を書いても、その場では何も動きません。関数は「こういう処理がある」と教えておくだけで、呼ばれたときに初めて動きます。`class`も同じです。`var a: int = 1`のように値を入れる文には`=`がありますが、`function`と`class`には`=`がありません。`=`がなければ、その場では動かない宣言だと見分けられます。
+
+## あいさつの関数を作ってみよう
 
 ```kururi
 function greet(name: string) {
@@ -58,38 +96,50 @@ function main() {
 <p class="k">こんにちは、はなこさん！ 今日もよろしくね</p>
 </div>
 
-## しくみ
+## 値を返す関数は、どう作るのだろう
 
-`function greet(name: string) { ... }`と書くと、<strong>関数</strong>ができます。ここでは、`greet`という名前に、`{ }`の中の手順が結びつきます。
+1-4で、関数には、値を返すものと、返さないものがあると学びました。`input()`は入力した言葉を返しますが、`print`は何も返しません。いま作った`greet`も、あいさつをするだけで、値を返さない関数です。
+
+「値を返す」とは、関数の結果の値を、呼び出した場所に渡すことです。関数の呼び出しは式なので、評価すると、返された値に置き換わります。この返された値を、戻り値と呼びます。例えば`input()`は、入力された言葉を返すので、評価すると、その言葉に置き換わります。
+
+では、入れた数の2倍を返す関数のように、戻り値を返す関数は、どう作るのでしょう。その場合は、`->`と戻り値の型を足して、書きます。
 
 <figure class="diagram">
-<svg viewBox="0 0 560 150" role="img" aria-label="function 名前(引数) -> 戻り値の型 の、それぞれの部分を示す図">
-<rect x="10" y="30" width="540" height="60" rx="12" style="fill: var(--color-editor); stroke: var(--color-line)" />
-<g style="font: 15px var(--font-mono); fill: var(--color-code)"><text x="28" y="67"><tspan style="fill: var(--color-code-keyword)">function</tspan> double(n: int) -&gt; int { ... }</text></g>
-<g style="stroke: none">
-<rect x="143" y="40" width="68" height="3" style="fill: var(--color-accent)" />
-<rect x="236" y="40" width="80" height="3" style="fill: var(--color-spark)" />
-<rect x="345" y="40" width="54" height="3" style="fill: var(--color-success)" />
+<svg viewBox="0 0 580 194" role="img" aria-label="function double(n: int) -> int { ... } の、名前、引数、戻り値の型の部分を示す図">
+<g style="stroke-width: 1.5">
+<rect x="1" y="26" width="100" height="40" rx="10" style="fill: var(--color-panel); stroke: var(--color-accent)" />
+<rect x="115" y="26" width="110" height="40" rx="10" style="fill: var(--color-panel); stroke: var(--color-accent)" />
+<rect x="239" y="26" width="130" height="40" rx="10" style="fill: var(--color-panel); stroke: var(--color-spark)" />
+<rect x="383" y="26" width="110" height="40" rx="10" style="fill: var(--color-panel); stroke: var(--color-success)" />
+<rect x="507" y="26" width="44" height="40" rx="10" style="fill: var(--color-panel); stroke: var(--color-accent)" />
+<rect x="41" y="82" width="170" height="40" rx="10" style="fill: var(--color-panel); stroke: var(--color-muted)" />
+<rect x="1" y="138" width="44" height="40" rx="10" style="fill: var(--color-panel); stroke: var(--color-accent)" />
 </g>
-<g style="font: 700 13px var(--font-sans)" text-anchor="middle">
-<text x="177" y="115" style="fill: var(--color-accent)">名前</text>
-<text x="276" y="115" style="fill: var(--color-spark)">引数</text>
-<text x="372" y="115" style="fill: var(--color-success)">戻り値の型</text>
+<g style="font: 700 16px var(--font-mono); fill: var(--color-text); text-anchor: middle">
+<text x="51" y="52">function</text>
+<text x="170" y="52">double</text>
+<text x="304" y="52">(n: int)</text>
+<text x="438" y="52">-&gt; int</text>
+<text x="529" y="52">{</text>
+<text x="126" y="108">return n * 2</text>
+<text x="23" y="164">&#125;</text>
 </g>
-<g style="font: 12px var(--font-sans); fill: var(--color-muted)" text-anchor="middle">
-<text x="177" y="133">呼ぶときの名前</text><text x="276" y="133">受け取る値と型</text><text x="372" y="133">返す値の型</text>
+<g style="font: 13px var(--font-sans); fill: var(--color-muted); text-anchor: middle">
+<text x="170" y="16">名前</text>
+<text x="304" y="16">引数</text>
+<text x="438" y="16">戻り値の型</text>
+</g>
+<g style="font: 13px var(--font-sans); fill: var(--color-muted)">
+<text x="227" y="107">n の2倍を返す</text>
+<text x="61" y="163">ここまで</text>
 </g>
 </svg>
 <figcaption>名前、引数、戻り値の型の3つで、関数の形が決まります。</figcaption>
 </figure>
 
-- 名前は、呼ぶときに使う名前です。`snake_case`で付けます。
-- 引数は、関数が受け取る値です。`名前: 型`の形で書き、複数あるときは`,`で区切ります。
 - 戻り値の型は、関数が返す値の型です。`->`のあとに書きます。
 
-`function`で関数を書いても、その場では何も動きません。関数は「こういう処理がある」と教えておくだけで、呼ばれたときに初めて動きます。`class`も同じです。`var a: int = 1`のように値を入れる文には`=`がありますが、`function`と`class`には`=`がありません。`=`がなければ、その場では動かない宣言だと見分けられます。
-
-関数に値を返させるには、`return`を使います。`return 式`と書くと、関数はそこで終わり、式の値が呼び出し元に返ります。`return`はジャンプ文です。
+関数に値を返させるには、`return`を使います。`return 式`と書くと、関数はそこで終わり、式の値が呼び出し元に返ります。
 
 ```kururi
 function double(n: int) -> int {
@@ -110,7 +160,7 @@ function main() {
 
 `->`を書かない関数は、`-> null`と書いたのと同じです。返す値がないときは、`null`（値がないこと）が返ります。呼び出しを評価すると`null`になります。`greet`がこちらです。
 
-## 広げてみる
+## 名前の付け方と、関数から関数を呼ぶ
 
 `boolean`を返す関数には、`is_`か`has_`で始まる名前を付けます。
 
@@ -132,7 +182,7 @@ function main() {
 <p class="k">false</p>
 </div>
 
-## わざと間違える
+## 引数の数を間違えてみよう
 
 引数の数をわざと間違えて、呼んでみます。
 

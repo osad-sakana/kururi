@@ -22,7 +22,7 @@ words:
 
 </div>
 
-## なぜ必要か
+## 同じ種類の値を、まとめて入れたい
 
 クラス5人の点数を記録したいとします。変数を人数ぶん作るしかないのでしょうか。
 
@@ -37,77 +37,159 @@ function main() {
 }
 ```
 
+名前の意味は、次のとおりです。
+
+| 名前 | 意味 |
+|---|---|
+| `score1〜score5` | 1人目から5人目の点数（`score`は点数） |
+
 100人なら変数が100個。人数が変わるたびに、プログラムを書き直すことになります。
 
 同じ種類の値なら、1つの入れ物に並べて入れたいところです。
 
-## やってみる
+## 点数を配列に入れてみよう
+
+5人ぶんの変数の代わりに、1つの入れ物に、点数を並べて入れてみます。
 
 ```kururi
 function main() {
     var scores: int[] = [80, 65, 90]
     print(scores)
-    print(scores[0])
-    print(scores.length)
-    scores.push(75)
-    print(scores)
 }
 ```
 
-<div class="chat" role="img" aria-label="くるりんが、[80, 65, 90]、80、3、[80, 65, 90, 75]、の順に話している">
+<div class="chat" role="img" aria-label="くるりんが、[80, 65, 90]、と話している">
 <p class="k">[80, 65, 90]</p>
-<p class="k">80</p>
-<p class="k">3</p>
-<p class="k">[80, 65, 90, 75]</p>
 </div>
 
-## しくみ
+名前の意味は、次のとおりです。
 
-`int[]`は、`int`の<strong>配列</strong>を表す型です。`[80, 65, 90]`のように、`[ ]`の中に値を`,`で区切って並べます。並んだ1つ1つが<strong>要素</strong>です。
+| 名前 | 意味 |
+|---|---|
+| `scores` | 点数（複数）。名前の終わりの`s`は、複数を表します |
+
+`int[]`は、`int`の<strong>配列</strong>を表す型です。`[80, 65, 90]`のように、`[ ]`の中に値を`,`で区切って並べます。並んだ1つ1つの値を、<strong>要素</strong>と呼びます。
+
+入れられる要素は、同じ型だけです。`int[]`なら、`int`の値しか入りません。
+
+## 位置を指定して、取り出してみよう
+
+配列の要素は、<strong>位置</strong>で取り出します。添字とも呼びます。位置は、先頭が0で、1、2と続きます。
 
 <div class="cells" role="img" aria-label="80、65、90の3つの要素が、位置0、1、2に並んでいる">
 <span data-i="0">80</span><span data-i="1">65</span><span data-i="2">90</span>
 </div>
 
-要素は、<strong>位置</strong>で取り出します。添字とも呼びます。`scores[0]`は先頭の要素で、位置は0から数えます。
+配列の名前のあとに、`[ ]`で位置を書きます。
 
-| 書き方 | 意味 | 値 |
-|---|---|---|
-| `scores[0]` | 0番目の要素 | `80` |
-| `scores[2]` | 2番目の要素 | `90` |
-| `scores.length` | 要素の数 | `3` |
-| `scores.push(75)` | 末尾に要素を足す | 値は返さない |
+```kururi
+function main() {
+    var scores: int[] = [80, 65, 90]
+    print(scores[0])
+    print(scores[2])
+}
+```
 
-入れられる要素は、同じ型だけです。`int[]`なら、`int`の値しか入りません。
-
-## 広げてみる
-
-足した要素は、末尾に付きます。
-
-<div class="cells" role="img" aria-label="80、65、90の後ろに、75が足された">
-<span data-i="0">80</span><span data-i="1">65</span><span data-i="2">90</span><span data-i="3" class="new">75</span>
+<div class="chat" role="img" aria-label="くるりんが、80、90、の順に話している">
+<p class="k">80</p>
+<p class="k">90</p>
 </div>
 
-位置を指定すれば、要素を書き換えられます。`remove_at(位置)`なら、その要素を取り除けます。
+`scores[0]`は先頭の要素で、`scores[2]`は3つ目の要素です。「1つ目」ではなく「0番目」と数えるので、気をつけてください。
+
+## 要素の数を調べてみよう
+
+配列の名前のあとに、`.length`と書くと、要素の数が分かります。`length`は、長さという意味です。
+
+```kururi
+function main() {
+    var scores: int[] = [80, 65, 90]
+    print(scores.length)
+}
+```
+
+<div class="chat" role="img" aria-label="くるりんが、3、と話している">
+<p class="k">3</p>
+</div>
+
+要素が3つなので、`3`です。最後の要素の位置は`2`なので、要素の数より1つ小さくなります。
+
+## 要素を書き換えてみよう
+
+位置を指定して、`=`で値を入れると、その要素を書き換えられます。
 
 ```kururi
 function main() {
     var scores: int[] = [80, 65, 90]
     scores[1] = 70
+    print(scores)
+}
+```
+
+<div class="chat" role="img" aria-label="くるりんが、[80, 70, 90]、と話している">
+<p class="k">[80, 70, 90]</p>
+</div>
+
+位置`1`の`65`が、`70`になりました。
+
+## 要素を足してみよう
+
+`push`を使うと、配列の末尾に、要素を足せます。
+
+```kururi
+function main() {
+    var scores: int[] = [80, 65, 90]
+    scores.push(75)
+    print(scores)
+}
+```
+
+<div class="chat" role="img" aria-label="くるりんが、[80, 65, 90, 75]、と話している">
+<p class="k">[80, 65, 90, 75]</p>
+</div>
+
+<div class="cells" role="img" aria-label="80、65、90の後ろに、75が足された">
+<span data-i="0">80</span><span data-i="1">65</span><span data-i="2">90</span><span data-i="3" class="new">75</span>
+</div>
+
+`push`は、押し込むという意味です。`scores.push(75)`は、値を返しません。
+
+## 要素を取り除いてみよう
+
+`remove_at(位置)`を使うと、その位置の要素を取り除けます。`remove_at`は、位置（at）を指定して、取り除く（remove）という意味です。
+
+```kururi
+function main() {
+    var scores: int[] = [80, 65, 90]
     scores.remove_at(0)
     print(scores)
+}
+```
+
+<div class="chat" role="img" aria-label="くるりんが、[65, 90]、と話している">
+<p class="k">[65, 90]</p>
+</div>
+
+先頭の`80`がなくなって、残りの要素が前に詰まります。
+
+## 最後の要素を取り出そう
+
+最後の要素を取り出したいときは、`length`を使います。位置は0から数えるので、最後の位置は、要素の数より1つ小さくなります。
+
+```kururi
+function main() {
+    var scores: int[] = [80, 65, 90]
     print(scores[scores.length - 1])
 }
 ```
 
-最後の要素は、`scores[scores.length - 1]`で取り出せます。位置は`0`から数えるので、長さより1つ小さい位置が最後になります。
-
-<div class="chat" role="img" aria-label="くるりんが、[70, 90]、90、の順に話している">
-<p class="k">[70, 90]</p>
+<div class="chat" role="img" aria-label="くるりんが、90、と話している">
 <p class="k">90</p>
 </div>
 
-## わざと間違える
+`scores.length - 1`は、`3 - 1`で`2`です。`scores[2]`が、最後の要素です。
+
+## マイナスの位置を指定してみよう
 
 位置にマイナスの数を書いてみます。
 
@@ -148,6 +230,12 @@ function main() {
     print(foods[foods.length - 1])
 }
 ```
+
+名前の意味は、次のとおりです。
+
+| 名前 | 意味 |
+|---|---|
+| `foods` | 食べ物（複数） |
 
 くるりんは、すし、4、ピザの順に話します。
 

@@ -22,7 +22,7 @@ words:
 
 </div>
 
-## なぜ必要か
+## 同じ値を何度も書くと、直すのが大変
 
 名前を何度も使うプログラムを考えてみます。
 
@@ -36,7 +36,38 @@ function main() {
 
 名前を「たろう」に変えたいなら、3か所を全部直さなければなりません。1か所、直し忘れるかもしれません。
 
-## やってみる
+そこで使うのが<strong>変数</strong>です。変数を使うと、値に名前を付けて保存しておけます。保存した値は、名前を書くだけで何度でも使えます。変えたいときも、保存した1か所を直すだけで済みます。
+
+## 変数の作り方
+
+変数は、次の形で作ります。
+
+<svg viewBox="0 0 580 110" role="img" aria-label="var 変数名: 型名 = 値 という変数の作り方の図">
+<g style="stroke-width: 1.5">
+<rect x="1" y="26" width="90" height="40" rx="10" style="fill: var(--color-panel); stroke: var(--color-accent)" />
+<rect x="111" y="26" width="140" height="40" rx="10" style="fill: var(--color-panel); stroke: var(--color-accent)" />
+<rect x="291" y="26" width="140" height="40" rx="10" style="fill: var(--color-panel); stroke: var(--color-spark)" />
+<rect x="471" y="26" width="108" height="40" rx="10" style="fill: var(--color-panel); stroke: var(--color-accent)" />
+</g>
+<g style="font: 700 16px var(--font-mono); fill: var(--color-text); text-anchor: middle">
+<text x="46" y="52">var</text>
+<text x="181" y="52">変数名</text>
+<text x="361" y="52">型名</text>
+<text x="525" y="52">値</text>
+<text x="271" y="52" style="fill: var(--color-muted)">:</text>
+<text x="451" y="52" style="fill: var(--color-muted)">=</text>
+</g>
+<g style="font: 13px var(--font-sans); fill: var(--color-muted); text-anchor: middle">
+<text x="46" y="90">変数を作る合図</text>
+<text x="181" y="90">好きな名前</text>
+<text x="361" y="90">int など</text>
+<text x="525" y="90">入れる値</text>
+</g>
+</svg>
+
+`var`のあとに名前、`:`のあとに型、`=`のあとに値を書きます。型は必ず書きます。この1行が<strong>宣言代入文</strong>です。
+
+## 名前を変数に入れてみよう
 
 ```kururi
 function main() {
@@ -47,6 +78,12 @@ function main() {
 }
 ```
 
+名前の意味は、次のとおりです。
+
+| 名前 | 意味 |
+|---|---|
+| `name` | 名前 |
+
 `"さくら"`を`"たろう"`に変えてみてください。直すのは1か所だけです。
 
 <div class="chat" role="img" aria-label="くるりんが、こんにちは、さくらさん、さくらさん、今日もがんばろう、さくらさん、またね、と話している">
@@ -55,15 +92,13 @@ function main() {
 <p class="k">さくらさん、またね</p>
 </div>
 
-## しくみ
+## 変数の中身を変える（代入）
 
-`var name: string = "さくら"`は、`name`という名前の入れ物を作って、`"さくら"`を入れる、という意味です。この入れ物を<strong>変数</strong>と呼びます。
+`var name: string = "さくら"`は、`name`という名前の入れ物を作って、`"さくら"`を入れる、という意味です。
 
 <div class="vars">
 <div class="var"><b>name</b><span>"さくら"</span><i>string の変数</i></div>
 </div>
-
-書き方は`var 名前: 型 = 値`で、型は必ず書きます。この1行が<strong>宣言代入文</strong>です。
 
 変数の中身は、あとから<strong>代入</strong>で変えられます。`=`は、等しいという意味ではなく、右の値を左に入れるという意味です。Kururiでは、`=`は値を入れるときだけに使います。`function`や`class`で名前を付けるときには、`=`は使いません。
 
@@ -75,6 +110,12 @@ function main() {
     print(count)
 }
 ```
+
+名前の意味は、次のとおりです。
+
+| 名前 | 意味 |
+|---|---|
+| `count` | 数、数えた数 |
 
 `count = count + 1`は、右側を先に評価してから、結果を左の変数に入れます。
 
@@ -88,7 +129,7 @@ function main() {
 <div class="var"><b>count</b><span>1</span><i>代入のあと</i></div>
 </div>
 
-## 広げてみる
+## 代入を短く書こう
 
 `count = count + 1`は、`count += 1`と短く書けます。`-=`と`*=`も同じ仕組みです。
 
@@ -101,18 +142,40 @@ function main() {
 }
 ```
 
-くるりんは、30と話します。`(10 + 5) * 2`の答えです。
+名前の意味は、次のとおりです。
 
-あとから変えない値には、`var`ではなく`const`を使います。
+| 名前 | 意味 |
+|---|---|
+| `score` | 点数 |
+
+くるりんは、30と話します。10に5を足して、2をかけた数です。
+
+## 変えない値は、定数にしよう
+
+変数の中身は、あとから変えられます。でも、1時間は60分のように、プログラムの途中で変わってはいけない値もあります。こういう値は、<strong>定数</strong>にします。
+
+定数は、`var`の代わりに`const`を使って作ります。書き方は、`var`と同じです。
 
 ```kururi
 function main() {
-    const GREETING: string = "こんにちは"
-    print(GREETING)
+    const MINUTES_PER_HOUR: int = 60
+    var hours: int = 3
+    print(hours * MINUTES_PER_HOUR)
 }
 ```
 
-## わざと間違える
+名前の意味は、次のとおりです。
+
+| 名前 | 意味 |
+|---|---|
+| `MINUTES_PER_HOUR` | 1時間あたりの分（`minutes`は分、`per`は「ごとの」、`hour`は時間） |
+| `hours` | 時間（`hour`の複数形） |
+
+くるりんは、180と話します。定数も、名前を書くだけで何度でも使えます。変数との違いは、あとから中身を変えられないことです。うっかり書き換えて、計算が狂うのを防げます。
+
+定数の名前は、大文字と`_`だけで書きます。小文字の名前は、変数だけに使うので、見分けやすくなります。名前の決まりは、2-4で詳しく見ます。
+
+## 定数を書き換えてみよう
 
 `const`の中身を書き換えてみます。
 
@@ -162,6 +225,12 @@ function main() {
     print("${name}さんは、${age}歳です")
 }
 ```
+
+名前の意味は、次のとおりです。
+
+| 名前 | 意味 |
+|---|---|
+| `age` | 年齢 |
 
 2つ目です。
 

@@ -21,13 +21,45 @@ words:
 
 </div>
 
-## なぜ必要か
+## 場合によって、やることを変えたい
 
 点数に応じて、くるりんの言うことを変えたいとします。90点以上なら「すごい！」、60点以上なら「よくできました」、それ以外は「もう少し」です。
 
 やることを条件で選ぶ仕組みがないと、どの点数にも同じことしか言えません。
 
-## やってみる
+## if の書き方
+
+場合によってやることを変えるには、<strong>if</strong>を使います。次の形で書きます。
+
+<svg viewBox="0 0 580 194" role="img" aria-label="if 条件 { 処理 } という if の書き方の図">
+<g style="stroke-width: 1.5">
+<rect x="1" y="26" width="50" height="40" rx="10" style="fill: var(--color-panel); stroke: var(--color-accent)" />
+<rect x="65" y="26" width="110" height="40" rx="10" style="fill: var(--color-panel); stroke: var(--color-spark)" />
+<rect x="189" y="26" width="44" height="40" rx="10" style="fill: var(--color-panel); stroke: var(--color-accent)" />
+<rect x="41" y="82" width="260" height="40" rx="10" style="fill: none; stroke: var(--color-muted)" stroke-dasharray="5 4" />
+<rect x="1" y="138" width="44" height="40" rx="10" style="fill: var(--color-panel); stroke: var(--color-accent)" />
+</g>
+<g style="font: 700 16px var(--font-mono); fill: var(--color-text); text-anchor: middle">
+<text x="26" y="52">if</text>
+<text x="120" y="52">条件</text>
+<text x="211" y="52">{</text>
+<text x="171" y="108" style="font-family: var(--font-sans); font-weight: 500; fill: var(--color-muted)">ここに処理</text>
+<text x="23" y="164">&#125;</text>
+</g>
+<g style="font: 13px var(--font-sans); fill: var(--color-muted); text-anchor: middle">
+<text x="26" y="16">合図</text>
+<text x="120" y="16">true か false</text>
+<text x="211" y="16">ここから</text>
+</g>
+<g style="font: 13px var(--font-sans); fill: var(--color-muted)">
+<text x="317" y="107">条件が true のときだけ実行</text>
+<text x="61" y="163">ここまで</text>
+</g>
+</svg>
+
+`if`のあとに条件を書いて、`{ }`の中に、条件が`true`のときだけ行う処理を書きます。条件は、`score >= 90`のように、`true`か`false`になる式です。
+
+## 点数に応じて、話を変えよう
 
 ```kururi
 function main() {
@@ -49,7 +81,7 @@ function main() {
 
 `score`の数を変えて、くるりんの言葉が変わるか試してみてください。
 
-## しくみ
+## if と else if と else
 
 `if 条件 { ... }`は、条件が`true`のときだけ`{ }`の中を実行します。条件を`( )`で囲む必要はありません。
 
@@ -88,7 +120,7 @@ function main() {
 
 `if`もブロック文です。`{ }`の中には、ほかの文や、もう1つの`if`を入れられます。
 
-## 広げてみる
+## else を省いたり、条件を組み合わせたりしよう
 
 `else`のない`if`は、条件が成り立たなければ何もしません。
 
@@ -121,7 +153,7 @@ function main() {
 }
 ```
 
-## わざと間違える
+## 条件に数を書いてみよう
 
 条件に、`boolean`ではなく数を書いてみます。
 
@@ -162,6 +194,13 @@ function main() {
 1. 年齢が`20`以上なら「大人」、そうでなければ「子ども」と話させてください。
 2. 数が偶数か奇数かを判定してください。`%`で2で割った余りを使います。
 3. 点数が`0`未満か`100`より大きいときは、「おかしな点数」と話させてください。
+4. FizzBuzz（フィズバズ）を作ってください。ルールは、下のくるりんが説明します。1から15まで、1つずつ話させます。`for i 15 times`の`i`は0から始まるので、`i + 1`を使います。
+
+<div class="say">
+
+FizzBuzzは、数を順番に言っていくゲームだよ。ふつうは数をそのまま言うけれど、3の倍数のときは、数の代わりに「Fizz」と言うんだ。5の倍数なら「Buzz」。3と5の両方の倍数なら「FizzBuzz」だよ。例えば、3は「Fizz」、10は「Buzz」、15は「FizzBuzz」、7は、そのまま「7」だね。ぼくに、1から15まで言わせてみて！
+
+</div>
 
 <details>
 <summary>答えの例</summary>
@@ -202,6 +241,27 @@ function main() {
     }
 }
 ```
+
+4つ目です。3の倍数かどうかは、`%`で3で割った余りが`0`かどうかで調べます。3と5の両方の倍数（15の倍数）は、先に調べます。後ろに回すと、先に`Fizz`か`Buzz`の条件が成り立ってしまうからです。
+
+```kururi
+function main() {
+    for i 15 times {
+        var n: int = i + 1
+        if n % 15 == 0 {
+            print("FizzBuzz")
+        } else if n % 3 == 0 {
+            print("Fizz")
+        } else if n % 5 == 0 {
+            print("Buzz")
+        } else {
+            print(n)
+        }
+    }
+}
+```
+
+1、2、Fizz、4、Buzz、Fizz、7、8、Fizz、Buzz、11、Fizz、13、14、FizzBuzzの順に話します。
 
 </details>
 

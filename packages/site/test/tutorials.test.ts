@@ -21,11 +21,8 @@ function complete(source: string): string {
   return /^\s*function main\b/m.test(source) ? source : `function main() {\n${source}\n}\n`
 }
 
-/** 章の本文の見出し。最初の見出しは、章の内容に合わせて自由に付ける。2 つ目からは、この順番で書く */
-const SECTIONS = ["やってみる", "しくみ", "広げてみる", "わざと間違える", "まとめ", "練習", "つぎへ"]
-
-/** 章の内容に合わせて、見出しを自由に付け直した章 */
-const FREE_HEADINGS: ReadonlySet<string> = new Set(["1-1-first-program.md", "1-2-statements.md", "1-3-expressions.md", "1-4-function-calls.md"])
+/** 章の本文は、内容に合う見出しを付ける。ただし、最後は「まとめ」「練習」「つぎへ」で終わる */
+const ENDING = ["まとめ", "練習", "つぎへ"]
 
 describe("チュートリアルの章（N-M）", () => {
   it("全部で 6 部・20 章ある（1: 4 章、2: 4 章、3: 3 章、4: 3 章、5: 2 章、6: 4 章）", () => {
@@ -36,12 +33,10 @@ describe("チュートリアルの章（N-M）", () => {
   for (const chapter of chapters) {
     const markdown = readFileSync(new URL(chapter, dir), "utf8")
 
-    it(`${chapter}: 決まった見出しが、この順番で並んでいる`, () => {
+    it(`${chapter}: 最後の見出しが、まとめ・練習・つぎへの順で並んでいる`, () => {
       const headings = [...markdown.matchAll(/^## (.+)$/gm)].map((match) => match[1])
-      // 最初の見出しは自由。「まとめ」「練習」「つぎへ」で終わる。FREE_HEADINGS の章は、間の見出しも自由に付けられる
-      expect(headings.slice(-3)).toEqual(SECTIONS.slice(-3))
-      if (FREE_HEADINGS.has(chapter)) expect(headings.length).toBeGreaterThan(SECTIONS.length - 4)
-      else expect(headings.slice(1)).toEqual(SECTIONS)
+      expect(headings.slice(-3)).toEqual(ENDING)
+      expect(headings.length).toBeGreaterThan(ENDING.length)
     })
 
     it(`${chapter}: コードブロックが、種類のとおりに動く`, () => {

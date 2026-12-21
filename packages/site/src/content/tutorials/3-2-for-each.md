@@ -17,11 +17,11 @@ words:
 
 <div class="say">
 
-配列の中身を、順番にぜんぶ読み上げるよ。何人いても大丈夫！
+配列の中身を、順番に全部読み上げるよ。何人いても大丈夫！
 
 </div>
 
-## なぜ必要か
+## 配列の全部の要素に、同じ処理をしたい
 
 3人の名前が入った配列に、あいさつをさせたいとします。位置を1つずつ書くと、こうなります。
 
@@ -38,7 +38,47 @@ function main() {
 
 同じ処理を配列の全部の要素に行うには、どう書けばよいのでしょう。
 
-## やってみる
+## for の書き方
+
+同じ処理を、配列の要素ぶんだけ繰り返すには、<strong>for</strong>を使います。次の形で書きます。
+
+<svg viewBox="0 0 580 194" role="img" aria-label="for 変数名 in 配列 { 繰り返す処理 } という for の書き方の図">
+<g style="stroke-width: 1.5">
+<rect x="1" y="26" width="60" height="40" rx="10" style="fill: var(--color-panel); stroke: var(--color-accent)" />
+<rect x="75" y="26" width="120" height="40" rx="10" style="fill: var(--color-panel); stroke: var(--color-spark)" />
+<rect x="209" y="26" width="54" height="40" rx="10" style="fill: var(--color-panel); stroke: var(--color-accent)" />
+<rect x="277" y="26" width="110" height="40" rx="10" style="fill: var(--color-panel); stroke: var(--color-success)" />
+<rect x="401" y="26" width="44" height="40" rx="10" style="fill: var(--color-panel); stroke: var(--color-accent)" />
+<rect x="41" y="82" width="260" height="40" rx="10" style="fill: none; stroke: var(--color-muted)" stroke-dasharray="5 4" />
+<rect x="1" y="138" width="44" height="40" rx="10" style="fill: var(--color-panel); stroke: var(--color-accent)" />
+</g>
+<g style="font: 700 16px var(--font-mono); fill: var(--color-text); text-anchor: middle">
+<text x="31" y="52">for</text>
+<text x="135" y="52">変数名</text>
+<text x="236" y="52">in</text>
+<text x="332" y="52">配列</text>
+<text x="423" y="52">{</text>
+<text x="171" y="108" style="font-family: var(--font-sans); font-weight: 500; fill: var(--color-muted)">ここに処理</text>
+<text x="23" y="164">&#125;</text>
+</g>
+<g style="font: 13px var(--font-sans); fill: var(--color-muted); text-anchor: middle">
+<text x="31" y="16">合図</text>
+<text x="135" y="16">ループ変数</text>
+<text x="236" y="16">〜の中の</text>
+<text x="332" y="16">取り出す配列</text>
+<text x="423" y="16">ここから</text>
+</g>
+<g style="font: 13px var(--font-sans); fill: var(--color-muted)">
+<text x="317" y="107">1周ごとに実行</text>
+<text x="61" y="163">ここまで</text>
+</g>
+</svg>
+
+`for`のあとに変数名、`in`のあとに配列を書いて、繰り返したい処理を`{ }`で囲みます。
+
+変数名には、配列から取り出した要素が、1つずつ入ります。この変数を<strong>ループ変数</strong>と呼びます。名前は、好きに付けられます。配列は複数形（`names`）で書いて、ループ変数は単数形（`name`）で書くと、分かりやすくなります。
+
+## 全員にあいさつさせよう
 
 ```kururi
 function main() {
@@ -57,9 +97,9 @@ function main() {
 
 名前が増えても、`for`の部分は書き換えなくて済みます。
 
-## しくみ
+## for は、要素を1つずつ取り出す
 
-`for name in names { ... }`は、`names`の要素を先頭から1つずつ取り出して、`{ }`の中を実行します。取り出した要素が入る`name`が、<strong>ループ変数</strong>です。
+`for name in names { ... }`は、`names`の要素を先頭から1つずつ取り出して、`{ }`の中を実行します。取り出した要素が入る`name`が、ループ変数です。
 
 <div class="eval" aria-label="1周目は name が さくら、2周目は たろう、3周目は はなこ">
 <span>name = "さくら"</span><i>→</i><span>name = "たろう"</span><i>→</i><span>name = "はなこ"</span>
@@ -68,7 +108,7 @@ function main() {
 
 `for`は<strong>ブロック文</strong>で、`{ }`の中に文を並べられます。その中にブロック文を入れることもできます。
 
-## 広げてみる
+## 合計を作ってみよう
 
 繰り返しの中で変数を書き換えれば、合計を作れます。
 
@@ -94,7 +134,7 @@ function main() {
 <p class="k">合計は、235点</p>
 </div>
 
-## わざと間違える
+## 配列ではないものを for に渡してみよう
 
 配列ではないものを`for`に渡してみます。
 

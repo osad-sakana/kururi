@@ -12,25 +12,56 @@ words:
   - "while"
   - "break"
   - "continue"
-  - "ジャンプ文"
   - "終わらない繰り返し"
 ---
 
 <div class="say">
 
-条件が成り立つあいだ、ずっと。これがぼくのいちばん得意な繰り返しだよ。終わらせ方も、いっしょに考えようね！
+条件が成り立つあいだ、ずっと。これがぼくのいちばん得意な繰り返しだよ。終わらせ方も、一緒に考えようね！
 
 </div>
 
-## なぜ必要か
+## 回数が分からないときも、繰り返したい
 
 3、2、1、発射！とカウントダウンさせたいとします。`for i 3 times`でもできそうです。では、数える回数が前もって分からないときは。
 
-たとえば、正しい合言葉が入力されるまで聞き続ける場合です。何回で終わるかは、答えが出るまで分かりません。
+例えば、正しい合言葉が入力されるまで聞き続ける場合です。何回で終わるかは、答えが出るまで分かりません。
 
 こういうときは、条件が成り立つあいだ繰り返す仕組みが要ります。
 
-## やってみる
+## while の書き方
+
+条件が成り立つあいだ繰り返すには、<strong>while</strong>を使います。次の形で書きます。
+
+<svg viewBox="0 0 580 194" role="img" aria-label="while 条件 { 処理 } という while の書き方の図">
+<g style="stroke-width: 1.5">
+<rect x="1" y="26" width="90" height="40" rx="10" style="fill: var(--color-panel); stroke: var(--color-accent)" />
+<rect x="105" y="26" width="110" height="40" rx="10" style="fill: var(--color-panel); stroke: var(--color-spark)" />
+<rect x="229" y="26" width="44" height="40" rx="10" style="fill: var(--color-panel); stroke: var(--color-accent)" />
+<rect x="41" y="82" width="260" height="40" rx="10" style="fill: none; stroke: var(--color-muted)" stroke-dasharray="5 4" />
+<rect x="1" y="138" width="44" height="40" rx="10" style="fill: var(--color-panel); stroke: var(--color-accent)" />
+</g>
+<g style="font: 700 16px var(--font-mono); fill: var(--color-text); text-anchor: middle">
+<text x="46" y="52">while</text>
+<text x="160" y="52">条件</text>
+<text x="251" y="52">{</text>
+<text x="171" y="108" style="font-family: var(--font-sans); font-weight: 500; fill: var(--color-muted)">ここに処理</text>
+<text x="23" y="164">&#125;</text>
+</g>
+<g style="font: 13px var(--font-sans); fill: var(--color-muted); text-anchor: middle">
+<text x="46" y="16">繰り返す合図</text>
+<text x="160" y="16">true か false</text>
+<text x="251" y="16">ここから</text>
+</g>
+<g style="font: 13px var(--font-sans); fill: var(--color-muted)">
+<text x="317" y="107">true のあいだ、繰り返し実行</text>
+<text x="61" y="163">ここまで</text>
+</g>
+</svg>
+
+`while`のあとに条件を書いて、`{ }`の中に、繰り返したい処理を書きます。条件は、`count > 0`のように、`true`か`false`になる式です。
+
+## カウントダウンしてみよう
 
 ```kururi
 function main() {
@@ -50,7 +81,7 @@ function main() {
 <p class="k">発射！</p>
 </div>
 
-## しくみ
+## while は、条件が true のあいだ繰り返す
 
 `while 条件 { ... }`は、条件が`true`のあいだ、`{ }`の中を繰り返します。条件は1周ごとに調べ直します。
 
@@ -70,7 +101,7 @@ function main() {
 
 条件がいつか`false`になるようにしておかなければなりません。この例では、`count -= 1`で`count`が少しずつ減り、いずれ`0`になります。
 
-## 広げてみる
+## 繰り返しから抜けたり、飛ばしたりしよう
 
 繰り返しの途中で抜けたいときは、`break`を使います。`break`は、その場で繰り返し全体を終えます。
 
@@ -82,16 +113,16 @@ function main() {
         if word == "くるくる" {
             break
         }
-        print("ちがうよ")
+        print("違うよ")
     }
     print("あたり！")
 }
 ```
 
-<div class="chat" role="img" aria-label="くるりんが合言葉を聞き、ちがうと答えると、ちがうよ、と返し、くるくると答えると、あたり、と返す">
+<div class="chat" role="img" aria-label="くるりんが合言葉を聞き、違うと答えると、違うよ、と返し、くるくると答えると、あたり、と返す">
 <p class="k">合言葉は？</p>
 <p class="y">わからない</p>
-<p class="k">ちがうよ</p>
+<p class="k">違うよ</p>
 <p class="k">合言葉は？</p>
 <p class="y">くるくる</p>
 <p class="k">あたり！</p>
@@ -99,7 +130,7 @@ function main() {
 
 `while true`は、条件がいつも`true`なので、自分では終わりません。`break`で抜け道を作ります。
 
-`continue`は、今回の1周だけを終えて次の周に進みます。`break`と`continue`は、<strong>ジャンプ文</strong>です。
+`continue`は、今回の1周だけを終えて次の周に進みます。
 
 ```kururi
 function main() {
@@ -116,7 +147,7 @@ function main() {
 
 くるりんは、1、2、4、5と話します。3は飛ばされます。
 
-## わざと間違える
+## 減らす行を書き忘れてみよう
 
 `count`を減らす行を、書き忘れてみます。
 
@@ -141,7 +172,7 @@ function main() {
 
 - `while 条件 { ... }`は、条件が`true`のあいだ繰り返します。
 - 繰り返しの中で、条件をいつか`false`にしてください。忘れると<strong>終わらない繰り返し</strong>になります。
-- `break`は繰り返しを抜け、`continue`は今回の周だけを終えます。どちらもジャンプ文です。
+- `break`は繰り返しを抜け、`continue`は今回の周だけを終えます。
 
 ## 練習
 
