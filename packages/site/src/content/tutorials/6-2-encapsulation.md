@@ -133,6 +133,11 @@ function main() {
 
 `add(-3)`はマイナスなので、無視されました。`count`がおかしな値にならないよう、クラス自身が守っています。
 
+<div class="fresh-start">
+<p>ここから、新しいプログラムです。</p>
+<button type="button" data-fresh-start>横のプレイグラウンドを、空の main にする</button>
+</div>
+
 ## private を外から書き換えてみよう
 
 `private`のフィールドを、外から書き換えてみます。
@@ -161,6 +166,11 @@ function main() {
 - `public`は外からも使え、`private`はクラスの中だけで使えます。フィールドとメソッドには、どちらかを必ず書きます。書き忘れるとエラーになるので、1つずつ「外から使ってよいか」を決めます。
 - 大事なデータは`private`にして、入口を`public`のメソッドで用意します。
 - この守り方がカプセル化です。
+
+<div class="fresh-start">
+<p>ここから、新しいプログラムです。</p>
+<button type="button" data-fresh-start>横のプレイグラウンドを、空の main にする</button>
+</div>
 
 ## 練習
 

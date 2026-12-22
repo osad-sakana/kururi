@@ -99,6 +99,11 @@ function main() {
 <figcaption>くるりんが「こんにちは」と話すのが、<code>print</code>の仕事です。呼び出したあとは、何も返らないので<code>null</code>になります。</figcaption>
 </figure>
 
+<div class="fresh-start">
+<p>ここから、新しいプログラムです。</p>
+<button type="button" data-fresh-start>横のプレイグラウンドを、空の main にする</button>
+</div>
+
 ## print の結果を、print に渡してみよう
 
 `print`の結果を、そのまま`print`に渡してみます。
@@ -128,6 +133,11 @@ function main() {
 - 関数の呼び出しも式です。評価すると戻り値になります。
 - `input()`は、入力された文字列を返します。
 - `print`のように値を返さない関数の呼び出しは、`null`になります。
+
+<div class="fresh-start">
+<p>ここから、新しいプログラムです。</p>
+<button type="button" data-fresh-start>横のプレイグラウンドを、空の main にする</button>
+</div>
 
 ## 練習
 

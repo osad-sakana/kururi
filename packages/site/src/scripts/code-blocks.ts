@@ -6,6 +6,7 @@
  */
 import { loadChipsOn, loadThemePreference, saveChipsOn, saveThemePreference, type ThemePreference } from "../playground/preferences"
 import { syntaxChips } from "../playground/syntax-chips"
+import { lineDiff } from "../data/line-diff"
 import { showDiagnostics } from "./error-card"
 import { wrapRange } from "./wrap-range"
 
@@ -33,7 +34,59 @@ function addChips(pre: HTMLPreElement): void {
   }
 }
 
+/** 変える前のコード（ブロックごとの、行の文字と、色付きの行の写し）。飾りを付ける前に取っておく */
+interface Original {
+  readonly texts: readonly string[]
+  readonly lines: readonly HTMLElement[]
+}
+const originals = new Map<HTMLPreElement, Original>()
+let previousKururi: HTMLPreElement | undefined
+
+function remember(pre: HTMLPreElement): Original {
+  const lines = [...pre.querySelectorAll<HTMLElement>("code > .line")]
+  const original = { texts: lines.map((line) => line.textContent ?? ""), lines: lines.map((line) => line.cloneNode(true) as HTMLElement) }
+  originals.set(pre, original)
+  return original
+}
+
+/** ```kururi-diff：直前の kururi のコードと比べて、足した行と消えた行を示す */
+function showDiff(pre: HTMLPreElement, before: Original | undefined): void {
+  const now = originals.get(pre)
+  if (before === undefined || now === undefined) return
+  const lines = [...pre.querySelectorAll<HTMLElement>("code > .line")]
+  for (const entry of lineDiff(before.texts, now.texts)) {
+    if (entry.kind === "add") lines[entry.index]?.classList.add("diff-add")
+  }
+  // 消えた行は、その位置に差し込む（コピーには含めない）
+  let anchor: HTMLElement | undefined
+  for (const entry of lineDiff(before.texts, now.texts)) {
+    if (entry.kind === "del") {
+      const removed = before.lines[entry.index]?.cloneNode(true) as HTMLElement | undefined
+      if (removed === undefined) continue
+      removed.classList.add("diff-del")
+      // 取り消し線が、行頭の空白（インデント）にかからないようにする
+      const first = document.createTreeWalker(removed, NodeFilter.SHOW_TEXT).nextNode()
+      const indent = first?.textContent?.match(/^\s+/)?.[0]
+      if (first instanceof Text && indent !== undefined) {
+        const mark = document.createElement("span")
+        mark.className = "diff-indent"
+        mark.textContent = indent
+        first.textContent = first.textContent?.slice(indent.length) ?? ""
+        first.parentNode?.insertBefore(mark, first)
+      }
+      removed.setAttribute("aria-label", "消した行")
+      if (anchor === undefined) lines[0]?.before(removed)
+      else anchor.after(removed)
+      anchor = removed
+    } else {
+      anchor = lines[entry.index]
+    }
+  }
+}
+
 function wrap(pre: HTMLPreElement): void {
+  remember(pre)
+  const before = previousKururi !== undefined ? originals.get(previousKururi) : undefined
   const isKururi = pre.dataset.language?.startsWith("kururi") === true
   const box = document.createElement("div")
   box.className = isKururi ? "codeblock codeblock-kururi" : "codeblock"
@@ -72,6 +125,8 @@ function wrap(pre: HTMLPreElement): void {
   pre.replaceWith(box)
   box.append(bar, pre)
   if (isKururi) addChips(pre)
+  if (pre.dataset.language === "kururi-diff") showDiff(pre, before)
+  if (isKururi) previousKururi = pre
   const expected = pre.dataset.language === "kururi-error" ? "error" : pre.dataset.language === "kururi-warning" ? "warning" : undefined
   if (expected !== undefined) showDiagnostics(box, pre, expected)
 }

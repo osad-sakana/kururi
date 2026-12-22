@@ -113,6 +113,11 @@ function main() {
 |---|---|
 | `age` | 年齢 |
 
+<div class="fresh-start">
+<p>ここから、新しいプログラムです。</p>
+<button type="button" data-fresh-start>横のプレイグラウンドを、空の main にする</button>
+</div>
+
 ## 文字列を int の変数に入れてみよう
 
 `int`の変数に、文字列を入れてみます。
@@ -137,6 +142,11 @@ function main() {
 - 変数の型と入れる値の型は、そろえます。例外は、`int`を`float`に入れるときだけです。
 - 型が合わないと、実行する前にエラーで教えてくれます。
 - 型を変えたいときは、`to_int`、`to_float`、`to_string`を使います。
+
+<div class="fresh-start">
+<p>ここから、新しいプログラムです。</p>
+<button type="button" data-fresh-start>横のプレイグラウンドを、空の main にする</button>
+</div>
 
 ## 練習
 

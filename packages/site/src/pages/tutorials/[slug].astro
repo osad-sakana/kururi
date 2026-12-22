@@ -22,7 +22,7 @@ const home = base.endsWith("/") ? base : `${base}/`
 <Base title={lesson.data.title} current="tutorials" lightOnly footer={false} description={lesson.data.summary}>
   <!-- 横に開くプレイグラウンドでinput() を使えるよう、必要なヘッダーをサービスワーカーで付ける（MIT） -->
   <script is:inline slot="head" src={`${home}coi-serviceworker.js`}></script>
-  <div class="reader" data-playground={`${home}playground`}>
+  <div class="reader" data-playground={`${home}playground`} data-project={slugOf(lesson.id)}>
     <main class="wrap prose chapter" style={`--kururin: url(${home}kururin.png)`}>
       <p class="crumb">
         <a href={home}>トップ</a> / <a href={`${home}tutorials`}>チュートリアル</a>{` / 第${lesson.data.part}部　${lesson.data.partTitle}`} / {labelOf(lesson.data)}
@@ -61,6 +61,7 @@ const home = base.endsWith("/") ? base : `${base}/`
       <div class="side-resize" role="separator" aria-orientation="vertical" aria-label="幅を変える"></div>
       <div class="side-bar">
         <strong>PLAYGROUND</strong>
+        <button type="button" class="side-reset" title="横のプレイグラウンドを、空の main に戻します">やり直す</button>
         <a href={`${home}playground`} target="_blank" rel="noopener">別のタブで開く</a>
         <button type="button" class="side-close">閉じる</button>
       </div>
@@ -70,6 +71,9 @@ const home = base.endsWith("/") ? base : `${base}/`
   </div>
   <button type="button" class="side-toggle">プレイグラウンドを開く</button>
   <script>
+    import "../../scripts/progress"
+  </script>
+  <script>
     const WIDTH_KEY = "kururi.panelWidth"
     const reader = document.querySelector<HTMLElement>(".reader")
     const iframe = document.querySelector<HTMLIFrameElement>(".side iframe")
@@ -77,6 +81,7 @@ const home = base.endsWith("/") ? base : `${base}/`
     const closeButton = document.querySelector<HTMLButtonElement>(".side-close")
     const resize = document.querySelector<HTMLElement>(".side-resize")
     const target = reader?.dataset.playground ?? "/playground"
+    const project = reader?.dataset.project ?? ""
     iframe?.addEventListener("load", () => iframe.closest(".side")?.classList.add("loaded"))
     const store = {
       get: (key: string) => { try { return localStorage.getItem(key) } catch { return null } },
@@ -94,12 +99,25 @@ const home = base.endsWith("/") ? base : `${base}/`
     const open = () => {
       if (!reader || !iframe) return
       reader.classList.add("open")
-      if (iframe.src === "") iframe.src = `${target}?embed=1`
+      if (iframe.src === "") iframe.src = `${target}?embed=1&project=${encodeURIComponent(project)}`
     }
     const close = () => {
       reader?.classList.remove("open")
     }
     toggle?.addEventListener("click", open)
+
+    /** 横のプレイグラウンドを、空の main に戻す（閉じていれば開く。読み込み中なら、読み込みのあとで） */
+    const freshStart = () => {
+      open()
+      const send = () => iframe?.contentWindow?.postMessage({ type: "kururi:fresh-start" }, location.origin)
+      if (iframe?.closest(".side")?.classList.contains("loaded")) send()
+      else iframe?.addEventListener("load", send, { once: true })
+    }
+    document.querySelector(".side-reset")?.addEventListener("click", freshStart)
+    // 本文の「新しいプログラムです」の印のボタン
+    document.addEventListener("click", (event) => {
+      if (event.target instanceof Element && event.target.closest("[data-fresh-start]")) freshStart()
+    })
     closeButton?.addEventListener("click", close)
 
     // 幅をドラッグで変える

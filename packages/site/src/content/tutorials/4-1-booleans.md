@@ -100,6 +100,11 @@ function main() {
 
 `and`と`or`は、左だけで答えが決まるなら、右を評価しません。
 
+<div class="fresh-start">
+<p>ここから、新しいプログラムです。</p>
+<button type="button" data-fresh-start>横のプレイグラウンドを、空の main にする</button>
+</div>
+
 ## 比較を2つ続けて書いてみよう
 
 `10 < age < 20`のように、比較を2つ続けて書いてみます。
@@ -122,6 +127,11 @@ function main() {
 - 比べる式の値は`true`か`false`で、この型が`boolean`です。
 - 等しいかどうかは`==`で比べます。`=`は代入です。
 - 条件は、`and`、`or`、`not`で組み合わせます。`boolean`の変数名は、`is_`か`has_`で始めます。
+
+<div class="fresh-start">
+<p>ここから、新しいプログラムです。</p>
+<button type="button" data-fresh-start>横のプレイグラウンドを、空の main にする</button>
+</div>
 
 ## 練習
 

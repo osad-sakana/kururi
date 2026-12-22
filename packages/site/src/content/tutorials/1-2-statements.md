@@ -100,7 +100,7 @@ function main() {
 
 さっきのコードは、「おはよう」「今日もがんばろう」「いってらっしゃい」の順に書きました。この3行の順番を、入れ替えてみましょう。「いってらっしゃい」を一番上に、「おはよう」を一番下に書きます。
 
-```kururi
+```kururi-diff
 function main() {
     print("いってらっしゃい")
     print("今日もがんばろう")
@@ -130,7 +130,7 @@ function main() {
 
 コメントは、`//`から書き始めます。`//`から、その行の終わりまでが、コメントになります。
 
-```kururi
+```kururi-diff
 function main() {
     // あいさつの順番を決める
     print("おはよう")
@@ -166,6 +166,11 @@ function main() {
 
 </div>
 
+<div class="fresh-start">
+<p>ここから、新しいプログラムです。</p>
+<button type="button" data-fresh-start>横のプレイグラウンドを、空の main にする</button>
+</div>
+
 ## 1行に2つ書いてみよう
 
 1つの文は1行に書きます。2つの文を、同じ行に書くと、どうなるでしょうか。
@@ -188,6 +193,11 @@ function main() {
 
 - プログラムは文の並びで、上から順に実行されます。
 - 文は1行に1つ書きます。改行が文の終わりです。
+
+<div class="fresh-start">
+<p>ここから、新しいプログラムです。</p>
+<button type="button" data-fresh-start>横のプレイグラウンドを、空の main にする</button>
+</div>
 
 ## 練習
 

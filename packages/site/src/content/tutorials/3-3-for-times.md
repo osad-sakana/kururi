@@ -109,6 +109,11 @@ function main() {
 | `for x in xs { ... }` | 配列の要素を1つずつ使うとき |
 | `for i n times { ... }` | 回数を決めて繰り返すとき、位置も使いたいとき |
 
+<div class="fresh-start">
+<p>ここから、新しいプログラムです。</p>
+<button type="button" data-fresh-start>横のプレイグラウンドを、空の main にする</button>
+</div>
+
 ## ループ変数を書き換えてみよう
 
 ループ変数の中身を書き換えてみます。
@@ -132,6 +137,11 @@ function main() {
 - `for i n times { ... }`は、`n`回繰り返します。
 - `i`は、0から始まる回数のループ変数です。1から数えたいときは`i + 1`と書きます。
 - 回数には式も書けます。`names.length`がその例です。
+
+<div class="fresh-start">
+<p>ここから、新しいプログラムです。</p>
+<button type="button" data-fresh-start>横のプレイグラウンドを、空の main にする</button>
+</div>
 
 ## 練習
 

@@ -119,6 +119,11 @@ function main() {
 
 インスタンスを関数に渡したり別の変数に入れたりしても、指しているのは同じオブジェクトです。コピーされるわけではありません。
 
+<div class="fresh-start">
+<p>ここから、新しいプログラムです。</p>
+<button type="button" data-fresh-start>横のプレイグラウンドを、空の main にする</button>
+</div>
+
 ## new を付けずに呼んでみよう
 
 `new`を付けずに、クラスを呼んでみます。
@@ -146,6 +151,11 @@ function main() {
 - クラスから`new`で作ったオブジェクトが、インスタンスです。
 - インスタンスはそれぞれ自分のフィールドを持ち、ほかのインスタンスには影響しません。
 - インスタンスは配列に入れて、`for`でまとめて扱えます。
+
+<div class="fresh-start">
+<p>ここから、新しいプログラムです。</p>
+<button type="button" data-fresh-start>横のプレイグラウンドを、空の main にする</button>
+</div>
 
 ## 練習
 

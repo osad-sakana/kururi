@@ -27,6 +27,7 @@ import { createRunner } from "./runner"
 import type { TraceResult } from "./trace-types"
 import { createStepPanel } from "./step-panel"
 import { START_CURSOR, START_SOURCE } from "./sample"
+import { remembersSource, storageKeyFor } from "./project"
 import { sourceFromHash } from "./share"
 import { SAMPLES } from "./samples"
 import type { ThemePreference } from "./preferences"
@@ -38,7 +39,7 @@ applyBrand()
 self.MonacoEnvironment = { getWorker: () => new editorWorker() }
 
 const MARKER_OWNER = "kururi"
-const STORAGE_KEY = "kururi.source"
+const STORAGE_KEY = storageKeyFor(location.search)
 
 function element<T extends HTMLElement>(id: string): T {
   const found = document.getElementById(id)
@@ -50,6 +51,8 @@ function loadSource(): string {
   // チュートリアルなどのリンク（#code=...）で開いたときは、そのコードを使う
   const shared = sourceFromHash(location.hash)
   if (shared !== null) return shared
+  // チュートリアルの横では、章ごとのプロジェクトのコードを使う（自由に書くコードは、持ち込まない）
+  if (!remembersSource(location.search)) return START_SOURCE
   try {
     return localStorage.getItem(STORAGE_KEY) ?? START_SOURCE
   } catch {
@@ -61,8 +64,8 @@ function loadSource(): string {
 let canSave = sourceFromHash(location.hash) === null
 
 function saveSource(source: string): void {
-  // チュートリアルの横に埋め込まれているときは、自分のプレイグラウンドのコードを上書きしない
-  if (new URLSearchParams(location.search).has("embed")) return
+  // チュートリアルの横に埋め込まれているときは、章ごとのプロジェクトにだけ保存する（自分のプレイグラウンドのコードは、上書きしない）
+  if (!remembersSource(location.search)) return
   if (!canSave) return
   try {
     localStorage.setItem(STORAGE_KEY, source)
@@ -272,10 +275,16 @@ function confirmDiscard(): boolean {
   return window.confirm("今のコードは消えます。新しく始めてよいですか？\n（Ctrl+Z / ⌘+Z で、元に戻せます）")
 }
 
-element("new-file").addEventListener("click", () => {
+function startFresh(): void {
   if (!confirmDiscard()) return
   replaceSource(START_SOURCE, true)
   editor.setPosition(START_CURSOR)
+}
+element("new-file").addEventListener("click", startFresh)
+// チュートリアルから「新しく始める」と言われたときも、空の main に戻す
+window.addEventListener("message", (event) => {
+  if (event.origin !== location.origin) return
+  if ((event.data as { type?: unknown } | null)?.type === "kururi:fresh-start") startFresh()
 })
 
 // サンプルは、メニューから開く（今のコードは、確かめてから入れ替える）

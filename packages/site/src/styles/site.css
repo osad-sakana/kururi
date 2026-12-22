@@ -267,3 +267,26 @@ ul.plain li { margin: 0.3rem 0; }
 .cb-err-error { text-decoration-color: var(--color-danger); }
 .cb-err-warning { text-decoration-color: var(--color-warn); }
 .errcards { max-width: none; display: grid; gap: 0.7rem; margin: -0.4rem 0 1.2rem; padding: 0; list-style: none; }
+
+/* 本文の「ここから新しいプログラムです」の印。横のプレイグラウンドを、空の main に戻すボタンを持つ */
+.fresh-start { display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap; margin: 1.6rem 0; padding: 0.6rem 0.9rem; border: 1px dashed var(--color-accent); border-radius: 12px; background: color-mix(in srgb, var(--color-accent) 7%, transparent); }
+.fresh-start p { margin: 0; font-weight: 700; }
+.fresh-start button { font: inherit; font-size: 13px; padding: 0.3rem 0.8rem; border: 1px solid var(--color-accent); border-radius: 8px; background: var(--color-panel); color: var(--color-accent); cursor: pointer; }
+.fresh-start button:hover { background: var(--color-accent); color: var(--color-accent-ink); }
+
+/* チュートリアルのコードの差分：足した行は緑、消した行は赤 */
+.codeblock > pre.astro-code .line.diff-add, .codeblock > pre.astro-code .line.diff-del { position: relative; margin: 0 -1.2rem; padding: 0 1.2rem; }
+.codeblock > pre.astro-code .line.diff-add { background: color-mix(in srgb, var(--color-success) 22%, transparent); box-shadow: inset 3px 0 var(--color-success); }
+.codeblock > pre.astro-code .line.diff-del { opacity: 0.5; text-decoration: line-through; text-decoration-color: var(--color-danger); user-select: none; }
+.codeblock > pre.astro-code .line.diff-del .diff-indent { display: inline-block; white-space: pre; text-decoration: none; }
+
+/* チュートリアルの一覧：学ぶ順番の地図、章ごとの絵、読んだ印 */
+.progress { margin: 1rem 0 0; color: var(--color-muted); font-size: 0.95rem; }
+.progress strong { color: var(--color-accent); font-size: 1.2rem; }
+.part-summary { margin: 0.2rem 0 0; color: var(--color-muted); }
+.toc .card { display: flex; flex-direction: column; }
+.toc .card .art { width: 100%; height: auto; max-height: 6rem; margin-bottom: 0.7rem; padding: 0.4rem; box-sizing: border-box; border-radius: 10px; background: color-mix(in srgb, var(--color-accent) 6%, var(--color-canvas)); }
+.toc .card .can { display: inline-block; margin-right: 0.5em; padding: 0 0.5em; border-radius: 999px; background: color-mix(in srgb, var(--color-accent) 12%, transparent); color: var(--color-accent); font-size: 0.75rem; font-weight: 700; }
+a.card:hover .can { background: transparent; color: inherit; }
+.done-mark { display: none; margin-left: 0.6rem; padding: 0 0.5em; border-radius: 999px; background: var(--color-success); color: #fff; font: 700 11px var(--font-sans); }
+a.card[data-done] .done-mark { display: inline-block; }

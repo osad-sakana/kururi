@@ -14,5 +14,5 @@ export default defineConfig({
   base: process.env.SITE_BASE ?? "/",
   trailingSlash: "ignore",
   server: { headers: isolation },
-  markdown: { shikiConfig: { langs: [kururi], langAlias: { "kururi-error": "kururi", "kururi-warning": "kururi" }, themes: KURURI_SHIKI_THEMES } },
+  markdown: { shikiConfig: { langs: [kururi], langAlias: { "kururi-error": "kururi", "kururi-warning": "kururi", "kururi-diff": "kururi" }, themes: KURURI_SHIKI_THEMES } },
 })

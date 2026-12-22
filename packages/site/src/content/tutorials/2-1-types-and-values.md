@@ -186,6 +186,11 @@ function main() {
 <small>to_int("12") を先に評価して、数の 12 にします。</small>
 </div>
 
+<div class="fresh-start">
+<p>ここから、新しいプログラムです。</p>
+<button type="button" data-fresh-start>横のプレイグラウンドを、空の main にする</button>
+</div>
+
 ## もっと簡単に、文字の中に入れよう
 
 ただ、数を文字に入れるたびに`to_string`を書くのは、大変です。
@@ -223,6 +228,11 @@ function main() {
 - `"1"`と`1`は別の値で、足し算の動きも変わります。
 - 型が違う値は、`+`でつなげられません。`to_string`や`to_int`で、型を合わせます。
 - `"... ${式} ..."`で、文字列の中に式の値を入れられます。
+
+<div class="fresh-start">
+<p>ここから、新しいプログラムです。</p>
+<button type="button" data-fresh-start>横のプレイグラウンドを、空の main にする</button>
+</div>
 
 ## 練習
 

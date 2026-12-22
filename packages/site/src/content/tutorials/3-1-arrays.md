@@ -82,7 +82,7 @@ function main() {
 
 配列の名前のあとに、`[ ]`で位置を書きます。
 
-```kururi
+```kururi-diff
 function main() {
     var scores: int[] = [80, 65, 90]
     print(scores[0])
@@ -101,7 +101,7 @@ function main() {
 
 配列の名前のあとに、`.length`と書くと、要素の数が分かります。`length`は、長さという意味です。
 
-```kururi
+```kururi-diff
 function main() {
     var scores: int[] = [80, 65, 90]
     print(scores.length)
@@ -118,7 +118,7 @@ function main() {
 
 位置を指定して、`=`で値を入れると、その要素を書き換えられます。
 
-```kururi
+```kururi-diff
 function main() {
     var scores: int[] = [80, 65, 90]
     scores[1] = 70
@@ -136,7 +136,7 @@ function main() {
 
 `push`を使うと、配列の末尾に、要素を足せます。
 
-```kururi
+```kururi-diff
 function main() {
     var scores: int[] = [80, 65, 90]
     scores.push(75)
@@ -158,7 +158,7 @@ function main() {
 
 `remove_at(位置)`を使うと、その位置の要素を取り除けます。`remove_at`は、位置（at）を指定して、取り除く（remove）という意味です。
 
-```kururi
+```kururi-diff
 function main() {
     var scores: int[] = [80, 65, 90]
     scores.remove_at(0)
@@ -176,7 +176,7 @@ function main() {
 
 最後の要素を取り出したいときは、`length`を使います。位置は0から数えるので、最後の位置は、要素の数より1つ小さくなります。
 
-```kururi
+```kururi-diff
 function main() {
     var scores: int[] = [80, 65, 90]
     print(scores[scores.length - 1])
@@ -188,6 +188,11 @@ function main() {
 </div>
 
 `scores.length - 1`は、`3 - 1`で`2`です。`scores[2]`が、最後の要素です。
+
+<div class="fresh-start">
+<p>ここから、新しいプログラムです。</p>
+<button type="button" data-fresh-start>横のプレイグラウンドを、空の main にする</button>
+</div>
 
 ## マイナスの位置を指定してみよう
 
@@ -211,6 +216,11 @@ function main() {
 - 配列は、同じ型の値を順番に並べたものです。`int[]`がその一例です。
 - 要素は位置で取り出し、位置は0から数えます。
 - `length`は要素の数、`push`は要素を足す、`remove_at`は要素を取り除くものです。
+
+<div class="fresh-start">
+<p>ここから、新しいプログラムです。</p>
+<button type="button" data-fresh-start>横のプレイグラウンドを、空の main にする</button>
+</div>
 
 ## 練習
 

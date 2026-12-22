@@ -113,6 +113,11 @@ function main() {
 
 フィールドの絞り込みは、メソッドを呼んだり代入したりすると外れます。呼んだ先で値が変わるかもしれないからです。
 
+<div class="fresh-start">
+<p>ここから、新しいプログラムです。</p>
+<button type="button" data-fresh-start>横のプレイグラウンドを、空の main にする</button>
+</div>
+
 ## 確かめずに null を使ってみよう
 
 `null`かもしれない値を、確かめずに使ってみます。
@@ -142,6 +147,11 @@ function main() {
 - `null`は「値がない」ことを表す値で、`T?`は「`T`または`null`」という型です。
 - `T?`の値は、そのままでは使えません。`if x != null { ... }`で確かめた中でだけ、使えます。
 - 「ない」を気にするのは`?`を付けた所だけなので、見落としにくくなります。
+
+<div class="fresh-start">
+<p>ここから、新しいプログラムです。</p>
+<button type="button" data-fresh-start>横のプレイグラウンドを、空の main にする</button>
+</div>
 
 ## 練習
 

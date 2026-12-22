@@ -5,11 +5,11 @@ import { analyze } from "../src/playground/analyze"
 const dir = new URL("../src/content/tutorials/", import.meta.url)
 const chapters = readdirSync(dir).filter((name) => name.endsWith(".md")).sort()
 
-type Kind = "ok" | "error" | "warning"
+type Kind = "ok" | "error" | "warning" | "diff"
 
-/** ```kururi（そのまま動く）・```kururi-error K0101（エラーになる）・```kururi-warning K0604（警告が出る） */
+/** ```kururi（そのまま動く）・```kururi-diff（動く。直前のコードとの差分を示す）・```kururi-error K0101（エラーになる）・```kururi-warning K0604（警告が出る） */
 function chapterBlocks(markdown: string): { kind: Kind; code: string | undefined; source: string }[] {
-  return [...markdown.matchAll(/```kururi(?:-(error|warning))?(?: (K\d{4}))?\n([\s\S]*?)```/g)].map((match) => ({
+  return [...markdown.matchAll(/```kururi(?:-(error|warning|diff))?(?: (K\d{4}))?\n([\s\S]*?)```/g)].map((match) => ({
     kind: (match[1] ?? "ok") as Kind,
     code: match[2],
     source: match[3] ?? "",
@@ -46,7 +46,7 @@ describe("チュートリアルの章（N-M）", () => {
         const result = analyze(complete(block.source))
         const errors = result.markers.filter((m) => m.severity === "error").map((m) => m.code)
         const warnings = result.markers.filter((m) => m.severity !== "error").map((m) => m.code)
-        if (block.kind === "ok") expect(errors, block.source).toEqual([])
+        if (block.kind === "ok" || block.kind === "diff") expect(errors, block.source).toEqual([])
         if (block.kind === "error") {
           expect(errors.length, block.source).toBeGreaterThan(0)
           if (block.code !== undefined) expect(errors, block.source).toContain(block.code)
@@ -56,6 +56,13 @@ describe("チュートリアルの章（N-M）", () => {
           expect(warnings, block.source).toContain(block.code)
         }
       }
+    })
+
+    it(`${chapter}: kururi-diff の前に、比べる kururi のコードがある`, () => {
+      const kinds = chapterBlocks(markdown).map((block) => block.kind)
+      kinds.forEach((kind, index) => {
+        if (kind === "diff") expect(kinds.slice(0, index).some((before) => before !== "error" && before !== "warning"), `${index + 1} 番目のコード`).toBe(true)
+      })
     })
 
     it(`${chapter}: 練習の答えが、折りたたまれている`, () => {

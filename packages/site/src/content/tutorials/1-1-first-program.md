@@ -212,6 +212,11 @@ function main() {
 }
 ```
 
+<div class="fresh-start">
+<p>ここから、新しいプログラムです。</p>
+<button type="button" data-fresh-start>横のプレイグラウンドを、空の main にする</button>
+</div>
+
 ## エラーを読んでみよう
 
 プログラムを書いていると、間違えて動かないことが、よくあります。エラーは、そのときに出る知らせです。わざとかっこを閉じ忘れて、見てみましょう。
@@ -247,6 +252,11 @@ function main() {
 - プログラムは、コンピューターへの手順です。
 - `function main() { ... }`が入口で、`{ }`の中に書いた命令が、上から順に実行されます。
 - `print("...")`は、くるりんに言葉を話させる関数の呼び出しです。
+
+<div class="fresh-start">
+<p>ここから、新しいプログラムです。</p>
+<button type="button" data-fresh-start>横のプレイグラウンドを、空の main にする</button>
+</div>
 
 ## 練習
 

@@ -95,6 +95,11 @@ function main() {
 
 外側と内側で同じ名前の変数を重ねて作ることは、できません。どちらの変数か分からなくなるからです。
 
+<div class="fresh-start">
+<p>ここから、新しいプログラムです。</p>
+<button type="button" data-fresh-start>横のプレイグラウンドを、空の main にする</button>
+</div>
+
 ## 範囲の外から使ってみよう
 
 `{ }`の中で作った変数を、外側から使ってみます。
@@ -130,6 +135,11 @@ function main() {
 - 変数は、作った`{ }`の中で使えます。この範囲が有効範囲です。
 - 内側から外側の変数は見えますが、外側から内側の変数は見えません。
 - 外側と内側で、同じ名前の変数は作れません。
+
+<div class="fresh-start">
+<p>ここから、新しいプログラムです。</p>
+<button type="button" data-fresh-start>横のプレイグラウンドを、空の main にする</button>
+</div>
 
 ## 練習
 

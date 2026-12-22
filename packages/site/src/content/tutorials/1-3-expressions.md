@@ -182,6 +182,11 @@ function main() {
 
 `print(...)`の`( )`の中には、式を書けます。くるりんが話しているのは、式を評価した値です。
 
+<div class="fresh-start">
+<p>ここから、新しいプログラムです。</p>
+<button type="button" data-fresh-start>横のプレイグラウンドを、空の main にする</button>
+</div>
+
 ## 式を途中で止めてみよう
 
 式が途中で終わっていたら、評価できません。`*`の右側を、書かないでおくと、どうなるでしょうか。
@@ -211,6 +216,11 @@ function main() {
 - 式は、評価すると値になるものです。
 - 式は、内側から順に評価されます。`*`と`/`は、`+`と`-`より先です。
 - `print`は、式を評価した値を、くるりんに話させます。
+
+<div class="fresh-start">
+<p>ここから、新しいプログラムです。</p>
+<button type="button" data-fresh-start>横のプレイグラウンドを、空の main にする</button>
+</div>
 
 ## 練習
 

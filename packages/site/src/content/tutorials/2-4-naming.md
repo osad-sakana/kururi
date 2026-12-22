@@ -101,6 +101,11 @@ function main() {
 
 決まりがあるのは、だれが書いても同じ読み方になるようにするためです。
 
+<div class="fresh-start">
+<p>ここから、新しいプログラムです。</p>
+<button type="button" data-fresh-start>横のプレイグラウンドを、空の main にする</button>
+</div>
+
 ## 大文字の名前を付けてみよう
 
 大文字を使った名前を付けてみます。
@@ -123,6 +128,11 @@ function main() {
 - 名前は、コードの説明です。読んで分かる名前を付けます。
 - 変数は`snake_case`、定数は`UPPER_SNAKE_CASE`、クラスは`UpperCamelCase`です。
 - 決まりに合わない名前はエラーになり、ボタンで直せます。
+
+<div class="fresh-start">
+<p>ここから、新しいプログラムです。</p>
+<button type="button" data-fresh-start>横のプレイグラウンドを、空の main にする</button>
+</div>
 
 ## 練習
 

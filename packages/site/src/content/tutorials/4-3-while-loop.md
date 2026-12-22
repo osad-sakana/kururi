@@ -147,6 +147,11 @@ function main() {
 
 くるりんは、1、2、4、5と話します。3は飛ばされます。
 
+<div class="fresh-start">
+<p>ここから、新しいプログラムです。</p>
+<button type="button" data-fresh-start>横のプレイグラウンドを、空の main にする</button>
+</div>
+
 ## 減らす行を書き忘れてみよう
 
 `count`を減らす行を、書き忘れてみます。
@@ -173,6 +178,11 @@ function main() {
 - `while 条件 { ... }`は、条件が`true`のあいだ繰り返します。
 - 繰り返しの中で、条件をいつか`false`にしてください。忘れると<strong>終わらない繰り返し</strong>になります。
 - `break`は繰り返しを抜け、`continue`は今回の周だけを終えます。
+
+<div class="fresh-start">
+<p>ここから、新しいプログラムです。</p>
+<button type="button" data-fresh-start>横のプレイグラウンドを、空の main にする</button>
+</div>
 
 ## 練習
 

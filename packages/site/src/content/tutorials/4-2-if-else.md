@@ -153,6 +153,11 @@ function main() {
 }
 ```
 
+<div class="fresh-start">
+<p>ここから、新しいプログラムです。</p>
+<button type="button" data-fresh-start>横のプレイグラウンドを、空の main にする</button>
+</div>
+
 ## 条件に数を書いてみよう
 
 条件に、`boolean`ではなく数を書いてみます。
@@ -188,6 +193,11 @@ function main() {
 - `if`は、条件が`true`のときだけ`{ }`の中を実行するブロック文です。
 - `else if`と`else`で、道を増やせます。実行するのは、最初に成り立った1つだけです。
 - 条件に書けるのは、`true`か`false`になる式です。数や文字列はそのままでは書けません。
+
+<div class="fresh-start">
+<p>ここから、新しいプログラムです。</p>
+<button type="button" data-fresh-start>横のプレイグラウンドを、空の main にする</button>
+</div>
 
 ## 練習
 

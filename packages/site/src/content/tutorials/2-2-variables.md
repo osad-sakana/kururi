@@ -175,6 +175,11 @@ function main() {
 
 定数の名前は、大文字と`_`だけで書きます。小文字の名前は、変数だけに使うので、見分けやすくなります。名前の決まりは、2-4で詳しく見ます。
 
+<div class="fresh-start">
+<p>ここから、新しいプログラムです。</p>
+<button type="button" data-fresh-start>横のプレイグラウンドを、空の main にする</button>
+</div>
+
 ## 定数を書き換えてみよう
 
 `const`の中身を書き換えてみます。
@@ -197,6 +202,11 @@ function main() {
 - `var 名前: 型 = 値`で、変数を作ります。
 - `名前 = 式`で、変数の中身を変えます。これが代入で、右側を先に評価します。
 - 変えない値には、`const`を使います。
+
+<div class="fresh-start">
+<p>ここから、新しいプログラムです。</p>
+<button type="button" data-fresh-start>横のプレイグラウンドを、空の main にする</button>
+</div>
 
 ## 練習
 

@@ -136,7 +136,7 @@ function main() {
 
 書き方は、変数を作るときとほぼ同じです。`public`は、クラスの外から使えるという印です。くわしくは、6-2で見ます。
 
-```kururi
+```kururi-diff
 class Counter {
     fields {
         public count: int = 0
@@ -185,7 +185,7 @@ function main() {
 </g>
 </svg>
 
-```kururi
+```kururi-diff
 class Counter {
     fields {
         public count: int = 0
@@ -246,7 +246,7 @@ function main() {
 </g>
 </svg>
 
-```kururi
+```kururi-diff
 class Counter {
     fields {
         public count: int = 0
@@ -340,6 +340,11 @@ function main() {
 <p class="k">2</p>
 </div>
 
+<div class="fresh-start">
+<p>ここから、新しいプログラムです。</p>
+<button type="button" data-fresh-start>横のプレイグラウンドを、空の main にする</button>
+</div>
+
 ## self. を付け忘れてみよう
 
 メソッドの中で、`self.`をわざと付け忘れてみます。
@@ -370,6 +375,11 @@ function main() {
 - クラスは、データ（`fields`）と手順（`method`）をひとまとめにした設計図です。
 - `constructor`は、`new`で作るときの手順です。`self`は、そのオブジェクト自身を指します。
 - クラスから作ったオブジェクトにも、型があります。
+
+<div class="fresh-start">
+<p>ここから、新しいプログラムです。</p>
+<button type="button" data-fresh-start>横のプレイグラウンドを、空の main にする</button>
+</div>
 
 ## 練習
 

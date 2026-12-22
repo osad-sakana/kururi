@@ -370,3 +370,20 @@ svg .t, #demo .t { font-feature-settings: "palt" 1; letter-spacing: 0.02em; }
 .js .cards .pv { opacity: 0; transform: translateY(14px) scale(0.98); }
 .js .cards.in .pv { opacity: 1; transform: none; transition: opacity 0.3s ease calc(0.15s + var(--n) * 0.3s), transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) calc(0.15s + var(--n) * 0.3s); }
 @media (prefers-reduced-motion: reduce) { .js .cards .pv { opacity: 1; transform: none; } }
+
+/* Kururi から、いろいろな言語へ伸びる矢印の図 */
+.fan { margin: 2.6rem 0 0; }
+.fan svg { display: block; width: 100%; height: auto; overflow: visible; }
+.fan figcaption { position: relative; display: inline-block; margin: -10% 0 0 0; z-index: 1; padding: 1rem 1.6rem; background: var(--color-panel); border: 1.5px solid var(--color-line); border-radius: 20px; box-shadow: 0 10px 22px -12px color-mix(in srgb, var(--color-ink) 28%, transparent); color: var(--color-ink); font-size: clamp(1.15rem, 2.4vw, 1.6rem); font-weight: 700; line-height: 1.6; }
+/* 吹き出しのしっぽ：図の Kururi（左上）を指す */
+.fan figcaption::before, .fan figcaption::after { content: ""; position: absolute; left: 4.5rem; border: 11px solid transparent; border-top: 0; }
+.fan figcaption::before { top: -12px; border-bottom: 12px solid var(--color-line); margin-left: -1px; }
+.fan figcaption::after { top: -10px; border-bottom: 11px solid var(--color-panel); }
+.fan figcaption mark { color: inherit; background: linear-gradient(transparent 62%, color-mix(in srgb, var(--color-spark) 45%, transparent) 62%); padding: 0 0.1em; }
+.fan-root { fill: var(--color-panel); stroke: var(--color-line); stroke-width: 1.4; filter: drop-shadow(0 10px 18px color-mix(in srgb, var(--color-ink) 12%, transparent)); }
+.fan-logo { color: var(--color-ink); }
+.fan-root-note { font: 700 13px var(--font-sans); fill: var(--color-muted); letter-spacing: 0.06em; }
+.fan-line { fill: none; stroke-width: 2; stroke-linecap: round; opacity: 0.55; }
+.fan-head { fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.fan-lang { fill: var(--color-panel); stroke: var(--color-line); stroke-width: 1.4; filter: drop-shadow(0 4px 8px color-mix(in srgb, var(--color-ink) 8%, transparent)); }
+.fan-name { font: 700 16px var(--font-mono); fill: var(--color-ink); }

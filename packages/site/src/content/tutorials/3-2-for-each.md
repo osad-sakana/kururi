@@ -134,6 +134,11 @@ function main() {
 <p class="k">合計は、235点</p>
 </div>
 
+<div class="fresh-start">
+<p>ここから、新しいプログラムです。</p>
+<button type="button" data-fresh-start>横のプレイグラウンドを、空の main にする</button>
+</div>
+
 ## 配列ではないものを for に渡してみよう
 
 配列ではないものを`for`に渡してみます。
@@ -158,6 +163,11 @@ function main() {
 - `for 変数 in 配列 { ... }`は、配列の要素を1つずつ処理します。
 - 取り出した要素は、ループ変数に入ります。
 - `{ }`の中には文を並べられます。こうした文がブロック文です。
+
+<div class="fresh-start">
+<p>ここから、新しいプログラムです。</p>
+<button type="button" data-fresh-start>横のプレイグラウンドを、空の main にする</button>
+</div>
 
 ## 練習
 

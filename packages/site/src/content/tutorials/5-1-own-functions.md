@@ -182,6 +182,11 @@ function main() {
 <p class="k">false</p>
 </div>
 
+<div class="fresh-start">
+<p>ここから、新しいプログラムです。</p>
+<button type="button" data-fresh-start>横のプレイグラウンドを、空の main にする</button>
+</div>
+
 ## 引数の数を間違えてみよう
 
 引数の数をわざと間違えて、呼んでみます。
@@ -207,6 +212,11 @@ function main() {
 - `function 名前(引数) -> 戻り値の型 { ... }`で、関数を作ります。
 - `return 式`で値を返します。`->`を書かない関数は、値を返しません。
 - 関数の呼び出しは式で、評価すると戻り値になります。
+
+<div class="fresh-start">
+<p>ここから、新しいプログラムです。</p>
+<button type="button" data-fresh-start>横のプレイグラウンドを、空の main にする</button>
+</div>
 
 ## 練習
 
